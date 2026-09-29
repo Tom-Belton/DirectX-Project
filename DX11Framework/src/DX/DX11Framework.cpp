@@ -11,11 +11,11 @@ LRESULT DX11Framework::HandleMessage(HWND hWnd, UINT message, WPARAM wParam, LPA
     switch (message)
     {
     case WM_KEYDOWN:
-        //OnKeyDown
+        OnKeyDown(lParam);
         return 0;
 
     case WM_KEYUP:
-        //OnKeyUp
+        OnKeyUp(lParam);
         return 0;
 
     case WM_DESTROY:
@@ -244,13 +244,13 @@ void DX11Framework::InitPipelineVariables()
     rasterizerDesc.CullMode = D3D11_CULL_BACK;
 
     ThrowOnFail(_device->CreateRasterizerState(&rasterizerDesc, _rasterizerState.GetAddressOf()));
-    _immediateContext->RSSetState(_rasterizerState.Get());
 
     D3D11_RASTERIZER_DESC wireframeDesc = {};
     wireframeDesc.FillMode = D3D11_FILL_WIREFRAME;
     wireframeDesc.CullMode = D3D11_CULL_BACK;
 
-    ThrowOnFail(_device->CreateRasterizerState(&wireframeDesc, _rasterizerState.GetAddressOf()));
+    ThrowOnFail(_device->CreateRasterizerState(&wireframeDesc, _wireframeState.GetAddressOf()));
+
     _immediateContext->RSSetState(_rasterizerState.Get());
 
     //Viewport Values
@@ -301,7 +301,7 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
-    if (CheckKeys(SCANCODE_0))
+    if (IsKeyActive(SCANCODE_A))
     {
         _immediateContext->RSSetState(_wireframeState.Get());
     }

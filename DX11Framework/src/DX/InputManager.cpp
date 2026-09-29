@@ -1,28 +1,9 @@
 #include "InputManager.h"
 
-#include <stdint.h>
+#include <array>   
 #include <vector>
 
-struct KeyInfo
-{
-	Scancode Code;
-	bool IsDown;
-
-	bool operator==(KeyInfo other) { return Code == other.Code; }
-};
-
-//std::vector<KeyInfo> keyMap = { KeyInfo{ SCANCODE_A } };
-
 std::array<bool, SCANCODE_COUNT> _keys;
-
-//KeyInfo::KeyInfo(Scancode code)
-//{
-//	this->Code = code;
-//	uint8_t code = GetKeyCode(code);
-//
-//
-//}
-
 
 uint8_t GetKeyCode(uint8_t code)
 {
@@ -45,35 +26,19 @@ uint8_t GetKeyCode(uint8_t code)
 	return index;
 }
 
-void OnKeyDown(uint8_t code)
+void OnKeyDown(LPARAM key)
 {
+	uint8_t code = GetKeyCode(key);
 	_keys[windows_scancode_table[code]] = true;
-
 }
 
-void OnKeyUp(uint8_t code)
+void OnKeyUp(LPARAM key)
 {
+	uint8_t code = GetKeyCode(key);
 	_keys[windows_scancode_table[code]] = false;
-
 }
 
-void CreateInput(Scancode code)
+bool IsKeyActive(Scancode code)
 {
-	//KeyInfo(code);
-
+	return _keys[code];
 }
-
-bool CheckKeys(LPARAM pram)
-{
-	uint8_t index = GetKeyCode(pram);
-
-	OnKeyDown(index);
-	OnKeyUp(index);
-
-	if (SCANCODE_0 == index)
-	{
-		return true;
-	}
-
-}
-
