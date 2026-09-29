@@ -4,6 +4,7 @@
 #include "Util.h"
 #include "IMGUI/imgui.h"
 #include "IMGUI/imgui_impl_dx11.h"
+#include "InputManager.h"
 
 LRESULT DX11Framework::HandleMessage(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) 
 {
@@ -234,7 +235,7 @@ void DX11Framework::InitImGui()
 void DX11Framework::InitPipelineVariables()
 {
     //Input Assembler
-    _immediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+    _immediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);   
     _immediateContext->IASetInputLayout(_inputLayout.Get());
 
     //Rasterizer
@@ -243,6 +244,13 @@ void DX11Framework::InitPipelineVariables()
     rasterizerDesc.CullMode = D3D11_CULL_BACK;
 
     ThrowOnFail(_device->CreateRasterizerState(&rasterizerDesc, _rasterizerState.GetAddressOf()));
+    _immediateContext->RSSetState(_rasterizerState.Get());
+
+    D3D11_RASTERIZER_DESC wireframeDesc = {};
+    wireframeDesc.FillMode = D3D11_FILL_WIREFRAME;
+    wireframeDesc.CullMode = D3D11_CULL_BACK;
+
+    ThrowOnFail(_device->CreateRasterizerState(&wireframeDesc, _rasterizerState.GetAddressOf()));
     _immediateContext->RSSetState(_rasterizerState.Get());
 
     //Viewport Values
@@ -293,6 +301,15 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
+    if (CheckKeys(SCANCODE_0))
+    {
+        _immediateContext->RSSetState(_wireframeState.Get());
+    }
+    else
+    {
+        _immediateContext->RSSetState(_rasterizerState.Get());
+
+    }
     simpleCount += deltaTime;
 
     XMStoreFloat4x4(&_World, XMMatrixIdentity() * XMMatrixRotationZ(simpleCount));

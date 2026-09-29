@@ -7,7 +7,6 @@
 #include <wrl.h>
 #include <string>
 #include <array>
-#include "ScanCode.h"
 
 using namespace DirectX;
 using Microsoft::WRL::ComPtr;
@@ -39,6 +38,7 @@ class DX11Framework
 	D3D11_VIEWPORT _viewport;
 
 	ComPtr<ID3D11RasterizerState> _rasterizerState;
+	ComPtr<ID3D11RasterizerState> _wireframeState;
 	ComPtr<ID3D11VertexShader> _vertexShader;
 	ComPtr<ID3D11InputLayout> _inputLayout;
 	ComPtr<ID3D11PixelShader> _pixelShader;
@@ -58,6 +58,9 @@ class DX11Framework
 	float deltaTime = 0;
 
 public:
+	
+	
+	~DX11Framework();
 	void Initialise(HINSTANCE hInstance, int nCmdShow);
 	void CreateWindowHandle(HINSTANCE hInstance, int nCmdShow);
 	void CreateD3DDevice();
@@ -69,7 +72,7 @@ public:
 	void InitRunTimeData();
 	void InitImGui();
 
-	~DX11Framework();
+	
 
 	LRESULT HandleMessage(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 

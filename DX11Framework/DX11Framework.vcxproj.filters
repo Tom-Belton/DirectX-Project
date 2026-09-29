@@ -21,7 +21,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="src\DX11Framework.cpp">
+    <ClCompile Include="src\DX\DX11Framework.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\Main.cpp">
@@ -48,9 +48,12 @@
     <ClCompile Include="include\ImGui\imgui_widgets.cpp">
       <Filter>ImGui</Filter>
     </ClCompile>
+    <ClCompile Include="src\DX\InputManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\DX11Framework.h">
+    <ClInclude Include="src\DX\DX11Framework.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="include\ImGui\imgui.h">
@@ -77,10 +80,13 @@
     <ClInclude Include="include\ImGui\imstb_truetype.h">
       <Filter>ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="src\Util.h">
+    <ClInclude Include="src\DX\Util.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\ScanCode.h">
+    <ClInclude Include="src\DX\ScanCode.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\DX\InputManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
