@@ -5,12 +5,12 @@
 
 std::array<bool, SCANCODE_COUNT> _keys;
 
-uint8_t GetKeyCode(uint8_t code)
+uint8_t GetKeyCode(LPARAM key)
 {
-	WORD keyFlags = HIWORD(code);
+	WORD keyFlags = HIWORD(key);
 
 	WORD scanCode = LOBYTE(keyFlags);
-	// distinguishs left and right keys i.e ctrl & shift
+	// distinguishes left and right keys i.e ctrl & shift
 	WORD isExtendedKey = (keyFlags & KF_EXTENDED) == KF_EXTENDED;
 
 	if (isExtendedKey)

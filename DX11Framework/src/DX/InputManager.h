@@ -3,7 +3,7 @@
 #include <wtypes.h>
 #include <cstdint>
 
-uint8_t GetKeyCode(uint8_t code);
+static uint8_t GetKeyCode(LPARAM key);
 
 void OnKeyDown(LPARAM key);
 void OnKeyUp(LPARAM key);
