@@ -21,10 +21,10 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="DX11Framework.cpp">
+    <ClCompile Include="src\DX11Framework.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Main.cpp">
+    <ClCompile Include="src\Main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="include\ImGui\imgui.cpp">
@@ -50,7 +50,7 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="DX11Framework.h">
+    <ClInclude Include="src\DX11Framework.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="include\ImGui\imgui.h">
@@ -77,10 +77,10 @@
     <ClInclude Include="include\ImGui\imstb_truetype.h">
       <Filter>ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="Util.h">
+    <ClInclude Include="src\Util.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ScanCode.h">
+    <ClInclude Include="src\ScanCode.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
