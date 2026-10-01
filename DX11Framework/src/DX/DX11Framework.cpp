@@ -216,7 +216,7 @@ void DX11Framework::InitVertexIndexBuffers()
     ThrowOnFail(_device->CreateBuffer(&indexBufferDesc, &indexData, _indexBuffer.GetAddressOf()));
 
 
-    Handler::Object::AddToDraw(Handler::Object::DrawData{ _indexBuffer, _vertexBuffer, _vertexShader, _pixelShader, ArraySize(IndexData) });
+    Handler::Object::AddToDraw(Handler::Object::DrawData{  _vertexBuffer, _indexBuffer, _vertexShader, _pixelShader, ArraySize(IndexData) });
 }
 
 //ImGui is a simple UI framework for development, it is not designed for release quality UI

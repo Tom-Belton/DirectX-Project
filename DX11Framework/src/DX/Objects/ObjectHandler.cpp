@@ -1,6 +1,6 @@
 #include "ObjectHandler.h"
 
-
+#include <vector>
 
 namespace Handler
 {
@@ -11,7 +11,7 @@ namespace Handler
 
 		void AddToDraw(DrawData data) { drawList.push_back(data); }
 
-		void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext> deviceContext)
+		void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext)
 		{
 			for (DrawData data : drawList)
 			{

@@ -4,7 +4,6 @@
 #include <d3d11_4.h>
 #include <wrl.h>
 
-#include <vector>
 
 namespace Handler 
 {
@@ -35,7 +34,7 @@ namespace Handler
 
 
 		void AddToDraw(DrawData data);
-		void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext> deviceContext);
+		void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext);
 
 
 	}
