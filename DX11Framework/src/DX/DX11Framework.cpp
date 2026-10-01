@@ -106,7 +106,7 @@ void DX11Framework::CreateSwapChainAndFrameBuffer()
 
     ///////////////////////////////////////////////////////////////////////////////////////////////
 
-    ComPtr<ID3D11Texture2D> frameBuffer = nullptr;
+    Microsoft::WRL::ComPtr<ID3D11Texture2D> frameBuffer = nullptr;
 
     ThrowOnFail(_swapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), &frameBuffer));
 
@@ -118,9 +118,9 @@ void DX11Framework::CreateSwapChainAndFrameBuffer()
 
 }
 
-void DX11Framework::CompileShader(const std::wstring& fileName, const std::string& entryPoint, const std::string& profile, ComPtr<ID3DBlob>& shaderBlob) const
+void DX11Framework::CompileShader(const std::wstring& fileName, const std::string& entryPoint, const std::string& profile, Microsoft::WRL::ComPtr<ID3DBlob>& shaderBlob) const
 {
-    ComPtr<ID3DBlob> errorBlob;
+    Microsoft::WRL::ComPtr<ID3DBlob> errorBlob;
 
     DWORD dwShaderFlags = D3DCOMPILE_ENABLE_STRICTNESS;
 #ifdef _DEBUG
@@ -144,7 +144,7 @@ void DX11Framework::CompileShader(const std::wstring& fileName, const std::strin
 
 void DX11Framework::InitShadersAndInputLayout()
 {    
-    ComPtr<ID3DBlob> vertexShaderBlob;
+    Microsoft::WRL::ComPtr<ID3DBlob> vertexShaderBlob;
 
     CompileShader(L"SimpleShaders.hlsl", "VS_main", "vs_5_0", vertexShaderBlob);
     ThrowOnFail(_device->CreateVertexShader(vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize(), nullptr, _vertexShader.GetAddressOf()));
@@ -158,7 +158,7 @@ void DX11Framework::InitShadersAndInputLayout()
     ThrowOnFail(_device->CreateInputLayout(inputElementDesc, ARRAYSIZE(inputElementDesc), vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize(), _inputLayout.GetAddressOf()));
     ///////////////////////////////////////////////////////////////////////////////////////////////
 
-    ComPtr<ID3DBlob> pixelShaderBlob;
+    Microsoft::WRL::ComPtr<ID3DBlob> pixelShaderBlob;
     CompileShader(L"SimpleShaders.hlsl", "PS_main", "ps_5_0", pixelShaderBlob);
 
     ThrowOnFail(_device->CreatePixelShader(pixelShaderBlob->GetBufferPointer(), pixelShaderBlob->GetBufferSize(), nullptr, _pixelShader.GetAddressOf()));
@@ -171,15 +171,15 @@ void DX11Framework::InitVertexIndexBuffers()
         // Face One
 
         //Position                     //Color             
-        { XMFLOAT3(-1.00f,  -1.00f, 1.00f), XMFLOAT4(1.0f,  0.0f, 0.0f,  0.0f)},
-        { XMFLOAT3(1.00f,  -1.00f, 1.00f),  XMFLOAT4(0.0f,  1.0f, 0.0f,  0.0f)},
-        { XMFLOAT3(1.00f, 1.00f, 1.00f), XMFLOAT4(0.0f,  0.0f, 1.0f,  0.0f)},
-        { XMFLOAT3(-1.00f, 1.00f, 1.00f),  XMFLOAT4(1.0f,  1.0f, 1.0f,  0.0f)},
+        { DirectX::XMFLOAT3(-1.00f,  -1.00f, 1.00f), DirectX::XMFLOAT4(1.0f,  0.0f, 0.0f,  0.0f)},
+        { DirectX::XMFLOAT3(1.00f,  -1.00f, 1.00f),  DirectX::XMFLOAT4(0.0f,  1.0f, 0.0f,  0.0f)},
+        { DirectX::XMFLOAT3(1.00f, 1.00f, 1.00f), DirectX::XMFLOAT4(0.0f,  0.0f, 1.0f,  0.0f)},
+        { DirectX::XMFLOAT3(-1.00f, 1.00f, 1.00f),  DirectX::XMFLOAT4(1.0f,  1.0f, 1.0f,  0.0f)},
 
-        { XMFLOAT3(-1.00f,  -1.00f, -1.00f), XMFLOAT4(1.0f,  0.0f, 0.0f,  0.0f)},
-        { XMFLOAT3(1.00f,  -1.00f, -1.00f),  XMFLOAT4(0.0f,  1.0f, 0.0f,  0.0f)},
-        { XMFLOAT3(1.00f, 1.00f, -1.00f), XMFLOAT4(0.0f,  0.0f, 1.0f,  0.0f)},
-        { XMFLOAT3(-1.00f, 1.00f, -1.00f),  XMFLOAT4(1.0f,  1.0f, 1.0f,  0.0f)},
+        { DirectX::XMFLOAT3(-1.00f,  -1.00f, -1.00f), DirectX::XMFLOAT4(1.0f,  0.0f, 0.0f,  0.0f)},
+        { DirectX::XMFLOAT3(1.00f,  -1.00f, -1.00f), DirectX::XMFLOAT4(0.0f,  1.0f, 0.0f,  0.0f)},
+        { DirectX::XMFLOAT3(1.00f, 1.00f, -1.00f), DirectX::XMFLOAT4(0.0f,  0.0f, 1.0f,  0.0f)},
+        { DirectX::XMFLOAT3(-1.00f, 1.00f, -1.00f),  DirectX::XMFLOAT4(1.0f,  1.0f, 1.0f,  0.0f)},
     };
 
     D3D11_BUFFER_DESC vertexBufferDesc = {};
@@ -284,15 +284,15 @@ void DX11Framework::InitPipelineVariables()
 void DX11Framework::InitRunTimeData()
 {    
     //Camera
-    XMFLOAT3 Eye = XMFLOAT3(0, 0, -3.0f);
-    XMFLOAT3 At = XMFLOAT3(0, 0, 0);
-    XMFLOAT3 Up = XMFLOAT3(0, 1, 0);
+    DirectX::XMFLOAT3 Eye = DirectX::XMFLOAT3(0, 0, -3.0f);
+    DirectX::XMFLOAT3 At = DirectX::XMFLOAT3(0, 0, 0);
+    DirectX::XMFLOAT3 Up = DirectX::XMFLOAT3(0, 1, 0);
 
-    XMStoreFloat4x4(&_View, XMMatrixLookAtLH(XMLoadFloat3(&Eye), XMLoadFloat3(&At), XMLoadFloat3(&Up)));
+    XMStoreFloat4x4(&_View, DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&Eye), DirectX::XMLoadFloat3(&At), DirectX::XMLoadFloat3(&Up)));
 
     //Projection
     float aspect = _viewport.Width / _viewport.Height;
-    XMMATRIX perspective = XMMatrixPerspectiveFovLH(XMConvertToRadians(90), aspect, 0.01f, 100.0f);
+    DirectX::XMMATRIX perspective = DirectX::XMMatrixPerspectiveFovLH(DirectX::XMConvertToRadians(90), aspect, 0.01f, 100.0f);
     XMStoreFloat4x4(&_Projection, perspective);
 }
 
@@ -312,7 +312,7 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
-    XMStoreFloat4x4(&_World, XMMatrixRotationX(simpleCount) * XMMatrixTranslation(3.0f, 3.0f, 3.0f));
+    XMStoreFloat4x4(&_World, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(3.0f, 3.0f, 3.0f));
 
     if (IsKeyActive(SCANCODE_A))
     {
@@ -377,7 +377,7 @@ void DX11Framework::SetUpUI() const
 
     ImGui::Begin("Simple Metrics");
     ImGui::Text("Time since start: %.3f", simpleCount);
-    float angle = XMConvertToDegrees(simpleCount);
+    float angle = DirectX::XMConvertToDegrees(simpleCount);
     ImGui::Text("Square Z rotation: %.0f°", std::fmod(angle, 360.f));
     ImGui::End();
 }

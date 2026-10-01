@@ -8,20 +8,17 @@
 #include <string>
 #include <array>
 
-using namespace DirectX;
-using Microsoft::WRL::ComPtr;
-
 struct SimpleVertex
 {
-	XMFLOAT3 Position;
-	XMFLOAT4 Color;
+	DirectX::XMFLOAT3 Position;
+	DirectX::XMFLOAT4 Color;
 };
 
 struct ConstantBuffer
 {
-	XMMATRIX Projection;
-	XMMATRIX View;
-	XMMATRIX World;
+	DirectX::XMMATRIX Projection;
+	DirectX::XMMATRIX View;
+	DirectX::XMMATRIX World;
 };
 
 class DX11Framework
@@ -29,28 +26,28 @@ class DX11Framework
 	int _WindowWidth = 1280;
 	int _WindowHeight = 768;
 
-	ComPtr<ID3D11DeviceContext> _immediateContext;
-	ComPtr<ID3D11Device> _device;
-	ComPtr<IDXGIDevice> _dxgiDevice;
-	ComPtr<IDXGIFactory2> _dxgiFactory;
-	ComPtr<ID3D11RenderTargetView> _frameBufferView;
-	ComPtr<IDXGISwapChain1> _swapChain;
+	Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext;
+	Microsoft::WRL::ComPtr<ID3D11Device> _device;
+	Microsoft::WRL::ComPtr<IDXGIDevice> _dxgiDevice;
+	Microsoft::WRL::ComPtr<IDXGIFactory2> _dxgiFactory;
+	Microsoft::WRL::ComPtr<ID3D11RenderTargetView> _frameBufferView;
+	Microsoft::WRL::ComPtr<IDXGISwapChain1> _swapChain;
 	D3D11_VIEWPORT _viewport;
 
-	ComPtr<ID3D11RasterizerState> _rasterizerState;
-	ComPtr<ID3D11RasterizerState> _wireframeState;
-	ComPtr<ID3D11VertexShader> _vertexShader;
-	ComPtr<ID3D11InputLayout> _inputLayout;
-	ComPtr<ID3D11PixelShader> _pixelShader;
-	ComPtr<ID3D11Buffer> _constantBuffer;
-	ComPtr<ID3D11Buffer> _vertexBuffer;
-	ComPtr<ID3D11Buffer> _indexBuffer;
+	Microsoft::WRL::ComPtr<ID3D11RasterizerState> _rasterizerState;
+	Microsoft::WRL::ComPtr<ID3D11RasterizerState> _wireframeState;
+	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShader;
+	Microsoft::WRL::ComPtr<ID3D11InputLayout> _inputLayout;
+	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShader;
+	Microsoft::WRL::ComPtr<ID3D11Buffer> _constantBuffer;
+	Microsoft::WRL::ComPtr<ID3D11Buffer> _vertexBuffer;
+	Microsoft::WRL::ComPtr<ID3D11Buffer> _indexBuffer;
 
 	HWND _windowHandle;
 
-	XMFLOAT4X4 _World;
-	XMFLOAT4X4 _View;
-	XMFLOAT4X4 _Projection;
+	DirectX::XMFLOAT4X4 _World;
+	DirectX::XMFLOAT4X4 _View;
+	DirectX::XMFLOAT4X4 _Projection;
 
 	ConstantBuffer _cbData;
 
@@ -65,7 +62,7 @@ public:
 	void CreateWindowHandle(HINSTANCE hInstance, int nCmdShow);
 	void CreateD3DDevice();
 	void CreateSwapChainAndFrameBuffer();
-	void CompileShader(const std::wstring& fileName, const std::string& entryPoint, const std::string& profile, ComPtr<ID3DBlob>& shaderBlob) const;
+	void CompileShader(const std::wstring& fileName, const std::string& entryPoint, const std::string& profile, Microsoft::WRL::ComPtr<ID3DBlob>& shaderBlob) const;
 	void InitShadersAndInputLayout();
 	void InitVertexIndexBuffers();
 	void InitPipelineVariables();
