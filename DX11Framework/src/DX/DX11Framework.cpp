@@ -363,7 +363,7 @@ void DX11Framework::Draw()
     //_immediateContext->VSSetShader(_vertexShader.Get(), nullptr, 0);
     //_immediateContext->PSSetShader(_pixelShader.Get(), nullptr, 0);
 
-    _immediateContext->DrawIndexed(36, 0, 0);
+    //_immediateContext->DrawIndexed(36, 0, 0);
 
 
     //UI renders last, as this is painted over whatver is on screen

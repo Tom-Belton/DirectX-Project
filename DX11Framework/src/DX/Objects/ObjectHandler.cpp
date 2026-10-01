@@ -7,7 +7,7 @@ namespace Handler
 	namespace Object
 	{
 
-		static std::vector<DrawData> drawList = {};
+		std::vector<DrawData> drawList = {};
 
 		void AddToDraw(DrawData data) { drawList.push_back(data); }
 
