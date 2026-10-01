@@ -6,6 +6,8 @@
 #include "IMGUI/imgui_impl_dx11.h"
 #include "InputManager.h"
 
+#define ArraySize(A) sizeof(A) / sizeof(A[0])
+
 LRESULT DX11Framework::HandleMessage(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) 
 {
     switch (message)
@@ -166,7 +168,7 @@ void DX11Framework::InitShadersAndInputLayout()
 
 void DX11Framework::InitVertexIndexBuffers()
 {
-    SimpleVertex VertexData[] = 
+    Handler::Object::SimpleVertex VertexData[] = 
     {
         // Face One
 
@@ -212,6 +214,9 @@ void DX11Framework::InitVertexIndexBuffers()
     D3D11_SUBRESOURCE_DATA indexData = { IndexData };
 
     ThrowOnFail(_device->CreateBuffer(&indexBufferDesc, &indexData, _indexBuffer.GetAddressOf()));
+
+
+    Handler::Object::AddToDraw(Handler::Object::DrawData{ _indexBuffer, _vertexBuffer, _vertexShader, _pixelShader, ArraySize(IndexData) });
 }
 
 //ImGui is a simple UI framework for development, it is not designed for release quality UI
@@ -349,15 +354,17 @@ void DX11Framework::Draw()
     _immediateContext->Unmap(_constantBuffer.Get(), 0);
 
     //Set object variables and draw
-    UINT stride = {sizeof(SimpleVertex)};
-    UINT offset =  0 ;
-    _immediateContext->IASetVertexBuffers(0, 1, _vertexBuffer.GetAddressOf(), &stride, &offset);
-    _immediateContext->IASetIndexBuffer(_indexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+    
+    Handler::Object::DrawAll(_immediateContext);
+    
+    //_immediateContext->IASetVertexBuffers(0, 1, _vertexBuffer.GetAddressOf(), &stride, &offset);
+    //_immediateContext->IASetIndexBuffer(_indexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
-    _immediateContext->VSSetShader(_vertexShader.Get(), nullptr, 0);
-    _immediateContext->PSSetShader(_pixelShader.Get(), nullptr, 0);
+    //_immediateContext->VSSetShader(_vertexShader.Get(), nullptr, 0);
+    //_immediateContext->PSSetShader(_pixelShader.Get(), nullptr, 0);
 
     _immediateContext->DrawIndexed(36, 0, 0);
+
 
     //UI renders last, as this is painted over whatver is on screen
     RenderUI();

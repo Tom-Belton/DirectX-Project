@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Objects/ObjectHandler.h"
+
 #include <windows.h>
 #include <d3d11_4.h>
 #include <d3dcompiler.h>
@@ -8,11 +10,6 @@
 #include <string>
 #include <array>
 
-struct SimpleVertex
-{
-	DirectX::XMFLOAT3 Position;
-	DirectX::XMFLOAT4 Color;
-};
 
 struct ConstantBuffer
 {
