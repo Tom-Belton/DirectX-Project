@@ -168,11 +168,18 @@ void DX11Framework::InitVertexIndexBuffers()
 {
     SimpleVertex VertexData[] = 
     {
+        // Face One
+
         //Position                     //Color             
-        { XMFLOAT3(-1.00f,  1.00f, 0), XMFLOAT4(1.0f,  0.0f, 0.0f,  0.0f)},
-        { XMFLOAT3(1.00f,  1.00f, 0),  XMFLOAT4(0.0f,  1.0f, 0.0f,  0.0f)},
-        { XMFLOAT3(-1.00f, -1.00f, 0), XMFLOAT4(0.0f,  0.0f, 1.0f,  0.0f)},
-        { XMFLOAT3(1.00f, -1.00f, 0),  XMFLOAT4(1.0f,  1.0f, 1.0f,  0.0f)},
+        { XMFLOAT3(-1.00f,  -1.00f, 1.00f), XMFLOAT4(1.0f,  0.0f, 0.0f,  0.0f)},
+        { XMFLOAT3(1.00f,  -1.00f, 1.00f),  XMFLOAT4(0.0f,  1.0f, 0.0f,  0.0f)},
+        { XMFLOAT3(1.00f, 1.00f, 1.00f), XMFLOAT4(0.0f,  0.0f, 1.0f,  0.0f)},
+        { XMFLOAT3(-1.00f, 1.00f, 1.00f),  XMFLOAT4(1.0f,  1.0f, 1.0f,  0.0f)},
+
+        { XMFLOAT3(-1.00f,  -1.00f, -1.00f), XMFLOAT4(1.0f,  0.0f, 0.0f,  0.0f)},
+        { XMFLOAT3(1.00f,  -1.00f, -1.00f),  XMFLOAT4(0.0f,  1.0f, 0.0f,  0.0f)},
+        { XMFLOAT3(1.00f, 1.00f, -1.00f), XMFLOAT4(0.0f,  0.0f, 1.0f,  0.0f)},
+        { XMFLOAT3(-1.00f, 1.00f, -1.00f),  XMFLOAT4(1.0f,  1.0f, 1.0f,  0.0f)},
     };
 
     D3D11_BUFFER_DESC vertexBufferDesc = {};
@@ -189,8 +196,12 @@ void DX11Framework::InitVertexIndexBuffers()
     WORD IndexData[] =
     {
         //Indices
-        0, 1, 2,
-        2, 1, 3,
+        0, 1, 2,    2, 3, 0,
+        5, 4, 7,    7, 6, 5,
+        4, 0, 3,    3, 7, 4,
+        1, 5, 6,    6, 2, 1,
+        3, 2, 6,    6, 7, 3,
+        4, 5, 1,    1, 0, 4
     };
 
     D3D11_BUFFER_DESC indexBufferDesc = {};
@@ -247,7 +258,7 @@ void DX11Framework::InitPipelineVariables()
 
     D3D11_RASTERIZER_DESC wireframeDesc = {};
     wireframeDesc.FillMode = D3D11_FILL_WIREFRAME;
-    wireframeDesc.CullMode = D3D11_CULL_BACK;
+    wireframeDesc.CullMode = D3D11_CULL_NONE;
 
     ThrowOnFail(_device->CreateRasterizerState(&wireframeDesc, _wireframeState.GetAddressOf()));
 
@@ -301,6 +312,8 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
+    XMStoreFloat4x4(&_World, XMMatrixRotationX(simpleCount) * XMMatrixTranslation(3.0f, 3.0f, 3.0f));
+
     if (IsKeyActive(SCANCODE_A))
     {
         _immediateContext->RSSetState(_wireframeState.Get());
@@ -310,9 +323,9 @@ void DX11Framework::Update()
         _immediateContext->RSSetState(_rasterizerState.Get());
 
     }
+
     simpleCount += deltaTime;
 
-    XMStoreFloat4x4(&_World, XMMatrixIdentity() * XMMatrixRotationZ(simpleCount));
 }
 
 void DX11Framework::Draw()
@@ -344,7 +357,7 @@ void DX11Framework::Draw()
     _immediateContext->VSSetShader(_vertexShader.Get(), nullptr, 0);
     _immediateContext->PSSetShader(_pixelShader.Get(), nullptr, 0);
 
-    _immediateContext->DrawIndexed(6, 0, 0);
+    _immediateContext->DrawIndexed(36, 0, 0);
 
     //UI renders last, as this is painted over whatver is on screen
     RenderUI();
