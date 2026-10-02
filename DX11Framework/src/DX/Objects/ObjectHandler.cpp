@@ -9,6 +9,10 @@ namespace Handler
 
 		std::vector<DrawData> drawList = {};
 
+		void CreateObject(SimpleVertex* vertex, WORD* indexData)
+		{
+		}
+
 		void AddToDraw(DrawData data) { drawList.push_back(data); }
 
 		void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext)
