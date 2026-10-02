@@ -51,7 +51,7 @@
     <ClCompile Include="src\DX\InputManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\DX\Objects\ObjectHandler.cpp">
+    <ClCompile Include="src\DX\Objects\MeshHandler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -92,7 +92,7 @@
     <ClInclude Include="src\DX\InputManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\DX\Objects\ObjectHandler.h">
+    <ClInclude Include="src\DX\Objects\MeshHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

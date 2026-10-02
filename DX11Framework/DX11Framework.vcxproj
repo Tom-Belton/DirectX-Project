@@ -160,7 +160,7 @@
     <ClCompile Include="include\ImGui\imgui_tables.cpp" />
     <ClCompile Include="include\ImGui\imgui_widgets.cpp" />
     <ClCompile Include="src\DX\InputManager.cpp" />
-    <ClCompile Include="src\DX\Objects\ObjectHandler.cpp" />
+    <ClCompile Include="src\DX\Objects\MeshHandler.cpp" />
     <ClCompile Include="src\Main.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -177,7 +177,7 @@
     </CopyFileToFolders>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\DX\Objects\ObjectHandler.h" />
+    <ClInclude Include="src\DX\Objects\MeshHandler.h" />
     <ClInclude Include="src\DX\DX11Framework.h" />
     <ClInclude Include="include\ImGui\imconfig.h" />
     <ClInclude Include="include\ImGui\imgui.h" />

@@ -8,6 +8,7 @@
 
 #define ArraySize(A) sizeof(A) / sizeof(A[0])
 
+
 LRESULT DX11Framework::HandleMessage(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) 
 {
     switch (message)
@@ -168,7 +169,7 @@ void DX11Framework::InitShadersAndInputLayout()
 
 void DX11Framework::InitVertexIndexBuffers()
 {
-    Handler::Object::SimpleVertex VertexData[] = 
+    Handler::Mesh::SimpleVertex VertexData[] = 
     {
         // Face One
 
@@ -184,15 +185,6 @@ void DX11Framework::InitVertexIndexBuffers()
         { DirectX::XMFLOAT3(-1.00f, 1.00f, -1.00f),  DirectX::XMFLOAT4(1.0f,  1.0f, 1.0f,  0.0f)},
     };
 
-    D3D11_BUFFER_DESC vertexBufferDesc = {};
-    vertexBufferDesc.ByteWidth = sizeof(VertexData);
-    vertexBufferDesc.Usage = D3D11_USAGE_IMMUTABLE;
-    vertexBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-
-    D3D11_SUBRESOURCE_DATA vertexData = { VertexData };
-
-    ThrowOnFail(_device->CreateBuffer(&vertexBufferDesc, &vertexData, _vertexBuffer.GetAddressOf()));
-
     ///////////////////////////////////////////////////////////////////////////////////////////////
 
     WORD IndexData[] =
@@ -206,17 +198,11 @@ void DX11Framework::InitVertexIndexBuffers()
         4, 5, 1,    1, 0, 4
     };
 
-    D3D11_BUFFER_DESC indexBufferDesc = {};
-    indexBufferDesc.ByteWidth = sizeof(IndexData);
-    indexBufferDesc.Usage = D3D11_USAGE_IMMUTABLE;
-    indexBufferDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
+    Handler::Mesh::CreateObject(Cube, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
+    Cube->VertexShader = _vertexShader;
+    Cube->PixelShader = _pixelShader;
+    Handler::Mesh::AddToDraw(Cube);
 
-    D3D11_SUBRESOURCE_DATA indexData = { IndexData };
-
-    ThrowOnFail(_device->CreateBuffer(&indexBufferDesc, &indexData, _indexBuffer.GetAddressOf()));
-
-
-    Handler::Object::AddToDraw(Handler::Object::DrawData{  _vertexBuffer, _indexBuffer, _vertexShader, _pixelShader, ArraySize(IndexData) });
 }
 
 //ImGui is a simple UI framework for development, it is not designed for release quality UI
@@ -303,6 +289,8 @@ void DX11Framework::InitRunTimeData()
 
 DX11Framework::~DX11Framework()
 {
+    delete Cube;
+
     ImGui_ImplDX11_Shutdown();
     ImGui_ImplWin32_Shutdown();
     ImGui::DestroyContext();
@@ -355,16 +343,7 @@ void DX11Framework::Draw()
 
     //Set object variables and draw
     
-    Handler::Object::DrawAll(_immediateContext);
-    
-    //_immediateContext->IASetVertexBuffers(0, 1, _vertexBuffer.GetAddressOf(), &stride, &offset);
-    //_immediateContext->IASetIndexBuffer(_indexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
-
-    //_immediateContext->VSSetShader(_vertexShader.Get(), nullptr, 0);
-    //_immediateContext->PSSetShader(_pixelShader.Get(), nullptr, 0);
-
-    //_immediateContext->DrawIndexed(36, 0, 0);
-
+    Handler::Mesh::DrawAll(_immediateContext);
 
     //UI renders last, as this is painted over whatver is on screen
     RenderUI();

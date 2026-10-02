@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Objects/ObjectHandler.h"
+#include "Objects/MeshHandler.h"
 
 #include <windows.h>
 #include <d3d11_4.h>
@@ -22,6 +22,9 @@ class DX11Framework
 {
 	int _WindowWidth = 1280;
 	int _WindowHeight = 768;
+
+
+	Handler::Mesh::MeshInfo* Cube = nullptr;
 
 	Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext;
 	Microsoft::WRL::ComPtr<ID3D11Device> _device;

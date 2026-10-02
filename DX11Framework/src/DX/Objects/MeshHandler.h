@@ -7,7 +7,7 @@
 
 namespace Handler 
 {
-	namespace Object
+	namespace Mesh
 	{
 
 		struct SimpleVertex
@@ -26,18 +26,23 @@ namespace Handler
 			Microsoft::WRL::ComPtr<ID3D11PixelShader> PixelShader = nullptr;
 
 
-			int IndexSize = -1;
+			unsigned int IndexSize = 0;
+
+		};
+
+		struct MeshInfo : public DrawData
+		{
 
 		};
 		
-		constexpr UINT SIMPLE_VERTEX_STRIDE = { sizeof(Handler::Object::SimpleVertex) };
+		constexpr UINT SIMPLE_VERTEX_STRIDE = { sizeof(SimpleVertex) };
 		constexpr UINT SIMPLE_VERTEX_OFFSET = 0;
 
 
 
-		void CreateObject(SimpleVertex* vertex, WORD* indexData);
+		void CreateObject(MeshInfo*& OutData, Microsoft::WRL::ComPtr<ID3D11Device>& device, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
 
-		void AddToDraw(DrawData data);
+		void AddToDraw(MeshInfo* data);
 		void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext);
 
 
