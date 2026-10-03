@@ -197,12 +197,17 @@ void DX11Framework::InitVertexIndexBuffers()
         3, 2, 6,    6, 7, 3,
         4, 5, 1,    1, 0, 4
     };
+    // Cube 1
+    Handler::Mesh::CreateObject(Cube1, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
+    Cube1->VertexShader = _vertexShader;
+    Cube1->PixelShader = _pixelShader;
+    Handler::Mesh::AddToDraw(Cube1);
 
-    Handler::Mesh::CreateObject(Cube, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
-    Cube->VertexShader = _vertexShader;
-    Cube->PixelShader = _pixelShader;
-    Handler::Mesh::AddToDraw(Cube);
-
+    // Cube 2
+    Handler::Mesh::CreateObject(Cube2, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
+    Cube2->VertexShader = _vertexShader;
+    Cube2->PixelShader = _pixelShader;
+    Handler::Mesh::AddToDraw(Cube2);
 }
 
 //ImGui is a simple UI framework for development, it is not designed for release quality UI
@@ -289,7 +294,8 @@ void DX11Framework::InitRunTimeData()
 
 DX11Framework::~DX11Framework()
 {
-    delete Cube;
+    delete Cube1;
+    delete Cube2;
 
     ImGui_ImplDX11_Shutdown();
     ImGui_ImplWin32_Shutdown();
@@ -326,7 +332,7 @@ void DX11Framework::Draw()
     SetUpUI();
 
     //Present unbinds render target, so rebind and clear at start of each frame
-    float backgroundColor[4] = { 0.025f, 0.025f, 0.025f, 1.0f };  
+    float backgroundColor[4] = { 0.125f, 0.125f, 0.125f, 1.0f };  
     _immediateContext->OMSetRenderTargets(1, _frameBufferView.GetAddressOf(), 0);
     _immediateContext->ClearRenderTargetView(_frameBufferView.Get(), backgroundColor);
   

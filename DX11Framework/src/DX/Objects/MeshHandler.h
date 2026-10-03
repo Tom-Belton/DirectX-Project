@@ -9,6 +9,34 @@ namespace Handler
 {
 	namespace Mesh
 	{
+		//struct ConstantBuffer
+		//{
+		//	DirectX::XMMATRIX MatrixWorld;
+		//	DirectX::XMFLOAT4X4 World;
+		//	
+		//	DirectX::XMMATRIX MatrixView;
+		//	DirectX::XMFLOAT4X4 FloatView;
+
+		//	DirectX::XMMATRIX MatrixProjection;
+		//	DirectX::XMFLOAT4X4 FloatProjection;
+
+		//};
+
+		struct Vector3D
+		{
+			float X = 0.0f;
+			float Y = 0.0f;
+			float Z = 0.0f;
+		};
+		struct Location : public Vector3D
+		{
+
+		};
+
+		struct Rotation : public Vector3D
+		{
+
+		};
 
 		struct SimpleVertex
 		{
@@ -32,7 +60,11 @@ namespace Handler
 
 		struct MeshInfo : public DrawData
 		{
+			Location* MeshLocation = new Location{};
+			Rotation* MeshRotation = new Rotation{};
 
+			DirectX::XMFLOAT4X4 MeshMatrix;
+			//ConstantBuffer ConstBuffer;
 		};
 		
 		constexpr UINT SIMPLE_VERTEX_STRIDE = { sizeof(SimpleVertex) };

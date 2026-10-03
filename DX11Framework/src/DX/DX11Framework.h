@@ -24,7 +24,8 @@ class DX11Framework
 	int _WindowHeight = 768;
 
 
-	Handler::Mesh::MeshInfo* Cube = nullptr;
+	Handler::Mesh::MeshInfo* Cube1 = nullptr;
+	Handler::Mesh::MeshInfo* Cube2 = nullptr;
 
 	Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext;
 	Microsoft::WRL::ComPtr<ID3D11Device> _device;
