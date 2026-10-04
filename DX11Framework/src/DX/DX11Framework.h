@@ -11,12 +11,7 @@
 #include <array>
 
 
-struct ConstantBuffer
-{
-	DirectX::XMMATRIX Projection;
-	DirectX::XMMATRIX View;
-	DirectX::XMMATRIX World;
-};
+
 
 class DX11Framework
 {
@@ -40,17 +35,17 @@ class DX11Framework
 	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShader;
 	Microsoft::WRL::ComPtr<ID3D11InputLayout> _inputLayout;
 	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShader;
-	Microsoft::WRL::ComPtr<ID3D11Buffer> _constantBuffer;
 	Microsoft::WRL::ComPtr<ID3D11Buffer> _vertexBuffer;
 	Microsoft::WRL::ComPtr<ID3D11Buffer> _indexBuffer;
 
 	HWND _windowHandle;
 
-	DirectX::XMFLOAT4X4 _World;
-	DirectX::XMFLOAT4X4 _View;
-	DirectX::XMFLOAT4X4 _Projection;
 
-	ConstantBuffer _cbData;
+	Handler::Mesh::Camera Camera;
+	//// DirectX::XMFLOAT4X4 _World;
+	//DirectX::XMFLOAT4X4 _View;
+	//DirectX::XMFLOAT4X4 _Projection;
+
 
 	float simpleCount = 0;
 	float deltaTime = 0;

@@ -9,26 +9,45 @@ namespace Handler
 	{
 
 		std::vector<MeshInfo*> DrawList = {};
+		static Microsoft::WRL::ComPtr<ID3D11Buffer> ConstantBuffer = nullptr;
+
+		void InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device)
+		{
+			D3D11_BUFFER_DESC constantBufferDesc = {};
+			constantBufferDesc.ByteWidth = sizeof(ConstantBufferData);
+			constantBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
+			constantBufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+			constantBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+
+			ThrowOnFail(device->CreateBuffer(&constantBufferDesc, nullptr, ConstantBuffer.GetAddressOf()));
+
+			deviceContext->VSSetConstantBuffers(0, 1, ConstantBuffer.GetAddressOf());
+			deviceContext->PSSetConstantBuffers(0, 1, ConstantBuffer.GetAddressOf());	
+		}
 
 		void CreateObject(MeshInfo*& OutData, Microsoft::WRL::ComPtr<ID3D11Device>& device, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize)
 		{
 			// vertex data and index data are pointes!
 			OutData = new MeshInfo{};
 
+			// Creates the vertex data
 			D3D11_BUFFER_DESC vertexBufferDesc = {};
 			vertexBufferDesc.ByteWidth = sizeof(SimpleVertex) * vertexSize;
 			vertexBufferDesc.Usage = D3D11_USAGE_IMMUTABLE;
 			vertexBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 
 			D3D11_SUBRESOURCE_DATA formatedVertexData = { vertexData };
+			// Creates the vertex buffer and gives it to the OutData
 			ThrowOnFail(device->CreateBuffer(&vertexBufferDesc, &formatedVertexData, OutData->VertexBuffer.GetAddressOf()));
 
+			// Creates the index data
 			D3D11_BUFFER_DESC indexBufferDesc = {};
 			indexBufferDesc.ByteWidth = sizeof(WORD) * indexSize;
 			indexBufferDesc.Usage = D3D11_USAGE_IMMUTABLE;
 			indexBufferDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
 
 			D3D11_SUBRESOURCE_DATA formatedIndexData = { indexData };
+			// Creates the index buffer and gives it to the OutData
 			ThrowOnFail(device->CreateBuffer(&indexBufferDesc, &formatedIndexData, OutData->IndexBuffer.GetAddressOf()));
 			OutData->IndexSize = indexSize;
 
@@ -36,13 +55,33 @@ namespace Handler
 
 		void AddToDraw(MeshInfo* data) { DrawList.push_back(data); }
 
-		void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext)
+		void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Camera& camera)
 		{
-			for (DrawData* data : DrawList)
+			if (!ConstantBuffer) { return; }
+
+			for (MeshInfo* data : DrawList)
 			{
 				// Checks if the index is less than or equal to zero
 				// If it is there is no reason to attempt rendering
 				if (data->IndexSize <= 0) { continue; }
+
+				// Set up transform matrix
+				//Store this frames data in constant buffer struct
+				data->cbData.World = XMMatrixTranspose(XMLoadFloat4x4(&data->WorldTranspose));
+				data->cbData.View = XMMatrixTranspose(XMLoadFloat4x4(&camera.View));
+				data->cbData.Projection = XMMatrixTranspose(XMLoadFloat4x4(&camera.Projection));
+
+				//Write constant buffer data onto GPU
+				D3D11_MAPPED_SUBRESOURCE mappedSubresource;
+				deviceContext->Map(ConstantBuffer.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedSubresource);
+				memcpy(mappedSubresource.pData, &data->cbData, sizeof(data->cbData));
+				deviceContext->Unmap(ConstantBuffer.Get(), 0);
+
+				deviceContext->VSSetConstantBuffers(0, 1, ConstantBuffer.GetAddressOf());
+
+				//DirectX::XMMATRIX worldSpace = DirectX::XMLoadFloat4x4(&data->WorldTranspose);
+				//DirectX::XMStoreFloat4x4(&dataPtr->World, DirectX::XMMatrixTranspose(worldSpace));
+
 
 				// Sets the buffers
 				deviceContext->IASetVertexBuffers(0, 1, data->VertexBuffer.GetAddressOf(), &SIMPLE_VERTEX_STRIDE, &SIMPLE_VERTEX_OFFSET);

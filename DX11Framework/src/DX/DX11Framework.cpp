@@ -265,16 +265,7 @@ void DX11Framework::InitPipelineVariables()
     _immediateContext->RSSetViewports(1, &_viewport);
 
     //Constant Buffer
-    D3D11_BUFFER_DESC constantBufferDesc = {};
-    constantBufferDesc.ByteWidth = sizeof(ConstantBuffer);
-    constantBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
-    constantBufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-    constantBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-
-    ThrowOnFail(_device->CreateBuffer(&constantBufferDesc, nullptr, _constantBuffer.GetAddressOf()));
-
-    _immediateContext->VSSetConstantBuffers(0, 1, _constantBuffer.GetAddressOf());
-    _immediateContext->PSSetConstantBuffers(0, 1, _constantBuffer.GetAddressOf());
+    Handler::Mesh::InitConstantBuffer(_immediateContext, _device);
 }
 
 void DX11Framework::InitRunTimeData()
@@ -284,12 +275,12 @@ void DX11Framework::InitRunTimeData()
     DirectX::XMFLOAT3 At = DirectX::XMFLOAT3(0, 0, 0);
     DirectX::XMFLOAT3 Up = DirectX::XMFLOAT3(0, 1, 0);
 
-    XMStoreFloat4x4(&_View, DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&Eye), DirectX::XMLoadFloat3(&At), DirectX::XMLoadFloat3(&Up)));
+    DirectX::XMStoreFloat4x4(&Camera.View, DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&Eye), DirectX::XMLoadFloat3(&At), DirectX::XMLoadFloat3(&Up)));
 
     //Projection
     float aspect = _viewport.Width / _viewport.Height;
     DirectX::XMMATRIX perspective = DirectX::XMMatrixPerspectiveFovLH(DirectX::XMConvertToRadians(90), aspect, 0.01f, 100.0f);
-    XMStoreFloat4x4(&_Projection, perspective);
+    DirectX::XMStoreFloat4x4(&Camera.Projection, perspective);
 }
 
 DX11Framework::~DX11Framework()
@@ -311,7 +302,8 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
-    XMStoreFloat4x4(&_World, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(3.0f, 3.0f, 3.0f));
+    DirectX::XMStoreFloat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(3.0f, 3.0f, 3.0f));
+    DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(3.0f, 3.0f, 4.0f));
 
     if (IsKeyActive(SCANCODE_A))
     {
@@ -336,6 +328,7 @@ void DX11Framework::Draw()
     _immediateContext->OMSetRenderTargets(1, _frameBufferView.GetAddressOf(), 0);
     _immediateContext->ClearRenderTargetView(_frameBufferView.Get(), backgroundColor);
   
+    /*
     //Store this frames data in constant buffer struct
     _cbData.World = XMMatrixTranspose(XMLoadFloat4x4(&_World));
     _cbData.View = XMMatrixTranspose(XMLoadFloat4x4(&_View));
@@ -346,10 +339,10 @@ void DX11Framework::Draw()
     _immediateContext->Map(_constantBuffer.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedSubresource);
     memcpy(mappedSubresource.pData, &_cbData, sizeof(_cbData));
     _immediateContext->Unmap(_constantBuffer.Get(), 0);
-
+    */
     //Set object variables and draw
     
-    Handler::Mesh::DrawAll(_immediateContext);
+    Handler::Mesh::DrawAll(_immediateContext, Camera);
 
     //UI renders last, as this is painted over whatver is on screen
     RenderUI();
