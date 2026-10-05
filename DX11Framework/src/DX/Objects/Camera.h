@@ -1,13 +1,15 @@
 #pragma once
 
 #include <DirectXMath.h>
+#include "Transforms.h"
+
 
 namespace Objects
 {
 	class Camera
 	{
 	public:
-
+		Camera();
 
 
 	private:

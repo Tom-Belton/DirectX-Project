@@ -36,9 +36,9 @@ namespace Handler
 			vertexBufferDesc.Usage = D3D11_USAGE_IMMUTABLE;
 			vertexBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 
-			D3D11_SUBRESOURCE_DATA formatedVertexData = { vertexData };
+			D3D11_SUBRESOURCE_DATA formattedVertexData = { vertexData };
 			// Creates the vertex buffer and gives it to the OutData
-			ThrowOnFail(device->CreateBuffer(&vertexBufferDesc, &formatedVertexData, OutData->VertexBuffer.GetAddressOf()));
+			ThrowOnFail(device->CreateBuffer(&vertexBufferDesc, &formattedVertexData, OutData->VertexBuffer.GetAddressOf()));
 
 			// Creates the index data
 			D3D11_BUFFER_DESC indexBufferDesc = {};
@@ -46,9 +46,9 @@ namespace Handler
 			indexBufferDesc.Usage = D3D11_USAGE_IMMUTABLE;
 			indexBufferDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
 
-			D3D11_SUBRESOURCE_DATA formatedIndexData = { indexData };
+			D3D11_SUBRESOURCE_DATA formattedIndexData = { indexData };
 			// Creates the index buffer and gives it to the OutData
-			ThrowOnFail(device->CreateBuffer(&indexBufferDesc, &formatedIndexData, OutData->IndexBuffer.GetAddressOf()));
+			ThrowOnFail(device->CreateBuffer(&indexBufferDesc, &formattedIndexData, OutData->IndexBuffer.GetAddressOf()));
 			OutData->IndexSize = indexSize;
 
 		}

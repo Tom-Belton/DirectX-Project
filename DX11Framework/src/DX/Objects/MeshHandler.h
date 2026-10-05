@@ -4,6 +4,9 @@
 #include <d3d11_4.h>
 #include <wrl.h>
 
+#include "Transforms.h"
+
+
 
 namespace Handler 
 {
@@ -24,15 +27,7 @@ namespace Handler
 			float Y = 0.0f;
 			float Z = 0.0f;
 		};
-		struct Location : public Vector3D
-		{
-
-		};
-
-		struct Rotation : public Vector3D
-		{
-
-		};
+		
 
 		struct SimpleVertex
 		{

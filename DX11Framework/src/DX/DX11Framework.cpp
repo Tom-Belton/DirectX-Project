@@ -303,7 +303,7 @@ void DX11Framework::Update()
     frameStart = frameNow;
 
     DirectX::XMStoreFloat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(3.0f, 3.0f, 3.0f));
-    DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(3.0f, 3.0f, 4.0f));
+    DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose, DirectX::XMMatrixRotationY(simpleCount) * DirectX::XMMatrixTranslation(3.0f, 3.0f, 4.0f));
 
     if (IsKeyActive(SCANCODE_A))
     {

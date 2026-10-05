@@ -116,7 +116,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(ProjectDir)include/</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)include\;$(SolutionDir)LogicCore\src\</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -136,7 +136,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(ProjectDir)include/</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)include\;$(SolutionDir)LogicCore\src\</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -160,6 +160,7 @@
     <ClCompile Include="include\ImGui\imgui_tables.cpp" />
     <ClCompile Include="include\ImGui\imgui_widgets.cpp" />
     <ClCompile Include="src\DX\InputManager.cpp" />
+    <ClCompile Include="src\DX\Objects\Camera.cpp" />
     <ClCompile Include="src\DX\Objects\MeshHandler.cpp" />
     <ClCompile Include="src\Main.cpp" />
   </ItemGroup>
@@ -177,6 +178,7 @@
     </CopyFileToFolders>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\DX\Objects\Camera.h" />
     <ClInclude Include="src\DX\Objects\MeshHandler.h" />
     <ClInclude Include="src\DX\DX11Framework.h" />
     <ClInclude Include="include\ImGui\imconfig.h" />
@@ -190,6 +192,11 @@
     <ClInclude Include="src\DX\InputManager.h" />
     <ClInclude Include="src\DX\ScanCode.h" />
     <ClInclude Include="src\DX\Util.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LogicCore\LogicCore.vcxproj">
+      <Project>{66e389ed-3641-4482-a117-b9197df4e150}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
