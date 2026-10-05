@@ -1,5 +1,8 @@
 #pragma once
 
+#include <DirectXMath.h>
+
+
 typedef struct Vector
 {
 	float X = 0.0f;
@@ -14,6 +17,11 @@ struct Location : public Vector3D
 };
 
 struct Rotation : public Vector3D
+{
+
+};
+
+struct Scale : public Vector3D
 {
 
 };

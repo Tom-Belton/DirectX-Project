@@ -370,10 +370,10 @@ void DX11Framework::Draw()
     //Set object variables and draw
     Handler::Mesh::DrawAll(_immediateContext, Camera);
 
-    //UI renders last, as this is painted over whatver is on screen
+    //UI renders last, as this is painted over whatever is on screen
     RenderUI();
 
-    //Present Backbuffer to screen
+    //Present Back buffer to screen
     _swapChain->Present(0, 0);
 }
 

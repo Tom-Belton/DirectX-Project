@@ -71,9 +71,6 @@ namespace Handler
 		constexpr UINT SIMPLE_VERTEX_STRIDE = { sizeof(SimpleVertex) };
 		constexpr UINT SIMPLE_VERTEX_OFFSET = 0;
 
-		
-
-
 		void InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device);
 		void CreateObject(MeshInfo*& OutData, Microsoft::WRL::ComPtr<ID3D11Device>& device, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
 
