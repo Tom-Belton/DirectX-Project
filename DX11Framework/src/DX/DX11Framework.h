@@ -10,14 +10,15 @@
 #include <string>
 #include <array>
 
-
-
-
 class DX11Framework
 {
+
+private:
+
 	int _WindowWidth = 1280;
 	int _WindowHeight = 768;
 
+	int _bufferCount = 2;
 
 	Handler::Mesh::MeshInfo* Cube1 = nullptr;
 	Handler::Mesh::MeshInfo* Cube2 = nullptr;
@@ -29,6 +30,8 @@ class DX11Framework
 	Microsoft::WRL::ComPtr<ID3D11RenderTargetView> _frameBufferView;
 	Microsoft::WRL::ComPtr<IDXGISwapChain1> _swapChain;
 	D3D11_VIEWPORT _viewport;
+
+	Microsoft::WRL::ComPtr<ID3D11DepthStencilView> _depthStencilView;
 
 	Microsoft::WRL::ComPtr<ID3D11RasterizerState> _rasterizerState;
 	Microsoft::WRL::ComPtr<ID3D11RasterizerState> _wireframeState;
@@ -58,12 +61,17 @@ public:
 	void CreateWindowHandle(HINSTANCE hInstance, int nCmdShow);
 	void CreateD3DDevice();
 	void CreateSwapChainAndFrameBuffer();
+
+	void CreateZBuffer();
+
 	void CompileShader(const std::wstring& fileName, const std::string& entryPoint, const std::string& profile, Microsoft::WRL::ComPtr<ID3DBlob>& shaderBlob) const;
 	void InitShadersAndInputLayout();
 	void InitVertexIndexBuffers();
 	void InitPipelineVariables();
 	void InitRunTimeData();
 	void InitImGui();
+
+
 
 	
 

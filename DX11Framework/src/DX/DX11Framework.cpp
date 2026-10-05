@@ -35,6 +35,7 @@ void DX11Framework::Initialise(HINSTANCE hInstance, int nShowCmd)
     CreateWindowHandle(hInstance, nShowCmd);
     CreateD3DDevice();
     CreateSwapChainAndFrameBuffer();
+    CreateZBuffer();
     InitShadersAndInputLayout();
     InitVertexIndexBuffers();
     InitImGui();
@@ -93,13 +94,13 @@ void DX11Framework::CreateD3DDevice()
 void DX11Framework::CreateSwapChainAndFrameBuffer()
 {
     DXGI_SWAP_CHAIN_DESC1 swapChainDesc;
-    swapChainDesc.Width = 0; // Defer to WindowWidth
-    swapChainDesc.Height = 0; // Defer to WindowHeight
+    swapChainDesc.Width = _WindowWidth; // Defer to WindowWidth
+    swapChainDesc.Height = _WindowHeight; // Defer to WindowHeight
     swapChainDesc.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
     swapChainDesc.SampleDesc.Count = 1;
     swapChainDesc.SampleDesc.Quality = 0;
     swapChainDesc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
-    swapChainDesc.BufferCount = 2;
+    swapChainDesc.BufferCount = _bufferCount;
     swapChainDesc.Scaling = DXGI_SCALING_STRETCH;
     swapChainDesc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
     swapChainDesc.AlphaMode = DXGI_ALPHA_MODE_UNSPECIFIED;
@@ -119,6 +120,42 @@ void DX11Framework::CreateSwapChainAndFrameBuffer()
 
     ThrowOnFail(_device->CreateRenderTargetView(frameBuffer.Get(), &framebufferDesc, _frameBufferView.GetAddressOf()));
 
+}
+
+void DX11Framework::CreateZBuffer()
+{
+    D3D11_DEPTH_STENCIL_DESC dsDesc = {};
+    dsDesc.DepthEnable = TRUE;
+    dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
+    dsDesc.DepthFunc = D3D11_COMPARISON_LESS;
+
+    Microsoft::WRL::ComPtr<ID3D11DepthStencilState> pDSState;
+    ThrowOnFail(_device->CreateDepthStencilState(&dsDesc, &pDSState));
+
+    _immediateContext->OMSetDepthStencilState(pDSState.Get(), 1);
+
+    // Depth texture
+    Microsoft::WRL::ComPtr<ID3D11Texture2D> pDepthStencil;
+    D3D11_TEXTURE2D_DESC descDepth = {};
+    descDepth.Width = _WindowWidth;
+    descDepth.Height = _WindowHeight;
+    descDepth.MipLevels = 1;
+    descDepth.ArraySize = 1;
+    descDepth.Format = DXGI_FORMAT_D32_FLOAT; // For the depth values (D32)
+    // Anti-alising
+    descDepth.SampleDesc.Count = 1;
+    descDepth.SampleDesc.Quality = 0;
+    descDepth.Usage = D3D11_USAGE_DEFAULT;
+    descDepth.BindFlags = D3D11_BIND_DEPTH_STENCIL;
+    ThrowOnFail(_device->CreateTexture2D(&descDepth, nullptr, &pDepthStencil));
+    
+
+    D3D11_DEPTH_STENCIL_VIEW_DESC descDSV = {};
+    descDSV.Format = DXGI_FORMAT_D32_FLOAT;
+    descDSV.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
+    descDSV.Texture2D.MipSlice = 0;
+
+    ThrowOnFail(_device->CreateDepthStencilView(pDepthStencil.Get(), &descDSV, _depthStencilView.GetAddressOf()));
 }
 
 void DX11Framework::CompileShader(const std::wstring& fileName, const std::string& entryPoint, const std::string& profile, Microsoft::WRL::ComPtr<ID3DBlob>& shaderBlob) const
@@ -302,8 +339,8 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
-    DirectX::XMStoreFloat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(3.0f, 3.0f, 3.0f));
-    DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose, DirectX::XMMatrixRotationY(simpleCount) * DirectX::XMMatrixTranslation(3.0f, 3.0f, 4.0f));
+    DirectX::XMStoreFloat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 0.0f));
+    DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose, DirectX::XMMatrixRotationY(-simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 0.0f));
 
     if (IsKeyActive(SCANCODE_A))
     {
@@ -325,23 +362,12 @@ void DX11Framework::Draw()
 
     //Present unbinds render target, so rebind and clear at start of each frame
     float backgroundColor[4] = { 0.125f, 0.125f, 0.125f, 1.0f };  
-    _immediateContext->OMSetRenderTargets(1, _frameBufferView.GetAddressOf(), 0);
+    _immediateContext->OMSetRenderTargets(1, _frameBufferView.GetAddressOf(), _depthStencilView.Get());
     _immediateContext->ClearRenderTargetView(_frameBufferView.Get(), backgroundColor);
-  
-    /*
-    //Store this frames data in constant buffer struct
-    _cbData.World = XMMatrixTranspose(XMLoadFloat4x4(&_World));
-    _cbData.View = XMMatrixTranspose(XMLoadFloat4x4(&_View));
-    _cbData.Projection = XMMatrixTranspose(XMLoadFloat4x4(&_Projection));
-
-    //Write constant buffer data onto GPU
-    D3D11_MAPPED_SUBRESOURCE mappedSubresource;
-    _immediateContext->Map(_constantBuffer.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedSubresource);
-    memcpy(mappedSubresource.pData, &_cbData, sizeof(_cbData));
-    _immediateContext->Unmap(_constantBuffer.Get(), 0);
-    */
-    //Set object variables and draw
+    _immediateContext->ClearDepthStencilView(_depthStencilView.Get(), D3D11_CLEAR_DEPTH, 1.0f, 0);
     
+    
+    //Set object variables and draw
     Handler::Mesh::DrawAll(_immediateContext, Camera);
 
     //UI renders last, as this is painted over whatver is on screen
