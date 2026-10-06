@@ -9,10 +9,32 @@ namespace Handler
 	{
 
 		std::vector<MeshInfo*> DrawList = {};
+
 		static Microsoft::WRL::ComPtr<ID3D11Buffer> ConstantBuffer = nullptr;
+
+		void MeshInfo::SetGlobalLocation(Location newGlobLoc)
+		{
+			GlobalLocation = newGlobLoc;
+			if (Child) { Child->SetGlobalLocation(Child->GetGlobalLocation() * newGlobLoc); }
+		}
+
+		Location MeshInfo::GetGlobalLocation() { return GlobalLocation; }
+
+
+
+		static void SetMatrixLocation(MeshInfo* data, Camera& camera)
+		{
+
+			// Set up transform matrix
+			// Store this frames data in constant buffer struct
+			data->cbData.World = XMMatrixTranspose(XMLoadFloat4x4(&data->WorldTranspose));
+			data->cbData.View = XMMatrixTranspose(XMLoadFloat4x4(&camera.View));
+			data->cbData.Projection = XMMatrixTranspose(XMLoadFloat4x4(&camera.Projection));
+		}
 
 		void InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device)
 		{
+
 			D3D11_BUFFER_DESC constantBufferDesc = {};
 			constantBufferDesc.ByteWidth = sizeof(ConstantBufferData);
 			constantBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
@@ -55,46 +77,54 @@ namespace Handler
 
 		void AddToDraw(MeshInfo* data) { DrawList.push_back(data); }
 
+		void Draw(MeshInfo* mesh, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Camera& camera)
+		{
+			// Checks if the index is less than or equal to zero
+			// If it is there is no reason to attempt rendering
+			if (mesh->IndexSize <= 0) { return; }
+
+			SetMatrixLocation(mesh, camera);
+
+			//Write constant buffer mesh onto GPU
+			D3D11_MAPPED_SUBRESOURCE mappedSubresource;
+			deviceContext->Map(ConstantBuffer.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedSubresource);
+			memcpy(mappedSubresource.pData, &mesh->cbData, sizeof(mesh->cbData));
+			deviceContext->Unmap(ConstantBuffer.Get(), 0);
+
+			deviceContext->VSSetConstantBuffers(0, 1, ConstantBuffer.GetAddressOf());
+
+
+			// Sets the buffers
+			deviceContext->IASetVertexBuffers(0, 1, mesh->VertexBuffer.GetAddressOf(), &SIMPLE_VERTEX_STRIDE, &SIMPLE_VERTEX_OFFSET);
+			deviceContext->IASetIndexBuffer(mesh->IndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+
+			// Sets the shaders
+			deviceContext->VSSetShader(mesh->VertexShader.Get(), nullptr, 0);
+			deviceContext->PSSetShader(mesh->PixelShader.Get(), nullptr, 0);
+
+			// Draws to screen
+			deviceContext->DrawIndexed(mesh->IndexSize, 0, 0);
+
+			if (mesh->Child)
+			{
+				mesh->Child->cbData += mesh->cbData;
+				Draw(mesh->Child, deviceContext, camera);
+			}
+
+		}
+
 		void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Camera& camera)
 		{
 			if (!ConstantBuffer) { return; }
 
 			for (MeshInfo* data : DrawList)
 			{
-				// Checks if the index is less than or equal to zero
-				// If it is there is no reason to attempt rendering
-				if (data->IndexSize <= 0) { continue; }
-
-				// Set up transform matrix
-				//Store this frames data in constant buffer struct
-				data->cbData.World = XMMatrixTranspose(XMLoadFloat4x4(&data->WorldTranspose));
-				data->cbData.View = XMMatrixTranspose(XMLoadFloat4x4(&camera.View));
-				data->cbData.Projection = XMMatrixTranspose(XMLoadFloat4x4(&camera.Projection));
-
-				//Write constant buffer data onto GPU
-				D3D11_MAPPED_SUBRESOURCE mappedSubresource;
-				deviceContext->Map(ConstantBuffer.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedSubresource);
-				memcpy(mappedSubresource.pData, &data->cbData, sizeof(data->cbData));
-				deviceContext->Unmap(ConstantBuffer.Get(), 0);
-
-				deviceContext->VSSetConstantBuffers(0, 1, ConstantBuffer.GetAddressOf());
-
-				//DirectX::XMMATRIX worldSpace = DirectX::XMLoadFloat4x4(&data->WorldTranspose);
-				//DirectX::XMStoreFloat4x4(&dataPtr->World, DirectX::XMMatrixTranspose(worldSpace));
-
-
-				// Sets the buffers
-				deviceContext->IASetVertexBuffers(0, 1, data->VertexBuffer.GetAddressOf(), &SIMPLE_VERTEX_STRIDE, &SIMPLE_VERTEX_OFFSET);
-				deviceContext->IASetIndexBuffer(data->IndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
-
-				// Sets the shaders
-				deviceContext->VSSetShader(data->VertexShader.Get(), nullptr, 0);
-				deviceContext->PSSetShader(data->PixelShader.Get(), nullptr, 0);
-
-				// Draws to screen
-				deviceContext->DrawIndexed(data->IndexSize, 0, 0);
+				Draw(data, deviceContext, camera);
 			}
 
 		}
-	}
+		
+
+		
+}
 }

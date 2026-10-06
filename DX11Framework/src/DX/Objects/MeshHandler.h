@@ -16,9 +16,12 @@ namespace Handler
 		struct ConstantBufferData
 		{
 			DirectX::XMMATRIX Projection;
-			// The Camera Data
 			DirectX::XMMATRIX View;
 			DirectX::XMMATRIX World;
+
+
+			DirectX::XMMATRIX operator+=(ConstantBufferData buffer) { return DirectX::XMMatrixMultiply(World, buffer.World); }
+			DirectX::XMMATRIX operator+(ConstantBufferData buffer) { return DirectX::XMMatrixMultiply(World, buffer.World); }
 		};
 
 		struct Vector3D
@@ -58,13 +61,23 @@ namespace Handler
 
 		struct MeshInfo : public DrawData
 		{
-			Location* MeshLocation = new Location{};
-			Rotation* MeshRotation = new Rotation{};
+			MeshInfo* Child = nullptr;
+
+			bool isVisible = true;
+
+
+			Location LocalLocation = {};
+
+			Rotation MeshRotation = {};
 
 			DirectX::XMFLOAT4X4 WorldTranspose;
-			
+			ConstantBufferData cbData = {};
 
-			ConstantBufferData cbData;
+			void SetGlobalLocation(Location newGlobLoc);
+			Location GetGlobalLocation();
+
+		private:
+			Location GlobalLocation = {};
 
 		};
 		
@@ -72,12 +85,11 @@ namespace Handler
 		constexpr UINT SIMPLE_VERTEX_OFFSET = 0;
 
 		
-
-
 		void InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device);
 		void CreateObject(MeshInfo*& OutData, Microsoft::WRL::ComPtr<ID3D11Device>& device, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
 
 		void AddToDraw(MeshInfo* data);
+		void Draw(MeshInfo* mesh, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Camera& camera);
 		void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Camera& camera);
 
 

@@ -129,6 +129,7 @@ void DX11Framework::CreateZBuffer()
     dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
     dsDesc.DepthFunc = D3D11_COMPARISON_LESS;
 
+    // Creates the depth stencial state
     Microsoft::WRL::ComPtr<ID3D11DepthStencilState> pDSState;
     ThrowOnFail(_device->CreateDepthStencilState(&dsDesc, &pDSState));
 
@@ -244,7 +245,9 @@ void DX11Framework::InitVertexIndexBuffers()
     Handler::Mesh::CreateObject(Cube2, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
     Cube2->VertexShader = _vertexShader;
     Cube2->PixelShader = _pixelShader;
-    Handler::Mesh::AddToDraw(Cube2);
+    
+    Cube1->Child = Cube2;
+
 }
 
 //ImGui is a simple UI framework for development, it is not designed for release quality UI
@@ -339,8 +342,8 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
-    DirectX::XMStoreFloat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 0.0f));
-    DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose, DirectX::XMMatrixRotationY(-simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 0.0f));
+    DirectX::XMStoreFloat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 5.0f));
+    DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose,  DirectX::XMMatrixRotationY(-simpleCount) * DirectX::XMMatrixTranslation(5.0f, 0.0f, 5.0f));
 
     if (IsKeyActive(SCANCODE_A))
     {
