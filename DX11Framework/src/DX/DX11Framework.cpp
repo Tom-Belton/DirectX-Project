@@ -342,6 +342,7 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
+
     DirectX::XMStoreFloat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 5.0f));
     DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose,  DirectX::XMMatrixRotationY(-simpleCount) * DirectX::XMMatrixTranslation(5.0f, 0.0f, 5.0f));
 

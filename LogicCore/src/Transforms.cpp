@@ -152,3 +152,98 @@ Location Location::operator/(float other)
 {
 	return Location{ X / other, Y / other, Z / other };
 }
+
+
+// Rotation
+Rotation Rotation::operator+=(Vector other)
+{
+	return Rotation{ other.X + X, other.Y + Y, other.Z + Z };
+}
+Rotation Rotation::operator-=(Vector other)
+{
+	return Rotation{ other.X - X, other.Y - Y, other.Z - Z };
+}
+Rotation Rotation::operator*=(Vector other)
+{
+	return Rotation{ other.X * X, other.Y * Y, other.Z * Z };
+}
+Rotation Rotation::operator/=(Vector other)
+{
+	return Rotation{ other.X / X, other.Y / Y, other.Z / Z };
+}
+
+
+Rotation Rotation::operator+(Vector other)
+{
+	return Rotation{ other.X + X, other.Y + Y, other.Z + Z };
+}
+Rotation Rotation::operator-(Vector other)
+{
+	return Rotation{ other.X - X, other.Y - Y, other.Z - Z };
+}
+Rotation Rotation::operator*(Vector other)
+{
+	return Rotation{ other.X * X, other.Y * Y, other.Z * Z };
+}
+Rotation Rotation::operator/(Vector other)
+{
+	return Rotation{ X / other.X, Y / other.Y, Z / other.Z };
+}
+
+
+
+
+
+Rotation Rotation::operator+=(Rotation other)
+{
+	return Rotation{ other.X + X, other.Y + Y, other.Z + Z };
+}
+Rotation Rotation::operator-=(Rotation other)
+{
+	return Rotation{ other.X - X, other.Y - Y, other.Z - Z };
+}
+Rotation Rotation::operator*=(Rotation other)
+{
+	return Rotation{ other.X * X, other.Y * Y, other.Z * Z };
+}
+Rotation Rotation::operator/=(Rotation other)
+{
+	return Rotation{ other.X / X, other.Y / Y, other.Z / Z };
+}
+
+
+Rotation Rotation::operator+(Rotation other)
+{
+	return Rotation{ other.X + X, other.Y + Y, other.Z + Z };
+}
+Rotation Rotation::operator-(Rotation other)
+{
+	return Rotation{ other.X - X, other.Y - Y, other.Z - Z };
+}
+Rotation Rotation::operator*(Rotation other)
+{
+	return Rotation{ other.X * X, other.Y * Y, other.Z * Z };
+}
+Rotation Rotation::operator/(Rotation other)
+{
+	return Rotation{ X / other.X, Y / other.Y, Z / other.Z };
+}
+
+
+Rotation Rotation::operator*=(float other)
+{
+	return Rotation{ other * X, other * Y, other * Z };
+}
+Rotation Rotation::operator/=(float other)
+{
+	return Rotation{ X / other, Y / other, Z / other };
+}
+Rotation Rotation::operator*(float other)
+{
+	return Rotation{ other * X, other * Y, other * Z };
+
+}
+Rotation Rotation::operator/(float other)
+{
+	return Rotation{ X / other, Y / other, Z / other };
+}

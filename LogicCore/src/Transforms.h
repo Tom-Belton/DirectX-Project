@@ -1,5 +1,7 @@
 #pragma once
 
+#define GetRotation(R) R.X, R.Y, R.Z
+
 typedef struct Vector
 {
 public:
@@ -56,5 +58,30 @@ public:
 
 struct Rotation : public Vector3D
 {
+public:
 
+	Rotation operator+=(Vector other);
+	Rotation operator-=(Vector other);
+	Rotation operator*=(Vector other);
+	Rotation operator/=(Vector other);
+
+	Rotation operator+(Vector other);
+	Rotation operator-(Vector other);
+	Rotation operator*(Vector other);
+	Rotation operator/(Vector other);
+
+	Rotation operator+=(Rotation other);
+	Rotation operator-=(Rotation other);
+	Rotation operator*=(Rotation other);
+	Rotation operator/=(Rotation other);
+
+	Rotation operator+(Rotation other);
+	Rotation operator-(Rotation other);
+	Rotation operator*(Rotation other);
+	Rotation operator/(Rotation other);
+
+	Rotation operator*=(float other);
+	Rotation operator/=(float other);
+	Rotation operator*(float other);
+	Rotation operator/(float other);
 };

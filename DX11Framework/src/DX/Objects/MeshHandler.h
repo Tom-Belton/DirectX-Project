@@ -73,8 +73,11 @@ namespace Handler
 			DirectX::XMFLOAT4X4 WorldTranspose;
 			ConstantBufferData cbData = {};
 
+			void UpdateWorldTranspose();
+
 			void SetGlobalLocation(Location newGlobLoc);
 			Location GetGlobalLocation();
+
 
 		private:
 			Location GlobalLocation = {};

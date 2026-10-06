@@ -12,6 +12,12 @@ namespace Handler
 
 		static Microsoft::WRL::ComPtr<ID3D11Buffer> ConstantBuffer = nullptr;
 
+		void MeshInfo::UpdateWorldTranspose()
+		{
+			DirectX::XMStoreFloat4x4(&WorldTranspose, DirectX::XMMatrixRotationRollPitchYaw(GetRotation(MeshRotation)) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 5.0f));
+
+		}
+
 		void MeshInfo::SetGlobalLocation(Location newGlobLoc)
 		{
 			GlobalLocation = newGlobLoc;
