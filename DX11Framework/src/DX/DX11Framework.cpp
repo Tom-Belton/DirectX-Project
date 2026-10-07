@@ -342,9 +342,14 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
+    Cube1->SetWorldLocation(Location{ 1.0f, 0.0f, 1.0f });
+    Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, -1.0f });
 
-    DirectX::XMStoreFloat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 5.0f));
-    DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose,  DirectX::XMMatrixRotationY(-simpleCount) * DirectX::XMMatrixTranslation(5.0f, 0.0f, 5.0f));
+
+    Cube1->SetRotation(Rotation{ simpleCount , simpleCount ,simpleCount });
+
+    //DirectX::XMStoreFlaoat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 5.0f));
+    //DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose,  DirectX::XMMatrixRotationY(-simpleCount) * DirectX::XMMatrixTranslation(5.0f, 0.0f, 5.0f));
 
     if (IsKeyActive(SCANCODE_A))
     {

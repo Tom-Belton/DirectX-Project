@@ -66,21 +66,28 @@ namespace Handler
 			bool isVisible = true;
 
 
-			Location LocalLocation = {};
 
-			Rotation MeshRotation = {};
 
 			DirectX::XMFLOAT4X4 WorldTranspose;
 			ConstantBufferData cbData = {};
 
 			void UpdateWorldTranspose();
 
-			void SetGlobalLocation(Location newGlobLoc);
-			Location GetGlobalLocation();
+			Location GetWorldLocation() const;
+			void SetWorldLocation(Location newLoc);
 
+			Location GetLocalLocation() const;
+			void SetLocalLocation(Location newLoc);
+			
+			Rotation GetRotation() const;
+			void SetRotation(Rotation newRot);
+			
 
 		private:
-			Location GlobalLocation = {};
+			Location WorldLocation = {};
+			Location LocalLocation = {};
+
+			Rotation MeshRotation = {};
 
 		};
 		

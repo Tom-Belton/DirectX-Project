@@ -5,10 +5,9 @@
 #include <windows.h>
 #include <d3d11_4.h>
 #include <d3dcompiler.h>
-#include <DirectXMath.h>
 #include <wrl.h>
 #include <string>
-#include <array>
+
 
 class DX11Framework
 {

@@ -1,11 +1,10 @@
 #pragma once
 
-#define GetRotation(R) R.X, R.Y, R.Z
+#define GetXYZ(R) R.X, R.Y, R.Z
 
 typedef struct Vector
 {
 public:
-
 	float X = 0.0f;
 	float Y = 0.0f;
 	float Z = 0.0f;
@@ -27,9 +26,13 @@ public:
 
 }Vector3D;
 
-struct Location : public Vector3D
+struct Location
 {
 public:
+	float X = 0.0f;
+	float Y = 0.0f;
+	float Z = 0.0f;
+
 	Location operator+=(Vector other);
 	Location operator-=(Vector other);
 	Location operator*=(Vector other);
@@ -56,9 +59,12 @@ public:
 	Location operator/(float other);
 };
 
-struct Rotation : public Vector3D
+struct Rotation
 {
 public:
+	float X = 0.0f;
+	float Y = 0.0f;
+	float Z = 0.0f;
 
 	Rotation operator+=(Vector other);
 	Rotation operator-=(Vector other);

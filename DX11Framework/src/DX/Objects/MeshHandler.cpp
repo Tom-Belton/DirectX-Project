@@ -14,28 +14,49 @@ namespace Handler
 
 		void MeshInfo::UpdateWorldTranspose()
 		{
-			DirectX::XMStoreFloat4x4(&WorldTranspose, DirectX::XMMatrixRotationRollPitchYaw(GetRotation(MeshRotation)) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 5.0f));
+			DirectX::XMMATRIX localTransform = DirectX::XMMatrixRotationRollPitchYaw(GetXYZ(MeshRotation)) * DirectX::XMMatrixTranslation(GetXYZ(LocalLocation));
+			DirectX::XMMATRIX worldTransform = localTransform * DirectX::XMMatrixTranslation(GetXYZ(WorldLocation));
+
+			//DirectX::XMMATRIX location = DirectX::XMMatrixTranslation(GetXYZ(WorldLocation)) * DirectX::XMMatrixTranslation(GetXYZ(LocalLocation));
+			DirectX::XMStoreFloat4x4(&WorldTranspose, worldTransform);
 
 		}
-
-		void MeshInfo::SetGlobalLocation(Location newGlobLoc)
+		Location MeshInfo::GetWorldLocation() const { return WorldLocation; }
+		void MeshInfo::SetWorldLocation(Location newLoc)
 		{
-			GlobalLocation = newGlobLoc;
-			if (Child) { Child->SetGlobalLocation(Child->GetGlobalLocation() * newGlobLoc); }
+			Location shiftLoc = newLoc - LocalLocation;
+			WorldLocation = newLoc;
+			if (Child) { Child->SetWorldLocation(Child->GetWorldLocation() + shiftLoc); }
 		}
 
-		Location MeshInfo::GetGlobalLocation() { return GlobalLocation; }
+		Location MeshInfo::GetLocalLocation() const { return LocalLocation; }
+		void MeshInfo::SetLocalLocation(Location newLoc)
+		{
+			Location shiftLoc = newLoc - LocalLocation;
+			LocalLocation = newLoc;
+			UpdateWorldTranspose();
+			if (Child) { Child->SetWorldLocation(Child->GetWorldLocation() + shiftLoc); }
+		}
+
+		Rotation MeshInfo::GetRotation() const { return MeshRotation; }
+		void MeshInfo::SetRotation(Rotation newRot)
+		{
+			MeshRotation = newRot;
+			UpdateWorldTranspose();
+			if (Child) { Child->SetRotation(GetRotation() + newRot); }
+		}
+
 
 
 
 		static void SetMatrixLocation(MeshInfo* data, Camera& camera)
 		{
-
 			// Set up transform matrix
 			// Store this frames data in constant buffer struct
-			data->cbData.World = XMMatrixTranspose(XMLoadFloat4x4(&data->WorldTranspose));
 			data->cbData.View = XMMatrixTranspose(XMLoadFloat4x4(&camera.View));
 			data->cbData.Projection = XMMatrixTranspose(XMLoadFloat4x4(&camera.Projection));
+			data->cbData.World = XMMatrixTranspose(XMLoadFloat4x4(&data->WorldTranspose));
+
 		}
 
 		void InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device)
@@ -88,7 +109,6 @@ namespace Handler
 			// Checks if the index is less than or equal to zero
 			// If it is there is no reason to attempt rendering
 			if (mesh->IndexSize <= 0) { return; }
-
 			SetMatrixLocation(mesh, camera);
 
 			//Write constant buffer mesh onto GPU
@@ -122,7 +142,6 @@ namespace Handler
 		void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Camera& camera)
 		{
 			if (!ConstantBuffer) { return; }
-
 			for (MeshInfo* data : DrawList)
 			{
 				Draw(data, deviceContext, camera);
