@@ -239,14 +239,15 @@ void DX11Framework::InitVertexIndexBuffers()
     Handler::Mesh::CreateObject(Cube1, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
     Cube1->VertexShader = _vertexShader;
     Cube1->PixelShader = _pixelShader;
-    Handler::Mesh::AddToDraw(Cube1);
 
     // Cube 2
     Handler::Mesh::CreateObject(Cube2, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
     Cube2->VertexShader = _vertexShader;
     Cube2->PixelShader = _pixelShader;
     
-    Cube1->Child = Cube2;
+    Cube2->Parent = Cube1;
+    Handler::Mesh::AddToDraw(Cube1);
+    Handler::Mesh::AddToDraw(Cube2);
 
 }
 
@@ -342,11 +343,11 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
-    Cube1->SetWorldLocation(Location{ 1.0f, 0.0f, 1.0f });
-    Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, -1.0f });
+    Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
+    Cube2->SetLocalLocation(Location{ 1.0f, 1.0f, 0.0f });
 
 
-    Cube1->SetRotation(Rotation{ simpleCount , simpleCount ,simpleCount });
+    Cube1->SetRotation(Rotation{ 0, simpleCount , 0 });
 
     //DirectX::XMStoreFlaoat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 5.0f));
     //DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose,  DirectX::XMMatrixRotationY(-simpleCount) * DirectX::XMMatrixTranslation(5.0f, 0.0f, 5.0f));

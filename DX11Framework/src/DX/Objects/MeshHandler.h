@@ -61,17 +61,12 @@ namespace Handler
 
 		struct MeshInfo : public DrawData
 		{
-			MeshInfo* Child = nullptr;
-
-			bool isVisible = true;
-
-
-
+			MeshInfo* Parent = nullptr;
 
 			DirectX::XMFLOAT4X4 WorldTranspose;
 			ConstantBufferData cbData = {};
 
-			void UpdateWorldTranspose();
+			void UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix);
 
 			Location GetWorldLocation() const;
 			void SetWorldLocation(Location newLoc);
