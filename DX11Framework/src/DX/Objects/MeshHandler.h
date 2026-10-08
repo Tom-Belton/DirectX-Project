@@ -18,8 +18,6 @@ namespace Handler
 			DirectX::XMMATRIX Projection;
 			DirectX::XMMATRIX View;
 			DirectX::XMMATRIX World;
-			DirectX::XMMATRIX Local;
-			DirectX::XMMATRIX Rotation;
 		};
 
 		struct Vector3D
@@ -66,7 +64,7 @@ namespace Handler
 
 			void UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix);
 
-			Location GetWorldLocation() const;
+			Location GetWorldLocation();
 			void SetWorldLocation(Location newLoc);
 
 			Location GetLocalLocation() const;

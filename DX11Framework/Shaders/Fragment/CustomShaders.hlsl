@@ -13,5 +13,5 @@ float4 main(InVals input) : SV_TARGET
     
     float checker = abs(fmod(x + y, 2));
     
-    return input.color;
+    return checker;
 }

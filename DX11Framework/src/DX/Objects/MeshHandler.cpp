@@ -16,54 +16,49 @@ namespace Handler
 		{
 			// Move to gpu
 			// Need to update the forward vectors
-			
-			// DirectX::XMMATRIX localTransform = DirectX::XMMatrixRotationRollPitchYaw(GetXYZ(MeshRotation)) * DirectX::XMMatrixTranslation(GetXYZ(LocalLocation));
-			// DirectX::XMMATRIX worldTransform = localTransform * DirectX::XMMatrixTranslation(GetXYZ(WorldLocation));
+			DirectX::XMMATRIX localTransform = DirectX::XMMatrixRotationRollPitchYaw(GetXYZ(MeshRotation)) * DirectX::XMMatrixTranslation(GetXYZ(LocalLocation));
+			DirectX::XMMATRIX worldTransform = localTransform * DirectX::XMMatrixTranslation(GetXYZ(WorldLocation));
 
 			// DirectX::XMMATRIX location = DirectX::XMMatrixTranslation(GetXYZ(WorldLocation)) * DirectX::XMMatrixTranslation(GetXYZ(LocalLocation));
-			// DirectX::XMStoreFloat4x4(&WorldTranspose, parentMatrix * worldTransform);
+			DirectX::XMStoreFloat4x4(&WorldTranspose, worldTransform * parentMatrix);
 
 		}
-		Location MeshInfo::GetWorldLocation() const { return WorldLocation; }
+		Location MeshInfo::GetWorldLocation() { return Parent ? WorldLocation + Parent->GetLocalLocation() + Parent->GetWorldLocation() : WorldLocation; }
 		void MeshInfo::SetWorldLocation(Location newLoc)
 		{
-			Location perantLoc = {};
-			if (Parent) { perantLoc = Parent->GetLocalLocation() + Parent->GetLocalLocation(); }
-			WorldLocation = newLoc + perantLoc;
+			WorldLocation = newLoc;
 
 			// Gets affected by the parent
 			DirectX::XMFLOAT4X4 parentMatrix;
 			DirectX::XMStoreFloat4x4(&parentMatrix, DirectX::XMMatrixIdentity());
 			if (Parent) { parentMatrix = Parent->WorldTranspose; }
-			//UpdateWorldTranspose(DirectX::XMLoadFloat4x4(&parentMatrix));
+			UpdateWorldTranspose(DirectX::XMLoadFloat4x4(&parentMatrix));
+
 		}
 
 		Location MeshInfo::GetLocalLocation() const { return LocalLocation; }
 		void MeshInfo::SetLocalLocation(Location newLoc)
 		{
-			Location perantLoc = {};
-			if (Parent) { perantLoc = Parent->GetLocalLocation() + Parent->GetLocalLocation(); }
-			LocalLocation = newLoc + perantLoc;
+			LocalLocation = newLoc;
 
 			// Gets affected by the parent
-			//DirectX::XMFLOAT4X4 parentMatrix;
-			//DirectX::XMStoreFloat4x4(&parentMatrix, DirectX::XMMatrixIdentity());
-			//if (Parent) { parentMatrix = Parent->WorldTranspose; }
-			//UpdateWorldTranspose(DirectX::XMLoadFloat4x4(&parentMatrix));
+			DirectX::XMFLOAT4X4 parentMatrix;
+			DirectX::XMStoreFloat4x4(&parentMatrix, DirectX::XMMatrixIdentity());
+			if (Parent) { parentMatrix = Parent->WorldTranspose; }
+			UpdateWorldTranspose(DirectX::XMLoadFloat4x4(&parentMatrix));
 		}
 
 		Rotation MeshInfo::GetRotation() const { return MeshRotation; }
 		void MeshInfo::SetRotation(Rotation newRot)
 		{
-			//Location perantLoc = {};
-			//if (Parent) { perantLoc = Parent->GetLocalLocation() + Parent->GetLocalLocation(); }
 			MeshRotation = newRot;
 
 			// Gets affected by the parent
-			//DirectX::XMFLOAT4X4 parentMatrix;
-			//DirectX::XMStoreFloat4x4(&parentMatrix, DirectX::XMMatrixIdentity());
-			
-			// UpdateWorldTranspose(DirectX::XMLoadFloat4x4(&parentMatrix));
+			DirectX::XMFLOAT4X4 parentMatrix;
+			DirectX::XMStoreFloat4x4(&parentMatrix, DirectX::XMMatrixIdentity());
+			if (Parent) { parentMatrix = Parent->WorldTranspose; }
+
+			UpdateWorldTranspose(DirectX::XMLoadFloat4x4(&parentMatrix));
 		}
 
 
@@ -75,9 +70,8 @@ namespace Handler
 			// Store this frames data in constant buffer struct
 			data->cbData.View = XMMatrixTranspose(XMLoadFloat4x4(&camera.View));
 			data->cbData.Projection = XMMatrixTranspose(XMLoadFloat4x4(&camera.Projection));
-			data->cbData.World = DirectX::XMMatrixTranslation(GetXYZ(data->GetWorldLocation()));
-			data->cbData.Local = DirectX::XMMatrixTranslation(GetXYZ(data->GetLocalLocation()));
-			data->cbData.Rotation = DirectX::XMMatrixTranslation(GetXYZ(data->GetRotation()));
+			data->cbData.World = DirectX::XMMatrixTranspose(XMLoadFloat4x4(&data->WorldTranspose));
+
 
 		}
 

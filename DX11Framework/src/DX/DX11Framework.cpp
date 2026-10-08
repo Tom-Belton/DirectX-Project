@@ -370,10 +370,11 @@ void DX11Framework::Update()
     
 
     Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
-    Cube2->SetLocalLocation(Location{ 1.0f, 1.0f, -2.0f });
+    Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, -5.0f });
 
 
-    Cube1->SetRotation(Rotation{ simpleCount, simpleCount , simpleCount });
+    Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
+    Cube2->SetRotation(Rotation{ simpleCount,  0.0f, 0.0f });
 
     //DirectX::XMStoreFlaoat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 5.0f));
     //DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose,  DirectX::XMMatrixRotationY(-simpleCount) * DirectX::XMMatrixTranslation(5.0f, 0.0f, 5.0f));
