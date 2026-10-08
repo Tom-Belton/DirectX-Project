@@ -187,22 +187,46 @@ void DX11Framework::InitShadersAndInputLayout()
 {    
     Microsoft::WRL::ComPtr<ID3DBlob> vertexShaderBlob;
 
-    CompileShader(L"SimpleShaders.hlsl", "VS_main", "vs_5_0", vertexShaderBlob);
-    ThrowOnFail(_device->CreateVertexShader(vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize(), nullptr, _vertexShader.GetAddressOf()));
+    CompileShader(L"Shaders/Vertex/SimpleShaders.hlsl", "main", "vs_5_0", vertexShaderBlob);
+    ThrowOnFail(_device->CreateVertexShader(vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize(), nullptr, _vertexShaderSimple.GetAddressOf()));
 
-    D3D11_INPUT_ELEMENT_DESC inputElementDesc[] =
+    D3D11_INPUT_ELEMENT_DESC inputElementDescSimple[] =
     {
         { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA,   0 },
         { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
     };
 
-    ThrowOnFail(_device->CreateInputLayout(inputElementDesc, ARRAYSIZE(inputElementDesc), vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize(), _inputLayout.GetAddressOf()));
+    ThrowOnFail(_device->CreateInputLayout(inputElementDescSimple, ARRAYSIZE(inputElementDescSimple), vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize(), _inputLayoutSimple.GetAddressOf()));
     ///////////////////////////////////////////////////////////////////////////////////////////////
 
-    Microsoft::WRL::ComPtr<ID3DBlob> pixelShaderBlob;
-    CompileShader(L"SimpleShaders.hlsl", "PS_main", "ps_5_0", pixelShaderBlob);
+    Microsoft::WRL::ComPtr<ID3DBlob> pixelShaderBlob1;
+    CompileShader(L"Shaders/Fragment/SimpleShaders.hlsl", "main", "ps_5_0", pixelShaderBlob1);
 
-    ThrowOnFail(_device->CreatePixelShader(pixelShaderBlob->GetBufferPointer(), pixelShaderBlob->GetBufferSize(), nullptr, _pixelShader.GetAddressOf()));
+    ThrowOnFail(_device->CreatePixelShader(pixelShaderBlob1->GetBufferPointer(), pixelShaderBlob1->GetBufferSize(), nullptr, _pixelShaderSimple.GetAddressOf()));
+
+
+
+
+
+
+    Microsoft::WRL::ComPtr<ID3DBlob> vertexShaderCustom;
+
+    CompileShader(L"Shaders/Vertex/CustomShaders.hlsl", "main", "vs_5_0", vertexShaderCustom);
+    ThrowOnFail(_device->CreateVertexShader(vertexShaderCustom->GetBufferPointer(), vertexShaderCustom->GetBufferSize(), nullptr, _vertexShaderCustom.GetAddressOf()));
+
+    D3D11_INPUT_ELEMENT_DESC inputElementDescCustom[] =
+    {
+        { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+        { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+    };
+
+    ThrowOnFail(_device->CreateInputLayout(inputElementDescCustom, ARRAYSIZE(inputElementDescCustom), vertexShaderCustom->GetBufferPointer(), vertexShaderCustom->GetBufferSize(), _inputLayoutCustom.GetAddressOf()));
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    Microsoft::WRL::ComPtr<ID3DBlob> pixelShaderBlob2;
+    CompileShader(L"Shaders/Fragment/CustomShaders.hlsl", "main", "ps_5_0", pixelShaderBlob2);
+
+    ThrowOnFail(_device->CreatePixelShader(pixelShaderBlob2->GetBufferPointer(), pixelShaderBlob2->GetBufferSize(), nullptr, _pixelShaderCustom.GetAddressOf()));
 }
 
 void DX11Framework::InitVertexIndexBuffers()
@@ -237,13 +261,13 @@ void DX11Framework::InitVertexIndexBuffers()
     };
     // Cube 1
     Handler::Mesh::CreateObject(Cube1, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
-    Cube1->VertexShader = _vertexShader;
-    Cube1->PixelShader = _pixelShader;
+    Cube1->VertexShader = _vertexShaderSimple;
+    Cube1->PixelShader = _pixelShaderSimple;
 
     // Cube 2
     Handler::Mesh::CreateObject(Cube2, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
-    Cube2->VertexShader = _vertexShader;
-    Cube2->PixelShader = _pixelShader;
+    Cube2->VertexShader = _vertexShaderCustom;
+    Cube2->PixelShader = _pixelShaderCustom;
     
     Cube2->Parent = Cube1;
     Handler::Mesh::AddToDraw(Cube1);
@@ -284,7 +308,7 @@ void DX11Framework::InitPipelineVariables()
 {
     //Input Assembler
     _immediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);   
-    _immediateContext->IASetInputLayout(_inputLayout.Get());
+    _immediateContext->IASetInputLayout(_inputLayoutSimple.Get());
 
     //Rasterizer
     D3D11_RASTERIZER_DESC rasterizerDesc = {};
@@ -343,11 +367,13 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
+    
+
     Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
-    Cube2->SetLocalLocation(Location{ 1.0f, 1.0f, 0.0f });
+    Cube2->SetLocalLocation(Location{ 1.0f, 1.0f, -2.0f });
 
 
-    Cube1->SetRotation(Rotation{ 0, simpleCount , 0 });
+    Cube1->SetRotation(Rotation{ simpleCount, simpleCount , simpleCount });
 
     //DirectX::XMStoreFlaoat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 5.0f));
     //DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose,  DirectX::XMMatrixRotationY(-simpleCount) * DirectX::XMMatrixTranslation(5.0f, 0.0f, 5.0f));

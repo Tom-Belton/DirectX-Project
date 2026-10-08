@@ -18,10 +18,8 @@ namespace Handler
 			DirectX::XMMATRIX Projection;
 			DirectX::XMMATRIX View;
 			DirectX::XMMATRIX World;
-
-
-			DirectX::XMMATRIX operator+=(ConstantBufferData buffer) { return DirectX::XMMatrixMultiply(World, buffer.World); }
-			DirectX::XMMATRIX operator+(ConstantBufferData buffer) { return DirectX::XMMatrixMultiply(World, buffer.World); }
+			DirectX::XMMATRIX Local;
+			DirectX::XMMATRIX Rotation;
 		};
 
 		struct Vector3D

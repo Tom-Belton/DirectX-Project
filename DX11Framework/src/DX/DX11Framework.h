@@ -34,11 +34,17 @@ private:
 
 	Microsoft::WRL::ComPtr<ID3D11RasterizerState> _rasterizerState;
 	Microsoft::WRL::ComPtr<ID3D11RasterizerState> _wireframeState;
-	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShader;
-	Microsoft::WRL::ComPtr<ID3D11InputLayout> _inputLayout;
-	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShader;
+	
 	Microsoft::WRL::ComPtr<ID3D11Buffer> _vertexBuffer;
 	Microsoft::WRL::ComPtr<ID3D11Buffer> _indexBuffer;
+
+	Microsoft::WRL::ComPtr<ID3D11InputLayout> _inputLayoutSimple;
+	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShaderSimple;
+	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShaderSimple;
+
+	Microsoft::WRL::ComPtr<ID3D11InputLayout> _inputLayoutCustom;
+	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShaderCustom;
+	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShaderCustom;
 
 	HWND _windowHandle;
 
