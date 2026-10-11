@@ -32,6 +32,8 @@ LRESULT DX11Framework::HandleMessage(HWND hWnd, UINT message, WPARAM wParam, LPA
 
 void DX11Framework::Initialise(HINSTANCE hInstance, int nShowCmd)
 {
+    ObjectHandler = new Handler::Mesh::ObjectHandler();
+
     CreateWindowHandle(hInstance, nShowCmd);
     CreateD3DDevice();
     CreateSwapChainAndFrameBuffer();
@@ -231,7 +233,7 @@ void DX11Framework::InitShadersAndInputLayout()
 
 void DX11Framework::InitVertexIndexBuffers()
 {
-    Handler::Mesh::SimpleVertex VertexData[] = 
+    Object::SimpleVertex VertexData[] = 
     {
         // Face One
 
@@ -260,18 +262,18 @@ void DX11Framework::InitVertexIndexBuffers()
         4, 5, 1,    1, 0, 4
     };
     // Cube 1
-    Handler::Mesh::CreateObject(Cube1, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
-    Cube1->VertexShader = _vertexShaderSimple;
-    Cube1->PixelShader = _pixelShaderSimple;
+    Cube1 = new Object::Mesh(_device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
+    Cube1->SetVertexShader(_vertexShaderSimple);
+    Cube1->SetFragmentShader(_pixelShaderSimple);
 
     // Cube 2
-    Handler::Mesh::CreateObject(Cube2, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
-    Cube2->VertexShader = _vertexShaderCustom;
-    Cube2->PixelShader = _pixelShaderCustom;
+    Cube2 = new Object::Mesh(_device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
+    Cube2->SetVertexShader(_vertexShaderCustom);
+    Cube2->SetFragmentShader(_pixelShaderCustom);
     
     Cube2->Parent = Cube1;
-    Handler::Mesh::AddToDraw(Cube1);
-    Handler::Mesh::AddToDraw(Cube2);
+    ObjectHandler->AddObject(Cube1);
+    ObjectHandler->AddObject(Cube2);
 
 }
 
@@ -330,7 +332,7 @@ void DX11Framework::InitPipelineVariables()
     _immediateContext->RSSetViewports(1, &_viewport);
 
     //Constant Buffer
-    Handler::Mesh::InitConstantBuffer(_immediateContext, _device);
+    ObjectHandler->InitConstantBuffer(_immediateContext, _device);
 }
 
 void DX11Framework::InitRunTimeData()
@@ -367,17 +369,13 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
-    
-
+   
     Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
     Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, -5.0f });
-
 
     Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
     Cube2->SetRotation(Rotation{ simpleCount,  0.0f, 0.0f });
 
-    //DirectX::XMStoreFlaoat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 5.0f));
-    //DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose,  DirectX::XMMatrixRotationY(-simpleCount) * DirectX::XMMatrixTranslation(5.0f, 0.0f, 5.0f));
 
     if (IsKeyActive(SCANCODE_A))
     {
@@ -386,7 +384,6 @@ void DX11Framework::Update()
     else
     {
         _immediateContext->RSSetState(_rasterizerState.Get());
-
     }
 
     simpleCount += deltaTime;
@@ -405,7 +402,7 @@ void DX11Framework::Draw()
     
     
     //Set object variables and draw
-    Handler::Mesh::DrawAll(_immediateContext, Camera);
+    ObjectHandler->DrawAll(_immediateContext, Camera);
 
     //UI renders last, as this is painted over whatver is on screen
     RenderUI();

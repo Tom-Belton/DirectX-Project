@@ -139,6 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\HandlerCore.h" />
     <ClInclude Include="src\Transforms.h" />
   </ItemGroup>
   <ItemGroup>

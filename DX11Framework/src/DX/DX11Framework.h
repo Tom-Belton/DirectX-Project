@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Objects/MeshHandler.h"
+#include "Objects/Mesh.h"
 
 #include <windows.h>
 #include <d3d11_4.h>
@@ -19,8 +20,10 @@ private:
 
 	int _bufferCount = 2;
 
-	Handler::Mesh::MeshInfo* Cube1 = nullptr;
-	Handler::Mesh::MeshInfo* Cube2 = nullptr;
+	Handler::Mesh::ObjectHandler* ObjectHandler = nullptr;
+
+	Object::Mesh* Cube1 = nullptr;
+	Object::Mesh* Cube2 = nullptr;
 
 	Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext;
 	Microsoft::WRL::ComPtr<ID3D11Device> _device;
