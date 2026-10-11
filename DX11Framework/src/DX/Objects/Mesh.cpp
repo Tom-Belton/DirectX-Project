@@ -1,0 +1,95 @@
+#include "Mesh.h"
+
+#include"../Util.h"
+
+namespace Object
+{
+	Mesh::Mesh(Microsoft::WRL::ComPtr<ID3D11Device>& device, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize)
+	{
+		// Creates the vertex data
+		D3D11_BUFFER_DESC vertexBufferDesc = {};
+		vertexBufferDesc.ByteWidth = sizeof(SimpleVertex) * vertexSize;
+		vertexBufferDesc.Usage = D3D11_USAGE_IMMUTABLE;
+		vertexBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+
+		D3D11_SUBRESOURCE_DATA formattedVertexData = { vertexData };
+		// Creates the vertex buffer and gives it to the OutData
+		ThrowOnFail(device->CreateBuffer(&vertexBufferDesc, &formattedVertexData, m_DrawData.VertexBuffer.GetAddressOf()));
+
+		// Creates the index data
+		D3D11_BUFFER_DESC indexBufferDesc = {};
+		indexBufferDesc.ByteWidth = sizeof(WORD) * indexSize;
+		indexBufferDesc.Usage = D3D11_USAGE_IMMUTABLE;
+		indexBufferDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
+
+		D3D11_SUBRESOURCE_DATA formattedIndexData = { indexData };
+		// Creates the index buffer and gives it to the OutData
+		ThrowOnFail(device->CreateBuffer(&indexBufferDesc, &formattedIndexData, m_DrawData.IndexBuffer.GetAddressOf()));
+		m_DrawData.IndexSize = indexSize;
+	}
+
+	void Mesh::UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix)
+	{
+		// Move to gpu
+		// Need to update the forward vectors
+		DirectX::XMMATRIX localTransform = DirectX::XMMatrixRotationRollPitchYaw(GetXYZ(m_MeshRotation)) * DirectX::XMMatrixTranslation(GetXYZ(m_LocalLocation));
+		DirectX::XMMATRIX worldTransform = localTransform * DirectX::XMMatrixTranslation(GetXYZ(m_WorldLocation));
+
+		// DirectX::XMMATRIX location = DirectX::XMMatrixTranslation(GetXYZ(WorldLocation)) * DirectX::XMMatrixTranslation(GetXYZ(LocalLocation));
+		DirectX::XMStoreFloat4x4(&m_MatrixTranspose, worldTransform * parentMatrix);
+
+	}
+	DrawData Mesh::GetDrawData() const { return m_DrawData; }
+
+	void Mesh::SetVertexShader(Microsoft::WRL::ComPtr<ID3D11VertexShader> vertShader)
+	{
+		m_DrawData.VertexShader = vertShader;
+	}
+
+	void Mesh::SetFragmentShader(Microsoft::WRL::ComPtr<ID3D11PixelShader> fragShader)
+	{
+		m_DrawData.FragmentShader = fragShader;
+
+	}
+
+
+	DirectX::XMFLOAT4X4* Mesh::GetTransposePointer() { return &m_MatrixTranspose; }
+
+	Location Mesh::GetWorldLocation() { return Parent ? m_WorldLocation + Parent->GetLocalLocation() + Parent->GetWorldLocation() : m_WorldLocation; }
+	void Mesh::SetWorldLocation(Location newLoc)
+	{
+		m_WorldLocation = newLoc;
+
+		// Gets affected by the parent
+		DirectX::XMFLOAT4X4 parentMatrix;
+		DirectX::XMStoreFloat4x4(&parentMatrix, DirectX::XMMatrixIdentity());
+		if (Parent) { parentMatrix = Parent->m_MatrixTranspose; }
+		UpdateWorldTranspose(DirectX::XMLoadFloat4x4(&parentMatrix));
+
+	}
+
+	Location Mesh::GetLocalLocation() const { return m_LocalLocation; }
+	void Mesh::SetLocalLocation(Location newLoc)
+	{
+		m_LocalLocation = newLoc;
+
+		// Gets affected by the parent
+		DirectX::XMFLOAT4X4 parentMatrix;
+		DirectX::XMStoreFloat4x4(&parentMatrix, DirectX::XMMatrixIdentity());
+		if (Parent) { parentMatrix = Parent->m_MatrixTranspose; }
+		UpdateWorldTranspose(DirectX::XMLoadFloat4x4(&parentMatrix));
+	}
+
+	Rotation Mesh::GetRotation() const { return m_MeshRotation; }
+	void Mesh::SetRotation(Rotation newRot)
+	{
+		m_MeshRotation = newRot;
+
+		// Gets affected by the parent
+		DirectX::XMFLOAT4X4 parentMatrix;
+		DirectX::XMStoreFloat4x4(&parentMatrix, DirectX::XMMatrixIdentity());
+		if (Parent) { parentMatrix = Parent->m_MatrixTranspose; }
+
+		UpdateWorldTranspose(DirectX::XMLoadFloat4x4(&parentMatrix));
+	}
+}

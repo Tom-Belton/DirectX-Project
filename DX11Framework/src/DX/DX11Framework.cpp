@@ -32,6 +32,8 @@ LRESULT DX11Framework::HandleMessage(HWND hWnd, UINT message, WPARAM wParam, LPA
 
 void DX11Framework::Initialise(HINSTANCE hInstance, int nShowCmd)
 {
+    ObjectHandler = new Handler::Mesh::ObjectHandler();
+
     CreateWindowHandle(hInstance, nShowCmd);
     CreateD3DDevice();
     CreateSwapChainAndFrameBuffer();
@@ -129,6 +131,7 @@ void DX11Framework::CreateZBuffer()
     dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
     dsDesc.DepthFunc = D3D11_COMPARISON_LESS;
 
+    // Creates the depth stencial state
     Microsoft::WRL::ComPtr<ID3D11DepthStencilState> pDSState;
     ThrowOnFail(_device->CreateDepthStencilState(&dsDesc, &pDSState));
 
@@ -186,27 +189,51 @@ void DX11Framework::InitShadersAndInputLayout()
 {    
     Microsoft::WRL::ComPtr<ID3DBlob> vertexShaderBlob;
 
-    CompileShader(L"SimpleShaders.hlsl", "VS_main", "vs_5_0", vertexShaderBlob);
-    ThrowOnFail(_device->CreateVertexShader(vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize(), nullptr, _vertexShader.GetAddressOf()));
+    CompileShader(L"Shaders/Vertex/SimpleShaders.hlsl", "main", "vs_5_0", vertexShaderBlob);
+    ThrowOnFail(_device->CreateVertexShader(vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize(), nullptr, _vertexShaderSimple.GetAddressOf()));
 
-    D3D11_INPUT_ELEMENT_DESC inputElementDesc[] =
+    D3D11_INPUT_ELEMENT_DESC inputElementDescSimple[] =
     {
         { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA,   0 },
         { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
     };
 
-    ThrowOnFail(_device->CreateInputLayout(inputElementDesc, ARRAYSIZE(inputElementDesc), vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize(), _inputLayout.GetAddressOf()));
+    ThrowOnFail(_device->CreateInputLayout(inputElementDescSimple, ARRAYSIZE(inputElementDescSimple), vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize(), _inputLayoutSimple.GetAddressOf()));
     ///////////////////////////////////////////////////////////////////////////////////////////////
 
-    Microsoft::WRL::ComPtr<ID3DBlob> pixelShaderBlob;
-    CompileShader(L"SimpleShaders.hlsl", "PS_main", "ps_5_0", pixelShaderBlob);
+    Microsoft::WRL::ComPtr<ID3DBlob> pixelShaderBlob1;
+    CompileShader(L"Shaders/Fragment/SimpleShaders.hlsl", "main", "ps_5_0", pixelShaderBlob1);
 
-    ThrowOnFail(_device->CreatePixelShader(pixelShaderBlob->GetBufferPointer(), pixelShaderBlob->GetBufferSize(), nullptr, _pixelShader.GetAddressOf()));
+    ThrowOnFail(_device->CreatePixelShader(pixelShaderBlob1->GetBufferPointer(), pixelShaderBlob1->GetBufferSize(), nullptr, _pixelShaderSimple.GetAddressOf()));
+
+
+
+
+
+
+    Microsoft::WRL::ComPtr<ID3DBlob> vertexShaderCustom;
+
+    CompileShader(L"Shaders/Vertex/CustomShaders.hlsl", "main", "vs_5_0", vertexShaderCustom);
+    ThrowOnFail(_device->CreateVertexShader(vertexShaderCustom->GetBufferPointer(), vertexShaderCustom->GetBufferSize(), nullptr, _vertexShaderCustom.GetAddressOf()));
+
+    D3D11_INPUT_ELEMENT_DESC inputElementDescCustom[] =
+    {
+        { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+        { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+    };
+
+    ThrowOnFail(_device->CreateInputLayout(inputElementDescCustom, ARRAYSIZE(inputElementDescCustom), vertexShaderCustom->GetBufferPointer(), vertexShaderCustom->GetBufferSize(), _inputLayoutCustom.GetAddressOf()));
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    Microsoft::WRL::ComPtr<ID3DBlob> pixelShaderBlob2;
+    CompileShader(L"Shaders/Fragment/CustomShaders.hlsl", "main", "ps_5_0", pixelShaderBlob2);
+
+    ThrowOnFail(_device->CreatePixelShader(pixelShaderBlob2->GetBufferPointer(), pixelShaderBlob2->GetBufferSize(), nullptr, _pixelShaderCustom.GetAddressOf()));
 }
 
 void DX11Framework::InitVertexIndexBuffers()
 {
-    Handler::Mesh::SimpleVertex VertexData[] = 
+    Object::SimpleVertex VertexData[] = 
     {
         // Face One
 
@@ -235,16 +262,19 @@ void DX11Framework::InitVertexIndexBuffers()
         4, 5, 1,    1, 0, 4
     };
     // Cube 1
-    Handler::Mesh::CreateObject(Cube1, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
-    Cube1->VertexShader = _vertexShader;
-    Cube1->PixelShader = _pixelShader;
-    Handler::Mesh::AddToDraw(Cube1);
+    Cube1 = new Object::Mesh(_device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
+    Cube1->SetVertexShader(_vertexShaderSimple);
+    Cube1->SetFragmentShader(_pixelShaderSimple);
 
     // Cube 2
-    Handler::Mesh::CreateObject(Cube2, _device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
-    Cube2->VertexShader = _vertexShader;
-    Cube2->PixelShader = _pixelShader;
-    Handler::Mesh::AddToDraw(Cube2);
+    Cube2 = new Object::Mesh(_device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
+    Cube2->SetVertexShader(_vertexShaderCustom);
+    Cube2->SetFragmentShader(_pixelShaderCustom);
+    
+    Cube2->Parent = Cube1;
+    ObjectHandler->AddObject(Cube1);
+    ObjectHandler->AddObject(Cube2);
+
 }
 
 //ImGui is a simple UI framework for development, it is not designed for release quality UI
@@ -280,7 +310,7 @@ void DX11Framework::InitPipelineVariables()
 {
     //Input Assembler
     _immediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);   
-    _immediateContext->IASetInputLayout(_inputLayout.Get());
+    _immediateContext->IASetInputLayout(_inputLayoutSimple.Get());
 
     //Rasterizer
     D3D11_RASTERIZER_DESC rasterizerDesc = {};
@@ -302,7 +332,7 @@ void DX11Framework::InitPipelineVariables()
     _immediateContext->RSSetViewports(1, &_viewport);
 
     //Constant Buffer
-    Handler::Mesh::InitConstantBuffer(_immediateContext, _device);
+    ObjectHandler->InitConstantBuffer(_immediateContext, _device);
 }
 
 void DX11Framework::InitRunTimeData()
@@ -339,8 +369,13 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
-    DirectX::XMStoreFloat4x4(&Cube1->WorldTranspose, DirectX::XMMatrixRotationX(simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 0.0f));
-    DirectX::XMStoreFloat4x4(&Cube2->WorldTranspose, DirectX::XMMatrixRotationY(-simpleCount) * DirectX::XMMatrixTranslation(0.0f, 0.0f, 0.0f));
+   
+    Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
+    Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, -5.0f });
+
+    Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
+    Cube2->SetRotation(Rotation{ simpleCount,  0.0f, 0.0f });
+
 
     if (IsKeyActive(SCANCODE_A))
     {
@@ -349,7 +384,6 @@ void DX11Framework::Update()
     else
     {
         _immediateContext->RSSetState(_rasterizerState.Get());
-
     }
 
     simpleCount += deltaTime;
@@ -368,7 +402,7 @@ void DX11Framework::Draw()
     
     
     //Set object variables and draw
-    Handler::Mesh::DrawAll(_immediateContext, Camera);
+    ObjectHandler->DrawAll(_immediateContext, Camera);
 
     //UI renders last, as this is painted over whatever is on screen
     RenderUI();

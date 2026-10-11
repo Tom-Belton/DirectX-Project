@@ -1,0 +1,83 @@
+#pragma once
+#include "Transforms.h"
+
+#include <DirectXMath.h>
+#include <d3d11_4.h>
+#include <vector>
+#include <wrl.h>
+
+
+namespace Object
+{
+	struct ConstantBufferData
+	{
+		DirectX::XMMATRIX Projection;
+		DirectX::XMMATRIX View;
+		DirectX::XMMATRIX World;
+	};
+
+	struct SimpleVertex
+	{
+		DirectX::XMFLOAT3 Position;
+		DirectX::XMFLOAT4 Color;
+	};
+
+	struct DrawData
+	{
+
+		Microsoft::WRL::ComPtr<ID3D11Buffer> VertexBuffer;
+		Microsoft::WRL::ComPtr<ID3D11Buffer> IndexBuffer;
+
+		Microsoft::WRL::ComPtr<ID3D11VertexShader> VertexShader = nullptr;
+		Microsoft::WRL::ComPtr<ID3D11PixelShader> FragmentShader = nullptr;
+
+		unsigned int IndexSize = 0;
+
+	};
+
+	class Mesh
+	{
+	public:
+		int Code = -1;
+
+		Mesh* Parent = nullptr;
+		std::vector<Mesh*> Children = {};
+
+		ConstantBufferData cbData = {};
+
+		Mesh(Microsoft::WRL::ComPtr<ID3D11Device>& device, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
+
+		void UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix);
+
+
+		// Getters and setters
+		DrawData GetDrawData() const;
+
+		void SetVertexShader(Microsoft::WRL::ComPtr<ID3D11VertexShader> vertShader);
+		void SetFragmentShader(Microsoft::WRL::ComPtr<ID3D11PixelShader> fragShader);
+
+
+		// Transpose
+		DirectX::XMFLOAT4X4* GetTransposePointer();
+
+		Location GetWorldLocation();
+		void SetWorldLocation(Location newLoc);
+
+		Location GetLocalLocation() const;
+		void SetLocalLocation(Location newLoc);
+
+		Rotation GetRotation() const;
+		void SetRotation(Rotation newRot);
+
+
+	private:
+		DirectX::XMFLOAT4X4 m_MatrixTranspose;
+
+		DrawData m_DrawData = {};
+
+		Location m_WorldLocation = {};
+		Location m_LocalLocation = {};
+
+		Rotation m_MeshRotation = {};
+	};
+}

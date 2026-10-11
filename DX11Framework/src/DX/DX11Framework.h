@@ -1,14 +1,14 @@
 #pragma once
 
 #include "Objects/MeshHandler.h"
+#include "Objects/Mesh.h"
 
 #include <windows.h>
 #include <d3d11_4.h>
 #include <d3dcompiler.h>
-#include <DirectXMath.h>
 #include <wrl.h>
 #include <string>
-#include <array>
+
 
 class DX11Framework
 {
@@ -20,8 +20,10 @@ private:
 
 	int _bufferCount = 2;
 
-	Handler::Mesh::MeshInfo* Cube1 = nullptr;
-	Handler::Mesh::MeshInfo* Cube2 = nullptr;
+	Handler::Mesh::ObjectHandler* ObjectHandler = nullptr;
+
+	Object::Mesh* Cube1 = nullptr;
+	Object::Mesh* Cube2 = nullptr;
 
 	Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext;
 	Microsoft::WRL::ComPtr<ID3D11Device> _device;
@@ -35,11 +37,17 @@ private:
 
 	Microsoft::WRL::ComPtr<ID3D11RasterizerState> _rasterizerState;
 	Microsoft::WRL::ComPtr<ID3D11RasterizerState> _wireframeState;
-	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShader;
-	Microsoft::WRL::ComPtr<ID3D11InputLayout> _inputLayout;
-	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShader;
+	
 	Microsoft::WRL::ComPtr<ID3D11Buffer> _vertexBuffer;
 	Microsoft::WRL::ComPtr<ID3D11Buffer> _indexBuffer;
+
+	Microsoft::WRL::ComPtr<ID3D11InputLayout> _inputLayoutSimple;
+	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShaderSimple;
+	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShaderSimple;
+
+	Microsoft::WRL::ComPtr<ID3D11InputLayout> _inputLayoutCustom;
+	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShaderCustom;
+	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShaderCustom;
 
 	HWND _windowHandle;
 
