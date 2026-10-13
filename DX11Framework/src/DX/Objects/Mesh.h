@@ -30,7 +30,7 @@ namespace Object
 
 	struct DrawData
 	{
-
+		Microsoft::WRL::ComPtr<ID3D11InputLayout> InputLayout;
 		Microsoft::WRL::ComPtr<ID3D11Buffer> VertexBuffer;
 		Microsoft::WRL::ComPtr<ID3D11Buffer> IndexBuffer;
 
@@ -62,9 +62,10 @@ namespace Object
 		// Getters and setters
 		DrawData GetDrawData() const;
 
+		void SetInputLayout(Microsoft::WRL::ComPtr<ID3D11InputLayout>);
 		void SetVertexShader(Microsoft::WRL::ComPtr<ID3D11VertexShader> vertShader);
 		void SetFragmentShader(Microsoft::WRL::ComPtr<ID3D11PixelShader> fragShader);
-
+		
 
 		// Transpose
 		DirectX::XMFLOAT4X4* GetTransposePointer();

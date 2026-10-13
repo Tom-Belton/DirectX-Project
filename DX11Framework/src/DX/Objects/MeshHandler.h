@@ -44,7 +44,6 @@ namespace Handler
 
 			std::vector<Object::Mesh*> DrawList = {};
 
-			void Draw(Object::Mesh* mesh, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Camera& camera);
 
 		};
 		

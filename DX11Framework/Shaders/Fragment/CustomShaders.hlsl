@@ -13,12 +13,9 @@ struct InVals
 };
 
 float4 main(InVals input) : SV_TARGET
-{
-    float3 N = normalize(input.normal);
-    float3 L = normalize(input.direction);
+{   
+    float3 lightDirection = normalize(input.direction - input.PosW);
+    float1 diffuse = saturate(dot(lightDirection, input.normal));
     
-    float val = saturate(dot(N, L));
-    float3 diffuseLighting = input.ambiant.rgb + (input.diffuse.rgb * val);;
-    
-    return float4(diffuseLighting, 1.0f);
+    return diffuse;
 }

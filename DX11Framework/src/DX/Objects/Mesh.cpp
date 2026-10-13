@@ -45,6 +45,11 @@ namespace Object
 	}
 	DrawData Mesh::GetDrawData() const { return m_DrawData; }
 
+	void Mesh::SetInputLayout(Microsoft::WRL::ComPtr<ID3D11InputLayout> layOut)
+	{
+		m_DrawData.InputLayout = layOut;
+	}
+
 	void Mesh::SetVertexShader(Microsoft::WRL::ComPtr<ID3D11VertexShader> vertShader)
 	{
 		m_DrawData.VertexShader = vertShader;
@@ -53,7 +58,6 @@ namespace Object
 	void Mesh::SetFragmentShader(Microsoft::WRL::ComPtr<ID3D11PixelShader> fragShader)
 	{
 		m_DrawData.FragmentShader = fragShader;
-
 	}
 
 
