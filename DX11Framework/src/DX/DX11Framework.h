@@ -53,11 +53,7 @@ private:
 
 
 	Handler::Mesh::Camera Camera;
-	//// DirectX::XMFLOAT4X4 _World;
-	//DirectX::XMFLOAT4X4 _View;
-	//DirectX::XMFLOAT4X4 _Projection;
-
-
+	
 	float simpleCount = 0;
 	float deltaTime = 0;
 

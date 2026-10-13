@@ -195,7 +195,8 @@ void DX11Framework::InitShadersAndInputLayout()
     D3D11_INPUT_ELEMENT_DESC inputElementDescSimple[] =
     {
         { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA,   0 },
-        { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
+        { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+
     };
 
     ThrowOnFail(_device->CreateInputLayout(inputElementDescSimple, ARRAYSIZE(inputElementDescSimple), vertexShaderBlob->GetBufferPointer(), vertexShaderBlob->GetBufferSize(), _inputLayoutSimple.GetAddressOf()));
@@ -219,7 +220,7 @@ void DX11Framework::InitShadersAndInputLayout()
     D3D11_INPUT_ELEMENT_DESC inputElementDescCustom[] =
     {
         { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
-        { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA, 0 },
+        { "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
     };
 
     ThrowOnFail(_device->CreateInputLayout(inputElementDescCustom, ARRAYSIZE(inputElementDescCustom), vertexShaderCustom->GetBufferPointer(), vertexShaderCustom->GetBufferSize(), _inputLayoutCustom.GetAddressOf()));
@@ -233,20 +234,23 @@ void DX11Framework::InitShadersAndInputLayout()
 
 void DX11Framework::InitVertexIndexBuffers()
 {
+
+    /*
+    
     Object::SimpleVertex VertexData[] = 
     {
         // Face One
 
         //Position                     //Color             
-        { DirectX::XMFLOAT3(-1.00f,  -1.00f, 1.00f), DirectX::XMFLOAT4(1.0f,  0.0f, 0.0f,  0.0f)},
-        { DirectX::XMFLOAT3(1.00f,  -1.00f, 1.00f),  DirectX::XMFLOAT4(0.0f,  1.0f, 0.0f,  0.0f)},
-        { DirectX::XMFLOAT3(1.00f, 1.00f, 1.00f), DirectX::XMFLOAT4(0.0f,  0.0f, 1.0f,  0.0f)},
-        { DirectX::XMFLOAT3(-1.00f, 1.00f, 1.00f),  DirectX::XMFLOAT4(1.0f,  1.0f, 1.0f,  0.0f)},
+        { DirectX::XMFLOAT3(-1.00f,  -1.00f, 1.00f), DirectX::XMFLOAT3(1.0f,  0.0f, 0.0f)},
+        { DirectX::XMFLOAT3(1.00f,  -1.00f, 1.00f),  DirectX::XMFLOAT3(0.0f,  1.0f, 0.0f)},
+        { DirectX::XMFLOAT3(1.00f, 1.00f, 1.00f), DirectX::XMFLOAT3(0.0f,  0.0f, 1.0f)},
+        { DirectX::XMFLOAT3(-1.00f, 1.00f, 1.00f),  DirectX::XMFLOAT3(1.0f,  1.0f, 1.0f)},
 
-        { DirectX::XMFLOAT3(-1.00f,  -1.00f, -1.00f), DirectX::XMFLOAT4(1.0f,  0.0f, 0.0f,  0.0f)},
-        { DirectX::XMFLOAT3(1.00f,  -1.00f, -1.00f), DirectX::XMFLOAT4(0.0f,  1.0f, 0.0f,  0.0f)},
-        { DirectX::XMFLOAT3(1.00f, 1.00f, -1.00f), DirectX::XMFLOAT4(0.0f,  0.0f, 1.0f,  0.0f)},
-        { DirectX::XMFLOAT3(-1.00f, 1.00f, -1.00f),  DirectX::XMFLOAT4(1.0f,  1.0f, 1.0f,  0.0f)},
+        { DirectX::XMFLOAT3(-1.00f,  -1.00f, -1.00f), DirectX::XMFLOAT3(1.0f,  0.0f, 0.0f)},
+        { DirectX::XMFLOAT3(1.00f,  -1.00f, -1.00f), DirectX::XMFLOAT3(0.0f,  1.0f, 0.0f)},
+        { DirectX::XMFLOAT3(1.00f, 1.00f, -1.00f), DirectX::XMFLOAT3(0.0f,  0.0f, 1.0f)},
+        { DirectX::XMFLOAT3(-1.00f, 1.00f, -1.00f),  DirectX::XMFLOAT3(1.0f,  1.0f, 1.0f)},
     };
 
     ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -260,6 +264,60 @@ void DX11Framework::InitVertexIndexBuffers()
         1, 5, 6,    6, 2, 1,
         3, 2, 6,    6, 7, 3,
         4, 5, 1,    1, 0, 4
+    };
+    
+    */
+    Object::SimpleVertex VertexData[] = 
+    {
+        // Face One
+
+        //Position                     //Color             
+        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f) }, // Bottom-Left
+        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f) }, // Top-Left
+        { DirectX::XMFLOAT3(1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f) }, // Top-Right
+        { DirectX::XMFLOAT3(1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f) }, // Bottom-Right
+
+        // --- Back Face (Normal pointing +Z) ---
+        { DirectX::XMFLOAT3(1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f) },
+        { DirectX::XMFLOAT3(1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f) },
+        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f) },
+        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f) },
+
+        // --- Top Face (Normal pointing +Y) ---
+        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f,  1.0f, 0.0f) },
+        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f,  1.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f,  1.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f,  1.0f, 0.0f) },
+
+        // --- Bottom Face (Normal pointing -Y) ---
+        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f) },
+        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f) },
+
+        // --- Left Face (Normal pointing -X) ---
+        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f) },
+        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f) },
+        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f) },
+        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f) },
+
+        // --- Right Face (Normal pointing +X) ---
+        { DirectX::XMFLOAT3(1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f) }
+    };
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    WORD IndexData[] =
+    {
+        0,  1,  2,    0,  2,  3,  // Front
+        4,  5,  6,    4,  6,  7,  // Back
+        8,  9,  10,   8,  10, 11, // Top
+        12, 13, 14,   12, 14, 15, // Bottom
+        16, 17, 18,   16, 18, 19, // Left
+        20, 21, 22,   20, 22, 23  // Right
     };
     // Cube 1
     Cube1 = new Object::Mesh(_device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));

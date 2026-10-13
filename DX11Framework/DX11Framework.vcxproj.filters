@@ -107,6 +107,9 @@
     <ClInclude Include="src\DX\Objects\Mesh.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\DX\Objects\Lighting.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shaders\Vertex\CustomShaders.hlsl" />

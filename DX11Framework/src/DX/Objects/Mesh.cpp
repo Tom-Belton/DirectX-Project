@@ -26,6 +26,10 @@ namespace Object
 		// Creates the index buffer and gives it to the OutData
 		ThrowOnFail(device->CreateBuffer(&indexBufferDesc, &formattedIndexData, m_DrawData.IndexBuffer.GetAddressOf()));
 		m_DrawData.IndexSize = indexSize;
+
+		DefaultMaterial.Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+		DirectionalLight.Diffuse = DirectX::XMFLOAT4(0.6f, 0.6f, 0.6f, 1.0f);
+
 	}
 
 	void Mesh::UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix)

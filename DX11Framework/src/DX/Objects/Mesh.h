@@ -1,5 +1,6 @@
 #pragma once
 #include "Transforms.h"
+#include "Lighting.h"
 
 #include <DirectXMath.h>
 #include <d3d11_4.h>
@@ -14,12 +15,17 @@ namespace Object
 		DirectX::XMMATRIX Projection;
 		DirectX::XMMATRIX View;
 		DirectX::XMMATRIX World;
+
+		// Color/ Light Data
+		DirectX::XMFLOAT4 Ambiant;
+		DirectX::XMFLOAT4 Diffuse;
+		DirectX::XMFLOAT3 Lighting;
 	};
 
 	struct SimpleVertex
 	{
 		DirectX::XMFLOAT3 Position;
-		DirectX::XMFLOAT4 Color;
+		DirectX::XMFLOAT3 Normal;
 	};
 
 	struct DrawData
@@ -49,6 +55,9 @@ namespace Object
 
 		void UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix);
 
+
+		Material DefaultMaterial;
+		Light DirectionalLight;
 
 		// Getters and setters
 		DrawData GetDrawData() const;

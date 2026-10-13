@@ -19,6 +19,11 @@ namespace Handler
 			data->cbData.View = XMMatrixTranspose(XMLoadFloat4x4(&camera.View));
 			data->cbData.Projection = XMMatrixTranspose(XMLoadFloat4x4(&camera.Projection));
 			data->cbData.World = DirectX::XMMatrixTranspose(XMLoadFloat4x4(data->GetTransposePointer()));
+
+
+			data->cbData.Ambiant = data->DefaultMaterial.Diffuse;
+			data->cbData.Diffuse = data->DirectionalLight.Diffuse;
+			data->cbData.Lighting = data->DirectionalLight.Direction;
 		}
 
 		ObjectHandler::ObjectHandler()
