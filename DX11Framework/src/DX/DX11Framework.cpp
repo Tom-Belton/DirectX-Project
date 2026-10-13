@@ -32,17 +32,20 @@ LRESULT DX11Framework::HandleMessage(HWND hWnd, UINT message, WPARAM wParam, LPA
 
 void DX11Framework::Initialise(HINSTANCE hInstance, int nShowCmd)
 {
-    ObjectHandler = new Handler::Mesh::ObjectHandler();
+   
 
     CreateWindowHandle(hInstance, nShowCmd);
     CreateD3DDevice();
     CreateSwapChainAndFrameBuffer();
+
+    ObjectHandler = new Handler::Mesh::ObjectHandler();
+    Camera = new Object::Camera(_immediateContext, _WindowWidth, _WindowHeight);
+    
     CreateZBuffer();
     InitShadersAndInputLayout();
     InitVertexIndexBuffers();
     InitImGui();
     InitPipelineVariables();
-    InitRunTimeData();
 }
 
 void DX11Framework::CreateWindowHandle(HINSTANCE hInstance, int nCmdShow)
@@ -327,27 +330,8 @@ void DX11Framework::InitPipelineVariables()
 
     _immediateContext->RSSetState(_rasterizerState.Get());
 
-    //Viewport Values
-    _viewport = { 0.0f, 0.0f, (float)_WindowWidth, (float)_WindowHeight, 0.0f, 1.0f };
-    _immediateContext->RSSetViewports(1, &_viewport);
-
     //Constant Buffer
     ObjectHandler->InitConstantBuffer(_immediateContext, _device);
-}
-
-void DX11Framework::InitRunTimeData()
-{    
-    //Camera
-    DirectX::XMFLOAT3 Eye = DirectX::XMFLOAT3(0, 0, -3.0f);
-    DirectX::XMFLOAT3 At = DirectX::XMFLOAT3(0, 0, 0);
-    DirectX::XMFLOAT3 Up = DirectX::XMFLOAT3(0, 1, 0);
-
-    DirectX::XMStoreFloat4x4(&Camera.View, DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&Eye), DirectX::XMLoadFloat3(&At), DirectX::XMLoadFloat3(&Up)));
-
-    //Projection
-    float aspect = _viewport.Width / _viewport.Height;
-    DirectX::XMMATRIX perspective = DirectX::XMMatrixPerspectiveFovLH(DirectX::XMConvertToRadians(90), aspect, 0.01f, 100.0f);
-    DirectX::XMStoreFloat4x4(&Camera.Projection, perspective);
 }
 
 DX11Framework::~DX11Framework()
@@ -369,7 +353,7 @@ void DX11Framework::Update()
     deltaTime = (frameNow - frameStart) / 1000.0f;
     frameStart = frameNow;
 
-   
+
     Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
     Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, -5.0f });
 
@@ -377,9 +361,37 @@ void DX11Framework::Update()
     Cube2->SetRotation(Rotation{ simpleCount,  0.0f, 0.0f });
 
 
+    if (IsKeyActive(SCANCODE_Q))
+    {
+        Rotation newRot = Camera->GetRotation() + Rotation{ 0, 0.0001f, 0 };
+        Camera->SetRotation(newRot);
+    }
+    if (IsKeyActive(SCANCODE_E))
+    {
+        Rotation newRot = Camera->GetRotation() + Rotation{ 0, -0.0001f, 0 };
+        Camera->SetRotation(newRot);
+    }
+
+    if (IsKeyActive(SCANCODE_W))
+    {
+        Camera->Move(Location{ 0, 0, -0.001f });
+
+    }
+    if (IsKeyActive(SCANCODE_S))
+    {
+        Camera->Move(Location{ 0, 0, 0.001f });
+
+    }
+    if (IsKeyActive(SCANCODE_D))
+    {
+        Camera->Move(Location{ -0.001f, 0, 0 });
+
+    }
     if (IsKeyActive(SCANCODE_A))
     {
         _immediateContext->RSSetState(_wireframeState.Get());
+        Camera->Move(Location{ 0.001f, 0, 0 });
+
     }
     else
     {

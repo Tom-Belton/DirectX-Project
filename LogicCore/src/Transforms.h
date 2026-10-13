@@ -33,16 +33,6 @@ public:
 	float Y = 0.0f;
 	float Z = 0.0f;
 
-	Location operator+=(Vector other);
-	Location operator-=(Vector other);
-	Location operator*=(Vector other);
-	Location operator/=(Vector other);
-
-	Location operator+(Vector other);
-	Location operator-(Vector other);
-	Location operator*(Vector other);
-	Location operator/(Vector other);
-
 	Location operator+=(Location other);
 	Location operator-=(Location other);
 	Location operator*=(Location other);
@@ -65,11 +55,6 @@ public:
 	float X = 0.0f;
 	float Y = 0.0f;
 	float Z = 0.0f;
-
-	Rotation operator+=(Vector other);
-	Rotation operator-=(Vector other);
-	Rotation operator*=(Vector other);
-	Rotation operator/=(Vector other);
 
 	Rotation operator+(Vector other);
 	Rotation operator-(Vector other);

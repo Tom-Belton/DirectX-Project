@@ -3,247 +3,251 @@
 // Vectors
 Vector Vector::operator+=(Vector other)
 {
-	return Vector{ other.X + X, other.Y + Y, other.Z + Z };
+	this->X += other.X;
+	this->Y += other.Y;
+	this->Z += other.Z;
+
+	return *this;
 }
 Vector Vector::operator-=(Vector other)
 {
-	return Vector{ other.X - X, other.Y - Y, other.Z - Z };
+	this->X -= other.X;
+	this->Y -= other.Y;
+	this->Z -= other.Z;
+
+	return *this;
 }
 Vector Vector::operator*=(Vector other)
 {
-	return Vector{ other.X * X, other.Y * Y, other.Z * Z };
+	this->X *= other.X;
+	this->Y *= other.Y;
+	this->Z *= other.Z;
+
+	return *this;
 }
 Vector Vector::operator/=(Vector other)
 {
-	return Vector{ other.X / X, other.Y / Y, other.Z / Z };
+	this->X /= other.X;
+	this->Y /= other.Y;
+	this->Z /= other.Z;
+
+	return *this;
 }
 
 
 Vector Vector::operator+(Vector other)
 {
-	return Vector{ other.X + X, other.Y + Y, other.Z + Z };
+	Vector result = *this;
+	result += other;
+	return result;
 }
 Vector Vector::operator-(Vector other)
 {
-	return Vector{ other.X - X, other.Y - Y, other.Z - Z };
+	Vector result = *this;
+	result -= other;
+	return result;
 }
 Vector Vector::operator*(Vector other)
 {
-	return Vector{ other.X * X, other.Y * Y, other.Z * Z };
+	Vector result = *this;
+	result *= other;
+	return result;
 }
 Vector Vector::operator/(Vector other)
 {
-	return Vector{ X / other.X, Y / other.Y, Z / other.Z };
+	Vector result = *this;
+	result /= other;
+	return result;
 }
 
 
 Vector Vector::operator*=(float other)
 {
-	return Vector{ other * X, other * Y, other * Z };
+	this->X *= other; this->Y *= other; this->Z *= other;
+	return *this;
+
 }
 Vector Vector::operator/=(float other)
 {
-	return Vector{ X / other, Y / other, Z / other };
+	this->X /= other; this->Y /= other; this->Z /= other;
+	return *this;
 }
 Vector Vector::operator*(float other)
 {
-	return Vector{ other * X, other * Y, other * Z };
+	Vector result = *this; return result *= other;
 
 }
-Vector Vector::operator/(float other) 
+Vector Vector::operator/(float other)
 {
-	return Vector{ X / other, Y / other, Z / other };
+	Vector result = *this; return result /= other;
 }
 
 
 // Location
-
-// Vectors
-
-Location Location::operator+=(Vector other)
-{
-	return Location{ other.X + X, other.Y + Y, other.Z + Z };
-}
-Location Location::operator-=(Vector other)
-{
-	return Location{ other.X - X, other.Y - Y, other.Z - Z };
-}
-Location Location::operator*=(Vector other)
-{
-	return Location{ other.X * X, other.Y * Y, other.Z * Z };
-}
-Location Location::operator/=(Vector other)
-{
-	return Location{ other.X / X, other.Y / Y, other.Z / Z };
-}
-
-
-Location Location::operator+(Vector other)
-{
-	return Location{ other.X + X, other.Y + Y, other.Z + Z };
-}
-Location Location::operator-(Vector other)
-{
-	return Location{ other.X - X, other.Y - Y, other.Z - Z };
-}
-Location Location::operator*(Vector other)
-{
-	return Location{ other.X * X, other.Y * Y, other.Z * Z };
-}
-Location Location::operator/(Vector other)
-{
-	return Location{ X / other.X, Y / other.Y, Z / other.Z };
-}
-
-
-
-
-
 Location Location::operator+=(Location other)
 {
-	return Location{ other.X + X, other.Y + Y, other.Z + Z };
+	this->X += other.X;
+	this->Y += other.Y;
+	this->Z += other.Z;
+
+	return *this;
 }
 Location Location::operator-=(Location other)
 {
-	return Location{ other.X - X, other.Y - Y, other.Z - Z };
+	this->X -= other.X;
+	this->Y -= other.Y;
+	this->Z -= other.Z;
+
+	return *this;
 }
 Location Location::operator*=(Location other)
 {
-	return Location{ other.X * X, other.Y * Y, other.Z * Z };
+	this->X *= other.X;
+	this->Y *= other.Y;
+	this->Z *= other.Z;
+
+	return *this;
 }
 Location Location::operator/=(Location other)
 {
-	return Location{ other.X / X, other.Y / Y, other.Z / Z };
+	this->X /= other.X;
+	this->Y /= other.Y;
+	this->Z /= other.Z;
+	
+	return *this;
 }
 
 
 Location Location::operator+(Location other)
 {
-	return Location{ other.X + X, other.Y + Y, other.Z + Z };
+	Location result = *this;
+	result += other;        
+	return result;
 }
 Location Location::operator-(Location other)
 {
-	return Location{ other.X - X, other.Y - Y, other.Z - Z };
+	Location result = *this;
+	result -= other;
+	return result;
 }
 Location Location::operator*(Location other)
 {
-	return Location{ other.X * X, other.Y * Y, other.Z * Z };
+	Location result = *this;
+	result *= other;
+	return result;
 }
 Location Location::operator/(Location other)
 {
-	return Location{ X / other.X, Y / other.Y, Z / other.Z };
+	Location result = *this;
+	result /= other;
+	return result;
 }
 
 
 Location Location::operator*=(float other)
 {
-	return Location{ other * X, other * Y, other * Z };
+	this->X *= other; this->Y *= other; this->Z *= other;
+	return *this;
+
 }
 Location Location::operator/=(float other)
 {
-	return Location{ X / other, Y / other, Z / other };
+	this->X /= other; this->Y /= other; this->Z /= other;
+	return *this;
 }
 Location Location::operator*(float other)
 {
-	return Location{ other * X, other * Y, other * Z };
+	Location result = *this; return result *= other;
 
 }
 Location Location::operator/(float other)
 {
-	return Location{ X / other, Y / other, Z / other };
+	Location result = *this; return result /= other;
 }
+
+
+
+
 
 
 // Rotation
-Rotation Rotation::operator+=(Vector other)
-{
-	return Rotation{ other.X + X, other.Y + Y, other.Z + Z };
-}
-Rotation Rotation::operator-=(Vector other)
-{
-	return Rotation{ other.X - X, other.Y - Y, other.Z - Z };
-}
-Rotation Rotation::operator*=(Vector other)
-{
-	return Rotation{ other.X * X, other.Y * Y, other.Z * Z };
-}
-Rotation Rotation::operator/=(Vector other)
-{
-	return Rotation{ other.X / X, other.Y / Y, other.Z / Z };
-}
-
-
-Rotation Rotation::operator+(Vector other)
-{
-	return Rotation{ other.X + X, other.Y + Y, other.Z + Z };
-}
-Rotation Rotation::operator-(Vector other)
-{
-	return Rotation{ other.X - X, other.Y - Y, other.Z - Z };
-}
-Rotation Rotation::operator*(Vector other)
-{
-	return Rotation{ other.X * X, other.Y * Y, other.Z * Z };
-}
-Rotation Rotation::operator/(Vector other)
-{
-	return Rotation{ X / other.X, Y / other.Y, Z / other.Z };
-}
-
-
-
-
-
 Rotation Rotation::operator+=(Rotation other)
 {
-	return Rotation{ other.X + X, other.Y + Y, other.Z + Z };
+	this->X += other.X;
+	this->Y += other.Y;
+	this->Z += other.Z;
+
+	return *this;
 }
 Rotation Rotation::operator-=(Rotation other)
 {
-	return Rotation{ other.X - X, other.Y - Y, other.Z - Z };
+	this->X -= other.X;
+	this->Y -= other.Y;
+	this->Z -= other.Z;
+
+	return *this;
 }
 Rotation Rotation::operator*=(Rotation other)
 {
-	return Rotation{ other.X * X, other.Y * Y, other.Z * Z };
+	this->X *= other.X;
+	this->Y *= other.Y;
+	this->Z *= other.Z;
+
+	return *this;
 }
 Rotation Rotation::operator/=(Rotation other)
 {
-	return Rotation{ other.X / X, other.Y / Y, other.Z / Z };
+	this->X /= other.X;
+	this->Y /= other.Y;
+	this->Z /= other.Z;
+
+	return *this;
 }
 
 
 Rotation Rotation::operator+(Rotation other)
 {
-	return Rotation{ other.X + X, other.Y + Y, other.Z + Z };
+	Rotation result = *this;
+	result += other;
+	return result;
 }
 Rotation Rotation::operator-(Rotation other)
 {
-	return Rotation{ other.X - X, other.Y - Y, other.Z - Z };
+	Rotation result = *this;
+	result -= other;
+	return result;
 }
 Rotation Rotation::operator*(Rotation other)
 {
-	return Rotation{ other.X * X, other.Y * Y, other.Z * Z };
+	Rotation result = *this;
+	result *= other;
+	return result;
 }
 Rotation Rotation::operator/(Rotation other)
 {
-	return Rotation{ X / other.X, Y / other.Y, Z / other.Z };
+	Rotation result = *this;
+	result /= other;
+	return result;
 }
 
 
 Rotation Rotation::operator*=(float other)
 {
-	return Rotation{ other * X, other * Y, other * Z };
+	this->X *= other; this->Y *= other; this->Z *= other;
+	return *this;
+
 }
 Rotation Rotation::operator/=(float other)
 {
-	return Rotation{ X / other, Y / other, Z / other };
+	this->X /= other; this->Y /= other; this->Z /= other;
+	return *this;
 }
 Rotation Rotation::operator*(float other)
 {
-	return Rotation{ other * X, other * Y, other * Z };
+	Rotation result = *this; return result *= other;
 
 }
 Rotation Rotation::operator/(float other)
 {
-	return Rotation{ X / other, Y / other, Z / other };
+	Rotation result = *this; return result /= other;
 }

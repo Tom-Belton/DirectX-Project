@@ -2,7 +2,8 @@ cbuffer ConstantBuffer : register(b0)
 {
     float4x4 Projection;
     float4x4 View;
-    float4x4 World;
+    float4x4 CameraWorld;
+    float4x4 ObjectWorld;
 }
 
 struct Out
@@ -18,17 +19,12 @@ Out main(float3 Position : POSITION, float4 Color : COLOR)
     Out output = (Out) 0;
 
     float4 Pos4 = float4(Position, 1.0f);
-    output.position = mul(Pos4, World);
-    
-    // If we want the motion to be on the gpu
-    // output.position.y += sin(timeSinceStart);
-    
-    // DirectX::XMMATRIX localTransform = DirectX::XMMatrixRotationRollPitchYaw(GetXYZ(MeshRotation)) * DirectX::XMMatrixTranslation(GetXYZ(LocalLocation));
-    // DirectX::XMMATRIX worldTransform = localTransform * DirectX::XMMatrixTranslation(GetXYZ(WorldLocation));
-    
+    output.position = mul(Pos4, ObjectWorld);
+
     
     output.PosW = output.position;
     
+    output.position = mul(output.position, CameraWorld);
     output.position = mul(output.position, View);
     output.position = mul(output.position, Projection);
     

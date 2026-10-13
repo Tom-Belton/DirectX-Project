@@ -13,7 +13,8 @@ namespace Object
 	{
 		DirectX::XMMATRIX Projection;
 		DirectX::XMMATRIX View;
-		DirectX::XMMATRIX World;
+		DirectX::XMMATRIX CameraWorld;
+		DirectX::XMMATRIX ObjectWorld;
 	};
 
 	struct SimpleVertex
@@ -58,7 +59,7 @@ namespace Object
 
 
 		// Transpose
-		DirectX::XMFLOAT4X4* GetTransposePointer();
+		DirectX::XMFLOAT4X4* GetWorldTranspose();
 
 		Location GetWorldLocation();
 		void SetWorldLocation(Location newLoc);
