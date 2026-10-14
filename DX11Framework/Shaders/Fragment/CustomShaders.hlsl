@@ -1,21 +1,24 @@
 struct InVals
 {
     float4 position : SV_POSITION;
-    float3 PosW : WORLD_POSITION;
-    
+    float3 worldNormal : WORLD_NORMAL;
     
     // Lighting
-    float3 normal : NORMAL;
-    float3 direction : DIRECTION;
-    float4 ambiant : AMBIENT;
-    float4 diffuse : DIFFUSE;
+    float3 lightDirection : DIRECTION;
+    float4 ambient : AMBIENT;
+    float4 objDiffuse : OBJ_DIFFUSE;
+    float4 lightDiffuse : LIGHT_DIFFUSE;
     
 };
 
+// Pixel
 float4 main(InVals input) : SV_TARGET
 {   
-    float3 lightDirection = normalize(input.direction - input.PosW);
-    float1 diffuse = saturate(dot(lightDirection, input.normal));
+    float3 normal = normalize(input.worldNormal);
     
-    return diffuse;
+    float diffuseAmount = saturate(dot(input.lightDirection, normal));
+    float4 diffuse = diffuseAmount * (input.objDiffuse * input.lightDiffuse);
+    float4 color = input.ambient + diffuse;
+    
+    return color;
 }

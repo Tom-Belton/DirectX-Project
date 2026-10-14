@@ -4,6 +4,7 @@
 
 struct Material
 {
+	DirectX::XMFLOAT4 Ambient;
 	DirectX::XMFLOAT4 Diffuse;
 };
 

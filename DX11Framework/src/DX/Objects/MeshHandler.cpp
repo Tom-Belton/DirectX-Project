@@ -21,8 +21,10 @@ namespace Handler
 			data->cbData.World = DirectX::XMMatrixTranspose(XMLoadFloat4x4(data->GetTransposePointer()));
 
 
-			data->cbData.Ambiant = data->DefaultMaterial.Diffuse;
-			data->cbData.Diffuse = data->DirectionalLight.Diffuse;
+			data->cbData.Ambient = data->DefaultMaterial.Ambient;
+			data->cbData.ObjectDiffuse = data->DefaultMaterial.Diffuse;
+
+			data->cbData.LightDiffuse = data->DirectionalLight.Diffuse;
 			data->cbData.Lighting = data->DirectionalLight.Direction;
 		}
 

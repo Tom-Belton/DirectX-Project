@@ -17,8 +17,9 @@ namespace Object
 		DirectX::XMMATRIX World;
 
 		// Color/ Light Data
-		DirectX::XMFLOAT4 Ambiant;
-		DirectX::XMFLOAT4 Diffuse;
+		DirectX::XMFLOAT4 Ambient;
+		DirectX::XMFLOAT4 ObjectDiffuse;
+		DirectX::XMFLOAT4 LightDiffuse;
 		DirectX::XMFLOAT3 Lighting;
 	};
 

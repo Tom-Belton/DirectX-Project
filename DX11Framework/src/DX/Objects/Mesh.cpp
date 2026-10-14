@@ -27,7 +27,9 @@ namespace Object
 		ThrowOnFail(device->CreateBuffer(&indexBufferDesc, &formattedIndexData, m_DrawData.IndexBuffer.GetAddressOf()));
 		m_DrawData.IndexSize = indexSize;
 
+		DefaultMaterial.Ambient = DirectX::XMFLOAT4(1.0f, 0.0f, 0.0f, 1.0f);
 		DefaultMaterial.Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+
 		DirectionalLight.Diffuse = DirectX::XMFLOAT4(0.6f, 0.6f, 0.6f, 1.0f);
 
 	}
