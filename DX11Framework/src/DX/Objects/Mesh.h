@@ -20,7 +20,8 @@ namespace Object
 		DirectX::XMFLOAT4 Ambient;
 		DirectX::XMFLOAT4 ObjectDiffuse;
 		DirectX::XMFLOAT4 LightDiffuse;
-		DirectX::XMFLOAT3 Lighting;
+		float Specular;
+		DirectX::XMFLOAT3 LightDirection;
 	};
 
 	struct SimpleVertex
@@ -58,7 +59,7 @@ namespace Object
 
 
 		Material DefaultMaterial;
-		Light DirectionalLight;
+		Light DirectionalLight; // Temp light
 
 		// Getters and setters
 		DrawData GetDrawData() const;

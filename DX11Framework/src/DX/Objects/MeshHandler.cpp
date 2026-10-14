@@ -21,11 +21,13 @@ namespace Handler
 			data->cbData.World = DirectX::XMMatrixTranspose(XMLoadFloat4x4(data->GetTransposePointer()));
 
 
+			// Assignes color info
 			data->cbData.Ambient = data->DefaultMaterial.Ambient;
 			data->cbData.ObjectDiffuse = data->DefaultMaterial.Diffuse;
+			data->cbData.Specular = data->DefaultMaterial.Specular;
 
 			data->cbData.LightDiffuse = data->DirectionalLight.Diffuse;
-			data->cbData.Lighting = data->DirectionalLight.Direction;
+			data->cbData.LightDirection = data->DirectionalLight.Direction;
 		}
 
 		ObjectHandler::ObjectHandler()

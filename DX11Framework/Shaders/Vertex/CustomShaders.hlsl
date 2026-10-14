@@ -7,18 +7,22 @@ cbuffer ConstantBuffer : register(b0)
     float4 ambient;
     float4 objDiffuse;
     float4 lightDiffuse;
+    float1 specular;
     float3 direction;
+    
 }
 struct Out
 {
     float4 position : SV_POSITION;
     float3 worldNormal : WORLD_NORMAL;
+    float3 cameraPos : CAMERA_POSITION;
 
     // Lighting
-    float3 lightDirection : DIRECTION;
     float4 ambient : AMBIENT;
     float4 objDiffuse : OBJ_DIFFUSE;
     float4 lightDiffuse : LIGHT_DIFFUSE;
+    float1 specular : SPECULAR;
+    float3 lightDirection : DIRECTION;
     
 };
 
@@ -34,6 +38,8 @@ Out main(float3 Position : POSITION, float3 Normal : NORMAL)
     // normalize(mul(Normal, (float3x3) World));
     output.lightDirection = normalize(direction - output.position.xyz);
     
+    output.cameraPos = output.position;
+    
     output.position = mul(output.position, View);
     output.position = mul(output.position, Projection);
     
@@ -41,6 +47,7 @@ Out main(float3 Position : POSITION, float3 Normal : NORMAL)
     output.ambient = ambient;
     output.objDiffuse = objDiffuse;
     output.lightDiffuse = lightDiffuse;
+    output.specular = specular;
     
     return output;
 }
