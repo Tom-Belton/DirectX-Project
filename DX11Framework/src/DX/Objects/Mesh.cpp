@@ -28,7 +28,7 @@ namespace Object
 		m_DrawData.IndexSize = indexSize;
 
 		// Sets up default material details
-		DefaultMaterial.Ambient = DirectX::XMFLOAT4(1.0f, 0.0f, 0.0f, 1.0f);
+		DefaultMaterial.Ambient = DirectX::XMFLOAT4(0.6f, 0.6f, 0.6f, 1.0f);
 		DefaultMaterial.Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
 		DefaultMaterial.Specular = 1.0f;
  

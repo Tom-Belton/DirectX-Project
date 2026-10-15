@@ -49,6 +49,11 @@ private:
 	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShaderCustom;
 	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShaderCustom;
 
+
+	Microsoft::WRL::ComPtr<ID3D11SamplerState> _anisotropicSampler;
+	Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> _createTex;
+	Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> _defaultTex;
+
 	HWND _windowHandle;
 
 

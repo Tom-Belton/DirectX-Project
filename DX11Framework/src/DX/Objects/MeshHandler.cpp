@@ -22,12 +22,8 @@ namespace Handler
 
 
 			// Assignes color info
-			data->cbData.Ambient = data->DefaultMaterial.Ambient;
-			data->cbData.ObjectDiffuse = data->DefaultMaterial.Diffuse;
-			data->cbData.Specular = data->DefaultMaterial.Specular;
-
-			data->cbData.LightDiffuse = data->DirectionalLight.Diffuse;
-			data->cbData.LightDirection = data->DirectionalLight.Direction;
+			data->cbData._Material = data->DefaultMaterial;
+			data->cbData._Light = data->DirectionalLight;
 		}
 
 		ObjectHandler::ObjectHandler()

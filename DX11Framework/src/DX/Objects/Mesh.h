@@ -17,17 +17,15 @@ namespace Object
 		DirectX::XMMATRIX World;
 
 		// Color/ Light Data
-		DirectX::XMFLOAT4 Ambient;
-		DirectX::XMFLOAT4 ObjectDiffuse;
-		DirectX::XMFLOAT4 LightDiffuse;
-		float Specular;
-		DirectX::XMFLOAT3 LightDirection;
+		Material _Material;
+		Light _Light;
 	};
 
 	struct SimpleVertex
 	{
 		DirectX::XMFLOAT3 Position;
 		DirectX::XMFLOAT3 Normal;
+		DirectX::XMFLOAT2 TexCoord;
 	};
 
 	struct DrawData

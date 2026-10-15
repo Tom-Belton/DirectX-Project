@@ -6,6 +6,8 @@
 #include "IMGUI/imgui_impl_dx11.h"
 #include "InputManager.h"
 
+#include "DDSTextureLoader.h"
+
 #define ArraySize(A) sizeof(A) / sizeof(A[0])
 
 
@@ -159,6 +161,9 @@ void DX11Framework::CreateZBuffer()
     descDSV.Texture2D.MipSlice = 0;
 
     ThrowOnFail(_device->CreateDepthStencilView(pDepthStencil.Get(), &descDSV, _depthStencilView.GetAddressOf()));
+
+
+
 }
 
 void DX11Framework::CompileShader(const std::wstring& fileName, const std::string& entryPoint, const std::string& profile, Microsoft::WRL::ComPtr<ID3DBlob>& shaderBlob) const
@@ -221,6 +226,7 @@ void DX11Framework::InitShadersAndInputLayout()
     {
         { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
         { "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
+        { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
     };
 
     ThrowOnFail(_device->CreateInputLayout(inputElementDescCustom, ARRAYSIZE(inputElementDescCustom), vertexShaderCustom->GetBufferPointer(), vertexShaderCustom->GetBufferSize(), _inputLayoutCustom.GetAddressOf()));
@@ -233,79 +239,46 @@ void DX11Framework::InitShadersAndInputLayout()
 
 void DX11Framework::InitVertexIndexBuffers()
 {
-
-    /*
-    
     Object::SimpleVertex VertexData[] = 
     {
         // Face One
 
-        //Position                     //Color             
-        { DirectX::XMFLOAT3(-1.00f,  -1.00f, 1.00f), DirectX::XMFLOAT3(1.0f,  0.0f, 0.0f)},
-        { DirectX::XMFLOAT3(1.00f,  -1.00f, 1.00f),  DirectX::XMFLOAT3(0.0f,  1.0f, 0.0f)},
-        { DirectX::XMFLOAT3(1.00f, 1.00f, 1.00f), DirectX::XMFLOAT3(0.0f,  0.0f, 1.0f)},
-        { DirectX::XMFLOAT3(-1.00f, 1.00f, 1.00f),  DirectX::XMFLOAT3(1.0f,  1.0f, 1.0f)},
-
-        { DirectX::XMFLOAT3(-1.00f,  -1.00f, -1.00f), DirectX::XMFLOAT3(1.0f,  0.0f, 0.0f)},
-        { DirectX::XMFLOAT3(1.00f,  -1.00f, -1.00f), DirectX::XMFLOAT3(0.0f,  1.0f, 0.0f)},
-        { DirectX::XMFLOAT3(1.00f, 1.00f, -1.00f), DirectX::XMFLOAT3(0.0f,  0.0f, 1.0f)},
-        { DirectX::XMFLOAT3(-1.00f, 1.00f, -1.00f),  DirectX::XMFLOAT3(1.0f,  1.0f, 1.0f)},
-    };
-
-    ///////////////////////////////////////////////////////////////////////////////////////////////
-
-    WORD IndexData[] =
-    {
-        //Indices
-        0, 1, 2,    2, 3, 0,
-        5, 4, 7,    7, 6, 5,
-        4, 0, 3,    3, 7, 4,
-        1, 5, 6,    6, 2, 1,
-        3, 2, 6,    6, 7, 3,
-        4, 5, 1,    1, 0, 4
-    };
-    
-    */
-    Object::SimpleVertex VertexData[] = 
-    {
-        // Face One
-
-        // Position                            // Normal (Perpendicular direction)
-        // --- Front Face (Normal pointing -Z) ---
-        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f) }, // Bottom-Left
-        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f) }, // Top-Left
-        { DirectX::XMFLOAT3( 1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f) }, // Top-Right
-        { DirectX::XMFLOAT3( 1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f) }, // Bottom-Right
+        // Position                            // Normal (Perpendicular direction)      // UVs (Texcords)
+       // --- Front Face (Normal pointing -Z) ---
+        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f), DirectX::XMFLOAT2(0.0f, 1.0f) }, // Bottom-Left
+        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f), DirectX::XMFLOAT2(0.0f, 0.0f) }, // Top-Left
+        { DirectX::XMFLOAT3(1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f), DirectX::XMFLOAT2(1.0f, 0.0f) }, // Top-Right
+        { DirectX::XMFLOAT3(1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f), DirectX::XMFLOAT2(1.0f, 1.0f) }, // Bottom-Right
 
         // --- Back Face (Normal pointing +Z) ---
-        { DirectX::XMFLOAT3( 1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f) }, // Bottom-Right
-        { DirectX::XMFLOAT3( 1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f) }, // Top-Right
-        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f) }, // Top-Left
-        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f) }, // Bottom-Left
+        { DirectX::XMFLOAT3(1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f), DirectX::XMFLOAT2(0.0f, 1.0f) }, // Bottom-Right (relative to face)
+        { DirectX::XMFLOAT3(1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f), DirectX::XMFLOAT2(0.0f, 0.0f) }, // Top-Right
+        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f), DirectX::XMFLOAT2(1.0f, 0.0f) }, // Top-Left
+        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f), DirectX::XMFLOAT2(1.0f, 1.0f) }, // Bottom-Left
 
         // --- Top Face (Normal pointing +Y) ---
-        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f,  1.0f,  0.0f) },
-        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f,  1.0f,  0.0f) },
-        { DirectX::XMFLOAT3( 1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f,  1.0f,  0.0f) },
-        { DirectX::XMFLOAT3( 1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f,  1.0f,  0.0f) },
+        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 1.0f,  0.0f), DirectX::XMFLOAT2(0.0f, 1.0f) },
+        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 1.0f,  0.0f), DirectX::XMFLOAT2(0.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 1.0f,  0.0f), DirectX::XMFLOAT2(1.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 1.0f,  0.0f), DirectX::XMFLOAT2(1.0f, 1.0f) },
 
         // --- Bottom Face (Normal pointing -Y) ---
-        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, -1.0f,  0.0f) },
-        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, -1.0f,  0.0f) },
-        { DirectX::XMFLOAT3( 1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, -1.0f,  0.0f) },
-        { DirectX::XMFLOAT3( 1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, -1.0f,  0.0f) },
+        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 1.0f) },
+        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 1.0f) },
 
         // --- Left Face (Normal pointing -X) ---
-        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f,  0.0f) },
-        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f,  0.0f) },
-        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f,  0.0f) },
-        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f,  0.0f) },
+        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 1.0f) },
+        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 0.0f) },
+        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 0.0f) },
+        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 1.0f) },
 
         // --- Right Face (Normal pointing +X) ---
-        { DirectX::XMFLOAT3( 1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3( 1.0f, 0.0f,  0.0f) },
-        { DirectX::XMFLOAT3( 1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3( 1.0f, 0.0f,  0.0f) },
-        { DirectX::XMFLOAT3( 1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3( 1.0f, 0.0f,  0.0f) },
-        { DirectX::XMFLOAT3( 1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3( 1.0f, 0.0f,  0.0f) }
+        { DirectX::XMFLOAT3(1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 1.0f) },
+        { DirectX::XMFLOAT3(1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 0.0f) },
+        { DirectX::XMFLOAT3(1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 1.0f) }
     };
 
     ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -393,6 +366,49 @@ void DX11Framework::InitPipelineVariables()
 
     //Constant Buffer
     ObjectHandler->InitConstantBuffer(_immediateContext, _device);
+
+
+    // anisotropicSampling
+
+    D3D11_SAMPLER_DESC samplerDesc = {};
+    samplerDesc.Filter = D3D11_FILTER_ANISOTROPIC;
+    samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
+    samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
+    samplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+    samplerDesc.MipLODBias = 0;
+    samplerDesc.MaxAnisotropy = D3D11_REQ_MAXANISOTROPY;
+    samplerDesc.ComparisonFunc = D3D11_COMPARISON_ALWAYS;
+    samplerDesc.MinLOD = 0;
+    samplerDesc.MaxLOD = D3D11_FLOAT32_MAX;
+
+    ThrowOnFail(_device->CreateSamplerState(&samplerDesc, _anisotropicSampler.GetAddressOf()));
+    _immediateContext->PSSetSamplers(0, 1, _anisotropicSampler.GetAddressOf());
+
+    const uint32_t pixel =
+        (255 << 24) | //Red
+        (0 << 16) | //Green
+        (0 << 8) | //Blue
+        (255); //Alpha
+
+
+    D3D11_TEXTURE2D_DESC desc = {};
+    desc.Width = 1;
+    desc.Height = 1;
+    desc.MipLevels = 1;
+    desc.ArraySize = 1;
+    desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+    desc.SampleDesc.Count = 1;
+    desc.Usage = D3D11_USAGE_IMMUTABLE;
+    desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+
+    D3D11_SUBRESOURCE_DATA initData = {};
+    initData.pSysMem = &pixel;
+    initData.SysMemPitch = sizeof(pixel);
+
+    Microsoft::WRL::ComPtr<ID3D11Texture2D> texture = nullptr;
+    HRESULT hr = _device->CreateTexture2D(&desc, &initData, &texture);
+    _device->CreateShaderResourceView(texture.Get(), nullptr, _defaultTex.GetAddressOf());
+    _immediateContext->PSSetShaderResources(0, 1, _defaultTex.GetAddressOf());
 }
 
 void DX11Framework::InitRunTimeData()
@@ -408,6 +424,8 @@ void DX11Framework::InitRunTimeData()
     float aspect = _viewport.Width / _viewport.Height;
     DirectX::XMMATRIX perspective = DirectX::XMMatrixPerspectiveFovLH(DirectX::XMConvertToRadians(90), aspect, 0.01f, 100.0f);
     DirectX::XMStoreFloat4x4(&Camera.Projection, perspective);
+
+    DirectX::CreateDDSTextureFromFile(_device.Get(), _immediateContext.Get(), L"Assets/Textures/Create_COLOR.dds", nullptr, _createTex.GetAddressOf());
 }
 
 DX11Framework::~DX11Framework()
@@ -458,8 +476,9 @@ void DX11Framework::Draw()
     _immediateContext->OMSetRenderTargets(1, _frameBufferView.GetAddressOf(), _depthStencilView.Get());
     _immediateContext->ClearRenderTargetView(_frameBufferView.Get(), backgroundColor);
     _immediateContext->ClearDepthStencilView(_depthStencilView.Get(), D3D11_CLEAR_DEPTH, 1.0f, 0);
-    
-    
+   
+
+
     //Set object variables and draw
     ObjectHandler->DrawAll(_immediateContext, Camera);
 

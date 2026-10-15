@@ -139,10 +139,12 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="src\DDSTextureLoader.h" />
     <ClInclude Include="src\HandlerCore.h" />
     <ClInclude Include="src\Transforms.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="src\DDSTextureLoader.cpp" />
     <ClCompile Include="src\Transforms.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

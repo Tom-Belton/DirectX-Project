@@ -228,6 +228,15 @@
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
     </FxCompile>
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\Textures\asphalt_COLOR.dds" />
+    <Image Include="Assets\Textures\asphalt_DISP.dds" />
+    <Image Include="Assets\Textures\asphalt_NORMAL.dds" />
+    <Image Include="Assets\Textures\asphalt_SPEC.dds" />
+    <Image Include="Assets\Textures\Crate_COLOR.dds" />
+    <Image Include="Assets\Textures\Crate_NRM.dds" />
+    <Image Include="Assets\Textures\Crate_SPEC.dds" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

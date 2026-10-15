@@ -117,4 +117,13 @@
     <FxCompile Include="Shaders\Fragment\SimpleShaders.hlsl" />
     <FxCompile Include="Shaders\Fragment\CustomShaders.hlsl" />
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\Textures\asphalt_COLOR.dds" />
+    <Image Include="Assets\Textures\asphalt_DISP.dds" />
+    <Image Include="Assets\Textures\asphalt_NORMAL.dds" />
+    <Image Include="Assets\Textures\asphalt_SPEC.dds" />
+    <Image Include="Assets\Textures\Crate_COLOR.dds" />
+    <Image Include="Assets\Textures\Crate_NRM.dds" />
+    <Image Include="Assets\Textures\Crate_SPEC.dds" />
+  </ItemGroup>
 </Project>
