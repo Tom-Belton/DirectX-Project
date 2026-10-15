@@ -14,6 +14,7 @@ cbuffer ConstantBuffer : register(b0)
 struct Out
 {
     float4 position : SV_POSITION;
+    float3 PosW : WORLD_POSITION;
     float3 worldNormal : WORLD_NORMAL;
     float3 cameraPos : CAMERA_POSITION;
 
@@ -34,11 +35,12 @@ Out main(float3 Position : POSITION, float3 Normal : NORMAL)
     float4 Pos4 = float4(Position, 1.0f);
     output.position = mul(Pos4, World);
     
+    output.PosW = output.position.xyz;
     output.worldNormal = normalize(mul(Normal, (float3x3) World));
     // normalize(mul(Normal, (float3x3) World));
-    output.lightDirection = normalize(direction - output.position.xyz);
+    output.lightDirection = normalize(direction - output.PosW);
     
-    output.cameraPos = output.position;
+    output.cameraPos = float3(0, 0, 0);
     
     output.position = mul(output.position, View);
     output.position = mul(output.position, Projection);
