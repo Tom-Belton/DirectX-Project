@@ -37,7 +37,7 @@ float4 main(InVals input) : SV_TARGET
 
     // Diffuse
     float diffuseAmount = saturate(dot(input.worldNormal, input.light.direction));
-    float4 diffuse = diffuseAmount * (textColor * textColor);
+    float4 diffuse = diffuseAmount * (input.light.diffuse * textColor);
     
     // Specular
     float3 reflectDir = reflect(-input.light.direction, input.worldNormal);
