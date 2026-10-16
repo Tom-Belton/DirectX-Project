@@ -33,7 +33,7 @@ struct InVals
 float4 main(InVals input) : SV_TARGET
 {
     float2 TextCoord = float2(input.U, input.V);
-    float textColor = diffuseTex.Sample(anistropicSampler, TextCoord);
+    float4 textColor = diffuseTex.Sample(anistropicSampler, TextCoord);
 
     // Diffuse
     float diffuseAmount = saturate(dot(input.worldNormal, input.light.direction));
