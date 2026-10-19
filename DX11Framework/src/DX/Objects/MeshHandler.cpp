@@ -22,7 +22,7 @@ namespace Handler
 
 
 			// Assignes color info
-			data->cbData._Material = data->DefaultMaterial;
+			// data->cbData._Material = data->DefaultMaterial;
 			data->cbData._Light = data->DirectionalLight;
 		}
 
@@ -53,7 +53,7 @@ namespace Handler
 
 		void ObjectHandler::AddToDraw(Object::Mesh* data) { DrawList.push_back(data); }
 
-		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Camera& camera)
+		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Camera& camera)
 		{
 			if (!ConstantBuffer) { return; }
 			for (Object::Mesh* mesh : DrawList)
@@ -77,10 +77,16 @@ namespace Handler
 				deviceContext->IASetVertexBuffers(0, 1, data.VertexBuffer.GetAddressOf(), &SIMPLE_VERTEX_STRIDE, &SIMPLE_VERTEX_OFFSET);
 				deviceContext->IASetIndexBuffer(data.IndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
+
+
 				// Sets the shaders
 				deviceContext->IASetInputLayout(data.InputLayout.Get());
 				deviceContext->VSSetShader(data.VertexShader.Get(), nullptr, 0);
 				deviceContext->PSSetShader(data.FragmentShader.Get(), nullptr, 0);
+
+				deviceContext->PSSetShaderResources(0, 3, mesh->DefaultMaterial.GetMaterials());
+
+				deviceContext->PSSetSamplers(0, 1, sampler.GetAddressOf());
 
 				// Draws to screen
 				deviceContext->DrawIndexed(data.IndexSize, 0, 0);

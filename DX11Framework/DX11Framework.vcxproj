@@ -157,6 +157,7 @@
     <ClCompile Include="include\ImGui\imgui_widgets.cpp" />
     <ClCompile Include="src\DX\InputManager.cpp" />
     <ClCompile Include="src\DX\Objects\Camera.cpp" />
+    <ClCompile Include="src\DX\Objects\Lighting.cpp" />
     <ClCompile Include="src\DX\Objects\Mesh.cpp" />
     <ClCompile Include="src\DX\Objects\MeshHandler.cpp" />
     <ClCompile Include="src\Main.cpp" />

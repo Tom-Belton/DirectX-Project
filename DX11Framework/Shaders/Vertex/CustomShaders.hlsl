@@ -20,7 +20,7 @@ cbuffer ConstantBuffer : register(b0)
     float4x4 View;
     float4x4 World;
     
-    Material object;
+    // Material object;
     Light light;
     
 }
@@ -30,11 +30,11 @@ struct Out
 {
     float4 position : SV_POSITION;
     float3 worldNormal : WORLD_NORMAL;
-    float U : TEXCOORD_U; // Padding using UVs
     float3 viewDir : CAMERA_POSITION;
-    float V : TEXCOORD_V; // Padding using UVs
+    float2 UV : UV_MAPPING;
+    
 
-    Material material : MATERIAL;
+    // Material material : MATERIAL;
     Light light : LIGHT;
     
     
@@ -62,12 +62,10 @@ Out main(float3 Position : POSITION, float3 Normal : NORMAL, float2 TextCoord : 
     output.position = mul(output.position, View);
     output.position = mul(output.position, Projection);
     
-    output.U = TextCoord.x;
-    output.V = TextCoord.y;
-    output.material.ambient = object.ambient;
-    output.material.diffuse = object.diffuse;
-    output.material.specular = object.specular;
+    output.UV = TextCoord;
+    
     output.light.diffuse = light.diffuse;
+    
     
     return output;
 }

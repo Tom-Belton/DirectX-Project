@@ -17,7 +17,7 @@ namespace Object
 		DirectX::XMMATRIX World;
 
 		// Color/ Light Data
-		Material _Material;
+		// Material _Material;
 		Light _Light;
 	};
 
@@ -51,7 +51,7 @@ namespace Object
 
 		ConstantBufferData cbData = {};
 
-		Mesh(Microsoft::WRL::ComPtr<ID3D11Device>& device, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
+		Mesh(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
 
 		void UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix);
 

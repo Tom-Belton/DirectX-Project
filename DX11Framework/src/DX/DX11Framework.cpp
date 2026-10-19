@@ -293,13 +293,13 @@ void DX11Framework::InitVertexIndexBuffers()
         20, 21, 22,   20, 22, 23  // Right
     };
     // Cube 1
-    Cube1 = new Object::Mesh(_device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
+    Cube1 = new Object::Mesh(_device, _immediateContext, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
     Cube1->SetInputLayout(_inputLayoutSimple);
     Cube1->SetVertexShader(_vertexShaderSimple);
     Cube1->SetFragmentShader(_pixelShaderSimple);
 
     // Cube 2
-    Cube2 = new Object::Mesh(_device, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
+    Cube2 = new Object::Mesh(_device, _immediateContext, VertexData, IndexData, ArraySize(VertexData), ArraySize(IndexData));
     Cube2->SetInputLayout(_inputLayoutCustom);
     Cube2->SetVertexShader(_vertexShaderCustom);
     Cube2->SetFragmentShader(_pixelShaderCustom);
@@ -384,31 +384,7 @@ void DX11Framework::InitPipelineVariables()
     ThrowOnFail(_device->CreateSamplerState(&samplerDesc, _anisotropicSampler.GetAddressOf()));
     _immediateContext->PSSetSamplers(0, 1, _anisotropicSampler.GetAddressOf());
 
-    const uint32_t pixel =
-        (255 << 24) | //Red
-        (0 << 16) | //Green
-        (0 << 8) | //Blue
-        (255); //Alpha
-
-
-    D3D11_TEXTURE2D_DESC desc = {};
-    desc.Width = 1;
-    desc.Height = 1;
-    desc.MipLevels = 1;
-    desc.ArraySize = 1;
-    desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-    desc.SampleDesc.Count = 1;
-    desc.Usage = D3D11_USAGE_IMMUTABLE;
-    desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
-
-    D3D11_SUBRESOURCE_DATA initData = {};
-    initData.pSysMem = &pixel;
-    initData.SysMemPitch = sizeof(pixel);
-
-    Microsoft::WRL::ComPtr<ID3D11Texture2D> texture = nullptr;
-    HRESULT hr = _device->CreateTexture2D(&desc, &initData, &texture);
-    _device->CreateShaderResourceView(texture.Get(), nullptr, _defaultTex.GetAddressOf());
-    _immediateContext->PSSetShaderResources(0, 1, _defaultTex.GetAddressOf());
+    
 }
 
 void DX11Framework::InitRunTimeData()
@@ -425,7 +401,25 @@ void DX11Framework::InitRunTimeData()
     DirectX::XMMATRIX perspective = DirectX::XMMatrixPerspectiveFovLH(DirectX::XMConvertToRadians(90), aspect, 0.01f, 100.0f);
     DirectX::XMStoreFloat4x4(&Camera.Projection, perspective);
 
-    DirectX::CreateDDSTextureFromFile(_device.Get(), _immediateContext.Get(), L"Assets/Textures/Create_COLOR.dds", nullptr, _createTex.GetAddressOf());
+    //D3D11_TEXTURE2D_DESC desc = {};
+    //desc.Width = 1;
+    //desc.Height = 1;
+    //desc.MipLevels = 1;
+    //desc.ArraySize = 1;
+    //desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+    //desc.SampleDesc.Count = 1;
+    //desc.Usage = D3D11_USAGE_IMMUTABLE;
+    //desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+
+    //D3D11_SUBRESOURCE_DATA initData = {};
+    //initData.pSysMem = &pixel;
+    //initData.SysMemPitch = sizeof(pixel);
+
+    Microsoft::WRL::ComPtr<ID3D11Resource> texture = nullptr;
+    //HRESULT hr = _device->CreateTexture2D(&desc, nullptr, &texture);
+    
+
+   
 }
 
 DX11Framework::~DX11Framework()
@@ -480,7 +474,7 @@ void DX11Framework::Draw()
 
 
     //Set object variables and draw
-    ObjectHandler->DrawAll(_immediateContext, Camera);
+    ObjectHandler->DrawAll(_immediateContext, _anisotropicSampler, Camera);
 
     //UI renders last, as this is painted over whatver is on screen
     RenderUI();

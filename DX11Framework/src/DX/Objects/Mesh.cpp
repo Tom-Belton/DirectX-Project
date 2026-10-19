@@ -1,10 +1,12 @@
 #include "Mesh.h"
 
+#include "DDSTextureLoader.h"
 #include"../Util.h"
+
 
 namespace Object
 {
-	Mesh::Mesh(Microsoft::WRL::ComPtr<ID3D11Device>& device, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize)
+	Mesh::Mesh(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize)
 	{
 		// Creates the vertex data
 		D3D11_BUFFER_DESC vertexBufferDesc = {};
@@ -28,9 +30,17 @@ namespace Object
 		m_DrawData.IndexSize = indexSize;
 
 		// Sets up default material details
-		DefaultMaterial.Ambient = DirectX::XMFLOAT4(0.6f, 0.6f, 0.6f, 1.0f);
-		DefaultMaterial.Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
-		DefaultMaterial.Specular = 1.0f;
+		
+		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"Assets/Textures/Crate_COLOR.dds", nullptr, DefaultMaterial.DiffuseTexture.GetAddressOf());
+		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"Assets/Textures/Crate_SPEC.dds", nullptr, DefaultMaterial.SpecularTexture.GetAddressOf());
+		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"Assets/Textures/Crate_NRM.dds", nullptr, DefaultMaterial.NormalTexture.GetAddressOf());
+
+		
+
+
+		//DefaultMaterial.Ambient = DirectX::XMFLOAT4(0.6f, 0.6f, 0.6f, 1.0f);
+		//DefaultMaterial.Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+		//DefaultMaterial.Specular = 1.0f;
  
 		DirectionalLight.Diffuse = DirectX::XMFLOAT4(0.6f, 0.6f, 0.6f, 1.0f);
 
