@@ -1,5 +1,6 @@
 #pragma once
 #include "Transforms.h"
+#include "Lighting.h"
 
 #include <DirectXMath.h>
 #include <d3d11_4.h>
@@ -13,19 +14,23 @@ namespace Object
 	{
 		DirectX::XMMATRIX Projection;
 		DirectX::XMMATRIX View;
-		DirectX::XMMATRIX CameraWorld;
-		DirectX::XMMATRIX ObjectWorld;
+		DirectX::XMMATRIX World;
+
+		// Color/ Light Data
+		// Material _Material;
+		Light _Light;
 	};
 
 	struct SimpleVertex
 	{
 		DirectX::XMFLOAT3 Position;
-		DirectX::XMFLOAT4 Color;
+		DirectX::XMFLOAT3 Normal;
+		DirectX::XMFLOAT2 TexCoord;
 	};
 
 	struct DrawData
 	{
-
+		Microsoft::WRL::ComPtr<ID3D11InputLayout> InputLayout;
 		Microsoft::WRL::ComPtr<ID3D11Buffer> VertexBuffer;
 		Microsoft::WRL::ComPtr<ID3D11Buffer> IndexBuffer;
 
@@ -46,20 +51,24 @@ namespace Object
 
 		ConstantBufferData cbData = {};
 
-		Mesh(Microsoft::WRL::ComPtr<ID3D11Device>& device, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
+		Mesh(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
 
 		void UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix);
 
 
+		Material DefaultMaterial;
+		Light DirectionalLight; // Temp light
+
 		// Getters and setters
 		DrawData GetDrawData() const;
 
+		void SetInputLayout(Microsoft::WRL::ComPtr<ID3D11InputLayout>);
 		void SetVertexShader(Microsoft::WRL::ComPtr<ID3D11VertexShader> vertShader);
 		void SetFragmentShader(Microsoft::WRL::ComPtr<ID3D11PixelShader> fragShader);
-
+		
 
 		// Transpose
-		DirectX::XMFLOAT4X4* GetWorldTranspose();
+		DirectX::XMFLOAT4X4* GetTransposePointer();
 
 		Location GetWorldLocation();
 		void SetWorldLocation(Location newLoc);

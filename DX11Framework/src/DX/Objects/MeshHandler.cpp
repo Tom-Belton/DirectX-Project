@@ -12,14 +12,18 @@ namespace Handler
 		static Microsoft::WRL::ComPtr<ID3D11Buffer> ConstantBuffer = nullptr;
 
 		
-		static void SetMatrixLocation(Object::Mesh* data, Object::Camera* camera)
+		static void SetMatrixLocation(Object::Mesh* data, Camera& camera)
 		{
 			// Set up transform matrix
 			// Store this frames data in constant buffer struct
-			data->cbData.View = XMMatrixTranspose(XMLoadFloat4x4(camera->GetView()));
-			data->cbData.Projection = XMMatrixTranspose(XMLoadFloat4x4(camera->GetProjection()));
-			data->cbData.CameraWorld = DirectX::XMMatrixTranspose(XMLoadFloat4x4(camera->GetWorldTranspose()));
-			data->cbData.ObjectWorld = DirectX::XMMatrixTranspose(XMLoadFloat4x4(data->GetWorldTranspose()));
+			data->cbData.View = XMMatrixTranspose(XMLoadFloat4x4(&camera.View));
+			data->cbData.Projection = XMMatrixTranspose(XMLoadFloat4x4(&camera.Projection));
+			data->cbData.World = DirectX::XMMatrixTranspose(XMLoadFloat4x4(data->GetTransposePointer()));
+
+
+			// Assignes color info
+			// data->cbData._Material = data->DefaultMaterial;
+			data->cbData._Light = data->DirectionalLight;
 		}
 
 		ObjectHandler::ObjectHandler()
@@ -48,16 +52,17 @@ namespace Handler
 	
 
 		void ObjectHandler::AddToDraw(Object::Mesh* data) { DrawList.push_back(data); }
-		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Object::Camera* camera)
+
+		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Camera& camera)
 		{
 			if (!ConstantBuffer) { return; }
 			for (Object::Mesh* mesh : DrawList)
 			{
-				Object::DrawData drawData = mesh->GetDrawData();
-
+				Object::DrawData data = mesh->GetDrawData();
+				
 				// Checks if the index is less than or equal to zero
 				// If it is there is no reason to attempt rendering
-				if (drawData.IndexSize <= 0) { return; }
+				if (data.IndexSize <= 0) { return; }
 				SetMatrixLocation(mesh, camera);
 
 				//Write constant buffer mesh onto GPU
@@ -69,15 +74,22 @@ namespace Handler
 				deviceContext->VSSetConstantBuffers(0, 1, ConstantBuffer.GetAddressOf());
 
 				// Sets the buffers
-				deviceContext->IASetVertexBuffers(0, 1, drawData.VertexBuffer.GetAddressOf(), &SIMPLE_VERTEX_STRIDE, &SIMPLE_VERTEX_OFFSET);
-				deviceContext->IASetIndexBuffer(drawData.IndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+				deviceContext->IASetVertexBuffers(0, 1, data.VertexBuffer.GetAddressOf(), &SIMPLE_VERTEX_STRIDE, &SIMPLE_VERTEX_OFFSET);
+				deviceContext->IASetIndexBuffer(data.IndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+
+
 
 				// Sets the shaders
-				deviceContext->VSSetShader(drawData.VertexShader.Get(), nullptr, 0);
-				deviceContext->PSSetShader(drawData.FragmentShader.Get(), nullptr, 0);
+				deviceContext->IASetInputLayout(data.InputLayout.Get());
+				deviceContext->VSSetShader(data.VertexShader.Get(), nullptr, 0);
+				deviceContext->PSSetShader(data.FragmentShader.Get(), nullptr, 0);
+
+				deviceContext->PSSetShaderResources(0, 3, mesh->DefaultMaterial.GetMaterials());
+
+				deviceContext->PSSetSamplers(0, 1, sampler.GetAddressOf());
 
 				// Draws to screen
-				deviceContext->DrawIndexed(drawData.IndexSize, 0, 0);
+				deviceContext->DrawIndexed(data.IndexSize, 0, 0);
 			}
 
 		}

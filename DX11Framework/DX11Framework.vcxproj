@@ -84,7 +84,8 @@
       <AdditionalDependencies>user32.lib;d3d11.lib;d3dcompiler.lib;dxgi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy /e /y /i "$(ProjectDir)Shaders" "$(TargetDir)Shaders"</Command>
+      <Command>xcopy /e /y /i "$(ProjectDir)Shaders" "$(TargetDir)Shaders"
+xcopy /e /y /i "$(ProjectDir)Assets" "$(TargetDir)Assets"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -105,7 +106,8 @@
       <AdditionalDependencies>user32.lib;d3d11.lib;d3dcompiler.lib;dxgi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy /e /y /i "$(ProjectDir)Shaders" "$(TargetDir)Shaders"</Command>
+      <Command>xcopy /e /y /i "$(ProjectDir)Shaders" "$(TargetDir)Shaders"
+xcopy /e /y /i "$(ProjectDir)Assets" "$(TargetDir)Assets"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -122,7 +124,8 @@
       <AdditionalDependencies>user32.lib;d3d11.lib;d3dcompiler.lib;dxgi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy /e /y /i "$(ProjectDir)Shaders" "$(TargetDir)Shaders"</Command>
+      <Command>xcopy /e /y /i "$(ProjectDir)Shaders" "$(TargetDir)Shaders"
+xcopy /e /y /i "$(ProjectDir)Assets" "$(TargetDir)Assets"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -143,7 +146,8 @@
       <AdditionalDependencies>user32.lib;d3d11.lib;d3dcompiler.lib;dxgi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy /e /y /i "$(ProjectDir)Shaders" "$(TargetDir)Shaders"</Command>
+      <Command>xcopy /e /y /i "$(ProjectDir)Shaders" "$(TargetDir)Shaders"
+xcopy /e /y /i "$(ProjectDir)Assets" "$(TargetDir)Assets"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -157,12 +161,14 @@
     <ClCompile Include="include\ImGui\imgui_widgets.cpp" />
     <ClCompile Include="src\DX\InputManager.cpp" />
     <ClCompile Include="src\DX\Objects\Camera.cpp" />
+    <ClCompile Include="src\DX\Objects\Lighting.cpp" />
     <ClCompile Include="src\DX\Objects\Mesh.cpp" />
     <ClCompile Include="src\DX\Objects\MeshHandler.cpp" />
     <ClCompile Include="src\Main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\DX\Objects\Camera.h" />
+    <ClInclude Include="src\DX\Objects\Lighting.h" />
     <ClInclude Include="src\DX\Objects\Mesh.h" />
     <ClInclude Include="src\DX\Objects\MeshHandler.h" />
     <ClInclude Include="src\DX\DX11Framework.h" />
@@ -226,6 +232,15 @@
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">5.0</ShaderModel>
       <ShaderModel Condition="'$(Configuration)|$(Platform)'=='Release|x64'">5.0</ShaderModel>
     </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\Textures\asphalt_COLOR.dds" />
+    <Image Include="Assets\Textures\asphalt_DISP.dds" />
+    <Image Include="Assets\Textures\asphalt_NORMAL.dds" />
+    <Image Include="Assets\Textures\asphalt_SPEC.dds" />
+    <Image Include="Assets\Textures\Crate_COLOR.dds" />
+    <Image Include="Assets\Textures\Crate_NRM.dds" />
+    <Image Include="Assets\Textures\Crate_SPEC.dds" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

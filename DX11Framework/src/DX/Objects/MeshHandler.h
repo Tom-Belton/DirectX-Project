@@ -2,7 +2,6 @@
 
 #include "Mesh.h"
 #include "HandlerCore.h"
-#include "Camera.h"
 
 
 #include <DirectXMath.h>
@@ -14,7 +13,16 @@
 namespace Handler 
 {
 	namespace Mesh
-	{	
+	{
+
+		struct Camera
+		{
+			DirectX::XMFLOAT4X4 View;
+			DirectX::XMFLOAT4X4 Projection;
+		};
+		
+
+		
 		constexpr UINT SIMPLE_VERTEX_STRIDE = { sizeof(Object::SimpleVertex) };
 		constexpr UINT SIMPLE_VERTEX_OFFSET = 0;
 
@@ -30,7 +38,7 @@ namespace Handler
 			void InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device);
 
 			void AddToDraw(Object::Mesh* data);
-			void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Object::Camera* camera);
+			void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Camera& camera);
 
 		private:
 

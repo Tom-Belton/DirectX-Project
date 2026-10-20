@@ -1,6 +1,5 @@
 #pragma once
 
-#include "Objects/Camera.h"
 #include "Objects/MeshHandler.h"
 #include "Objects/Mesh.h"
 
@@ -9,7 +8,6 @@
 #include <d3dcompiler.h>
 #include <wrl.h>
 #include <string>
-
 
 
 class DX11Framework
@@ -33,6 +31,7 @@ private:
 	Microsoft::WRL::ComPtr<IDXGIFactory2> _dxgiFactory;
 	Microsoft::WRL::ComPtr<ID3D11RenderTargetView> _frameBufferView;
 	Microsoft::WRL::ComPtr<IDXGISwapChain1> _swapChain;
+	D3D11_VIEWPORT _viewport;
 
 	Microsoft::WRL::ComPtr<ID3D11DepthStencilView> _depthStencilView;
 
@@ -50,15 +49,16 @@ private:
 	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShaderCustom;
 	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShaderCustom;
 
+
+	Microsoft::WRL::ComPtr<ID3D11SamplerState> _anisotropicSampler;
+	Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> _createTex;
+	Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> _defaultTex;
+
 	HWND _windowHandle;
 
 
-	Object::Camera* Camera = nullptr;
-	//// DirectX::XMFLOAT4X4 _World;
-	//DirectX::XMFLOAT4X4 _View;
-	//DirectX::XMFLOAT4X4 _Projection;
-
-
+	Handler::Mesh::Camera Camera;
+	
 	float simpleCount = 0;
 	float deltaTime = 0;
 
@@ -77,7 +77,10 @@ public:
 	void InitShadersAndInputLayout();
 	void InitVertexIndexBuffers();
 	void InitPipelineVariables();
+	void InitRunTimeData();
 	void InitImGui();
+
+
 
 	
 
