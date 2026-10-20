@@ -31,9 +31,9 @@ namespace Object
 
 		// Sets up default material details
 		
-		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"Assets/Textures/Crate_COLOR.dds", nullptr, DefaultMaterial.DiffuseTexture.GetAddressOf());
-		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"Assets/Textures/Crate_SPEC.dds", nullptr, DefaultMaterial.SpecularTexture.GetAddressOf());
-		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"Assets/Textures/Crate_NRM.dds", nullptr, DefaultMaterial.NormalTexture.GetAddressOf());
+		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/Crate_COLOR.dds", nullptr, DefaultMaterial.DiffuseTexture.GetAddressOf());
+		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/Crate_SPEC.dds", nullptr, DefaultMaterial.SpecularTexture.GetAddressOf());
+		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/asphalt_NORMAL.dds", nullptr, DefaultMaterial.NormalTexture.GetAddressOf());
 
 		
 

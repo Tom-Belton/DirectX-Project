@@ -1,10 +1,5 @@
-struct Material
-{
-    float4 ambient;
-    float4 diffuse;
-    float specular;
-    float3 pad;
-};
+Texture2D diffuseTex : register(t0);
+SamplerState anistropicSampler : register(s0);
 
 struct Light
 {
@@ -20,25 +15,26 @@ cbuffer ConstantBuffer : register(b0)
     float4x4 View;
     float4x4 World;
     
-    // Material object;
     Light light;
     
 }
-Texture2D diffuseTex : register(t0);
-SamplerState anistropicSampler : register(s0);
+
 struct Out
 {
     float4 position : SV_POSITION;
-    float3 worldNormal : WORLD_NORMAL;
+    float3 posW : WORLD_POSITION;
     float3 viewDir : CAMERA_POSITION;
-    float2 UV : UV_MAPPING;
-    
-
+    float3 normal : NORMAL;
+    float2 UV : TEXCOORD;
+       
     // Material material : MATERIAL;
     Light light : LIGHT;
     
     
 };
+
+
+
 
 // Vertex
 Out main(float3 Position : POSITION, float3 Normal : NORMAL, float2 TextCoord : TEXCOORD)
@@ -48,7 +44,10 @@ Out main(float3 Position : POSITION, float3 Normal : NORMAL, float2 TextCoord : 
     float4 Pos4 = float4(Position, 1.0f);
     output.position = mul(Pos4, World);
     
-    output.worldNormal = normalize(mul(Normal, (float3x3) World));
+    output.posW = output.position;
+    output.normal = normalize(mul(Normal, (float3x3) World));
+    
+    
     // normalize(mul(Normal, (float3x3) World));
     output.light.direction = normalize(light.direction - output.position.xyz);
     
