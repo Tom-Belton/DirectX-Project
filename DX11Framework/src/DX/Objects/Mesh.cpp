@@ -75,7 +75,7 @@ namespace Object
 	}
 
 
-	DirectX::XMFLOAT4X4* Mesh::GetWorldTranspose() { return &m_MatrixTranspose; }
+	DirectX::XMFLOAT4X4* Mesh::GetTransposePointer() { return &m_MatrixTranspose; }
 
 	Location Mesh::GetWorldLocation() { return Parent ? m_WorldLocation + Parent->GetLocalLocation() + Parent->GetWorldLocation() : m_WorldLocation; }
 	void Mesh::SetWorldLocation(Location newLoc)

@@ -21,15 +21,18 @@ namespace Object
 		
 		DirectX::XMFLOAT4X4* GetView();
 		DirectX::XMFLOAT4X4* GetProjection();
-		DirectX::XMFLOAT4X4* GetWorldTranspose();
 
 	private:
-		Location m_Location = {};
+
+
+
+
+		Location m_Location = Location{0, 0, -3.0f};
 		Rotation m_Rotation = {};
 
-		DirectX::XMFLOAT4X4 m_WorldTranspose;
 		DirectX::XMFLOAT4X4 m_View;
 		DirectX::XMFLOAT4X4 m_Projection;
+		DirectX::XMFLOAT4X4 m_Transform;
 	};
 }
 

@@ -2,7 +2,7 @@
 
 #include "Mesh.h"
 #include "HandlerCore.h"
-
+#include "Camera.h"
 
 #include <DirectXMath.h>
 #include <d3d11_4.h>
@@ -38,7 +38,7 @@ namespace Handler
 			void InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device);
 
 			void AddToDraw(Object::Mesh* data);
-			void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Camera& camera);
+			void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Object::Camera* camera);
 
 		private:
 

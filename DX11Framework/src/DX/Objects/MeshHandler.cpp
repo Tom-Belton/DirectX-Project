@@ -12,12 +12,12 @@ namespace Handler
 		static Microsoft::WRL::ComPtr<ID3D11Buffer> ConstantBuffer = nullptr;
 
 		
-		static void SetMatrixLocation(Object::Mesh* data, Camera& camera)
+		static void SetMatrixLocation(Object::Mesh* data, Object::Camera* camera)
 		{
 			// Set up transform matrix
 			// Store this frames data in constant buffer struct
-			data->cbData.View = XMMatrixTranspose(XMLoadFloat4x4(&camera.View));
-			data->cbData.Projection = XMMatrixTranspose(XMLoadFloat4x4(&camera.Projection));
+			data->cbData.View = XMMatrixTranspose(XMLoadFloat4x4(camera->GetView()));
+			data->cbData.Projection = XMMatrixTranspose(XMLoadFloat4x4(camera->GetProjection()));
 			data->cbData.World = DirectX::XMMatrixTranspose(XMLoadFloat4x4(data->GetTransposePointer()));
 
 
@@ -53,7 +53,7 @@ namespace Handler
 
 		void ObjectHandler::AddToDraw(Object::Mesh* data) { DrawList.push_back(data); }
 
-		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Camera& camera)
+		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Object::Camera* camera)
 		{
 			if (!ConstantBuffer) { return; }
 			for (Object::Mesh* mesh : DrawList)

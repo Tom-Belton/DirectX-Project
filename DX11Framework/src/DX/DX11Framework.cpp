@@ -45,6 +45,9 @@ void DX11Framework::Initialise(HINSTANCE hInstance, int nShowCmd)
     InitImGui();
     InitPipelineVariables();
     InitRunTimeData();
+
+    Camera = new Object::Camera(_immediateContext, _WindowWidth, _WindowHeight);
+
 }
 
 void DX11Framework::CreateWindowHandle(HINSTANCE hInstance, int nCmdShow)
@@ -390,33 +393,17 @@ void DX11Framework::InitPipelineVariables()
 void DX11Framework::InitRunTimeData()
 {    
     //Camera
-    DirectX::XMFLOAT3 Eye = DirectX::XMFLOAT3(0, 0, -3.0f);
-    DirectX::XMFLOAT3 At = DirectX::XMFLOAT3(0, 0, 0);
-    DirectX::XMFLOAT3 Up = DirectX::XMFLOAT3(0, 1, 0);
+    //DirectX::XMFLOAT3 Eye = DirectX::XMFLOAT3(0, 0, -3.0f);
+    //DirectX::XMFLOAT3 At = DirectX::XMFLOAT3(0, 0, 0);
+    //DirectX::XMFLOAT3 Up = DirectX::XMFLOAT3(0, 1, 0);
 
-    DirectX::XMStoreFloat4x4(&Camera.View, DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&Eye), DirectX::XMLoadFloat3(&At), DirectX::XMLoadFloat3(&Up)));
+    //DirectX::XMStoreFloat4x4(&Camera->View, DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&Eye), DirectX::XMLoadFloat3(&At), DirectX::XMLoadFloat3(&Up)));
 
-    //Projection
-    float aspect = _viewport.Width / _viewport.Height;
-    DirectX::XMMATRIX perspective = DirectX::XMMatrixPerspectiveFovLH(DirectX::XMConvertToRadians(90), aspect, 0.01f, 100.0f);
-    DirectX::XMStoreFloat4x4(&Camera.Projection, perspective);
+    ////Projection
+    //float aspect = _viewport.Width / _viewport.Height;
+    //DirectX::XMMATRIX perspective = DirectX::XMMatrixPerspectiveFovLH(DirectX::XMConvertToRadians(90), aspect, 0.01f, 100.0f);
+    //DirectX::XMStoreFloat4x4(&Camera.Projection, perspective);
 
-    //D3D11_TEXTURE2D_DESC desc = {};
-    //desc.Width = 1;
-    //desc.Height = 1;
-    //desc.MipLevels = 1;
-    //desc.ArraySize = 1;
-    //desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-    //desc.SampleDesc.Count = 1;
-    //desc.Usage = D3D11_USAGE_IMMUTABLE;
-    //desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
-
-    //D3D11_SUBRESOURCE_DATA initData = {};
-    //initData.pSysMem = &pixel;
-    //initData.SysMemPitch = sizeof(pixel);
-
-    Microsoft::WRL::ComPtr<ID3D11Resource> texture = nullptr;
-    //HRESULT hr = _device->CreateTexture2D(&desc, nullptr, &texture);
     
 
    
@@ -448,9 +435,36 @@ void DX11Framework::Update()
    // Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
     Cube2->SetRotation(Rotation{ simpleCount,  0.0f, 0.0f });
 
+    if (IsKeyActive(SCANCODE_Q))
+    {
+        Rotation rot = Camera->GetRotation() + Rotation{ 0.0f, -0.001f, 0.0f };
+        Camera->SetRotation(rot);
+    }
+    if (IsKeyActive(SCANCODE_E))
+    {
+        Rotation rot = Camera->GetRotation() + Rotation{ 0.0f, 0.001f, 0.0f };
+        Camera->SetRotation(rot);
+    }
+
+    if (IsKeyActive(SCANCODE_W))
+    {
+        Camera->Move(Location{ 0, 0, -0.001f });
+    }
+
+    if (IsKeyActive(SCANCODE_S))
+    {
+        Camera->Move(Location{ 0, 0, 0.001f });
+    }
+
+    if (IsKeyActive(SCANCODE_D))
+    {
+        Camera->Move(Location{ -0.001f, 0, 0 });
+    }
+
 
     if (IsKeyActive(SCANCODE_A))
     {
+        Camera->Move(Location{ 0.001f, 0, 0 });
         _immediateContext->RSSetState(_wireframeState.Get());
     }
     else

@@ -43,26 +43,18 @@ Out main(float3 Position : POSITION, float3 Normal : NORMAL, float2 TextCoord : 
     
     float4 Pos4 = float4(Position, 1.0f);
     output.position = mul(Pos4, World);
-    
     output.posW = output.position;
-    output.normal = normalize(mul(Normal, (float3x3) World));
-    
-    
-    // normalize(mul(Normal, (float3x3) World));
-    output.light.direction = normalize(light.direction - output.position.xyz);
-    
-    // Apply camera loc
-    // output.position = mul(output.position, float4(1, 1, 1, 1));
-    
+   
     // Give camera loc
-    output.viewDir = normalize(float3(0, 0, 0) - output.position.xyz);
-    
-    
+    output.viewDir = normalize(output.position.xyz - output.posW);
+
     output.position = mul(output.position, View);
     output.position = mul(output.position, Projection);
+  
     
+    output.light.direction = normalize(light.direction - output.posW);
+    output.normal = normalize(mul(Normal, (float3x3) World));
     output.UV = TextCoord;
-    
     output.light.diffuse = light.diffuse;
     
     

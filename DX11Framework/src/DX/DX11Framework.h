@@ -2,6 +2,7 @@
 
 #include "Objects/MeshHandler.h"
 #include "Objects/Mesh.h"
+#include "Objects/Camera.h"
 
 #include <windows.h>
 #include <d3d11_4.h>
@@ -57,7 +58,7 @@ private:
 	HWND _windowHandle;
 
 
-	Handler::Mesh::Camera Camera;
+	Object::Camera* Camera;
 	
 	float simpleCount = 0;
 	float deltaTime = 0;
