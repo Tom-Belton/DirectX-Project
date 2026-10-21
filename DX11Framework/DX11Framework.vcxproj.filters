@@ -130,6 +130,9 @@
     <Image Include="Assets\Textures\Crate_SPEC.dds" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Assets\Objects\K-Basic.mtl" />
+  </ItemGroup>
+  <ItemGroup>
     <CopyFileToFolders Include="Assets\Objects\K-Basic.obj" />
   </ItemGroup>
 </Project>

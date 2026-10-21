@@ -7,12 +7,10 @@
 
 namespace Object
 {
-
-	GameObject::GameObject(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, char* assetFile)
+	GameObject::GameObject(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const char* assetFile)
 	{
 		m_DrawData.meshData = OBJLoader::Load(assetFile, device, true);
 	
-
 		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/Crate_COLOR.dds", nullptr, DefaultMaterial.DiffuseTexture.GetAddressOf());
 		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/Crate_SPEC.dds", nullptr, DefaultMaterial.SpecularTexture.GetAddressOf());
 		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/asphalt_NORMAL.dds", nullptr, DefaultMaterial.NormalTexture.GetAddressOf());

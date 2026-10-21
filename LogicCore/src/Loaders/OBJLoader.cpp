@@ -71,7 +71,6 @@ MeshData OBJLoader::Load(const char* filename, Microsoft::WRL::ComPtr<ID3D11Devi
 	binaryFilename.append("Binary");
 	std::ifstream binaryInFile;
 	binaryInFile.open(binaryFilename, std::ios::in | std::ios::binary);
-
 	if(!binaryInFile.good())
 	{
 		std::ifstream inFile;

@@ -296,13 +296,13 @@ void DX11Framework::InitVertexIndexBuffers()
         20, 21, 22,   20, 22, 23  // Right
     };
     // Cube 1
-    Cube1 = new Object::GameObject(_device, _immediateContext, (char*) L"/Assets/Objects/K-Basic.obj");
+    Cube1 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/K-Basic.obj");
     Cube1->SetInputLayout(_inputLayoutSimple);
     Cube1->SetVertexShader(_vertexShaderSimple);
     Cube1->SetFragmentShader(_pixelShaderSimple);
 
     // Cube 2
-    Cube2 = new Object::GameObject(_device, _immediateContext, (char*) L"/Assets/Objects/K-Basic.obj");
+    Cube2 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/K-Basic.obj");
     Cube2->SetInputLayout(_inputLayoutCustom);
     Cube2->SetVertexShader(_vertexShaderCustom);
     Cube2->SetFragmentShader(_pixelShaderCustom);
