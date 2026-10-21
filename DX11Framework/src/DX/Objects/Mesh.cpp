@@ -1,8 +1,9 @@
 #include "Mesh.h"
 
-#include "DDSTextureLoader.h"
+#include "Loaders/DDSTextureLoader.h"
 #include"../Util.h"
 
+#include "Loaders/OBJLoader.h"
 
 namespace Object
 {

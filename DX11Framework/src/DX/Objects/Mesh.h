@@ -52,6 +52,7 @@ namespace Object
 		ConstantBufferData cbData = {};
 
 		Mesh(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
+		Mesh();
 
 		void UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix);
 
@@ -62,7 +63,7 @@ namespace Object
 		// Getters and setters
 		DrawData GetDrawData() const;
 
-		void SetInputLayout(Microsoft::WRL::ComPtr<ID3D11InputLayout>);
+		void SetInputLayout(Microsoft::WRL::ComPtr<ID3D11InputLayout> layOut);
 		void SetVertexShader(Microsoft::WRL::ComPtr<ID3D11VertexShader> vertShader);
 		void SetFragmentShader(Microsoft::WRL::ComPtr<ID3D11PixelShader> fragShader);
 		

@@ -6,7 +6,7 @@
 #include "IMGUI/imgui_impl_dx11.h"
 #include "InputManager.h"
 
-#include "DDSTextureLoader.h"
+#include "Loaders/DDSTextureLoader.h"
 
 #define ArraySize(A) sizeof(A) / sizeof(A[0])
 
@@ -432,7 +432,7 @@ void DX11Framework::Update()
     Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
     Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, -7.0f });
 
-   // Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
+    Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
     Cube2->SetRotation(Rotation{ simpleCount,  0.0f, 0.0f });
 
     if (IsKeyActive(SCANCODE_Q))
