@@ -12,7 +12,7 @@ namespace Handler
 		static Microsoft::WRL::ComPtr<ID3D11Buffer> ConstantBuffer = nullptr;
 
 		
-		static void SetMatrixLocation(Object::Mesh* data, Object::Camera* camera)
+		static void SetMatrixLocation(Object::GameObject* data, Object::Camera* camera)
 		{
 			// Set up transform matrix
 			// Store this frames data in constant buffer struct
@@ -30,9 +30,9 @@ namespace Handler
 		{
 		}
 
-		void ObjectHandler::AddObject(Object::Mesh* toAdd) { AddToHandlerList<Object::Mesh>(DrawList, toAdd); }
+		void ObjectHandler::AddObject(Object::GameObject* toAdd) { AddToHandlerList<Object::GameObject>(DrawList, toAdd); }
 
-		void ObjectHandler::RemoveObject(Object::Mesh* toRemove) { RemoveFromHandlerList<Object::Mesh>(DrawList, toRemove); }
+		void ObjectHandler::RemoveObject(Object::GameObject* toRemove) { RemoveFromHandlerList<Object::GameObject>(DrawList, toRemove); }
 
 		void ObjectHandler::InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device)
 		{
@@ -51,12 +51,12 @@ namespace Handler
 
 	
 
-		void ObjectHandler::AddToDraw(Object::Mesh* data) { DrawList.push_back(data); }
+		void ObjectHandler::AddToDraw(Object::GameObject* data) { DrawList.push_back(data); }
 
 		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Object::Camera* camera)
 		{
 			if (!ConstantBuffer) { return; }
-			for (Object::Mesh* mesh : DrawList)
+			for (Object::GameObject* mesh : DrawList)
 			{
 				Object::DrawData data = mesh->GetDrawData();
 				

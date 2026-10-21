@@ -57,7 +57,7 @@
     <ClCompile Include="src\DX\Objects\Camera.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="src\DX\Objects\Mesh.cpp">
+    <ClCompile Include="src\DX\Objects\GameObject.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\DX\Objects\Lighting.cpp">
@@ -107,7 +107,7 @@
     <ClInclude Include="src\DX\Objects\Camera.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="src\DX\Objects\Mesh.h">
+    <ClInclude Include="src\DX\Objects\GameObject.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\DX\Objects\Lighting.h">

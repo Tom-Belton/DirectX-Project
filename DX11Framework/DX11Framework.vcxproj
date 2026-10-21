@@ -162,14 +162,14 @@ xcopy /e /y /i "$(ProjectDir)Assets" "$(TargetDir)Assets"</Command>
     <ClCompile Include="src\DX\InputManager.cpp" />
     <ClCompile Include="src\DX\Objects\Camera.cpp" />
     <ClCompile Include="src\DX\Objects\Lighting.cpp" />
-    <ClCompile Include="src\DX\Objects\Mesh.cpp" />
+    <ClCompile Include="src\DX\Objects\GameObject.cpp" />
     <ClCompile Include="src\DX\Objects\MeshHandler.cpp" />
     <ClCompile Include="src\Main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\DX\Objects\Camera.h" />
     <ClInclude Include="src\DX\Objects\Lighting.h" />
-    <ClInclude Include="src\DX\Objects\Mesh.h" />
+    <ClInclude Include="src\DX\Objects\GameObject.h" />
     <ClInclude Include="src\DX\Objects\MeshHandler.h" />
     <ClInclude Include="src\DX\DX11Framework.h" />
     <ClInclude Include="include\ImGui\imconfig.h" />

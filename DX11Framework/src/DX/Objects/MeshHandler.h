@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Mesh.h"
+#include "GameObject.h"
 #include "HandlerCore.h"
 #include "Camera.h"
 
@@ -32,17 +32,17 @@ namespace Handler
 		public:
 			ObjectHandler();
 
-			void AddObject(Object::Mesh* toAdd);
-			void RemoveObject(Object::Mesh* toRemove);
+			void AddObject(Object::GameObject* toAdd);
+			void RemoveObject(Object::GameObject* toRemove);
 
 			void InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device);
 
-			void AddToDraw(Object::Mesh* data);
+			void AddToDraw(Object::GameObject* data);
 			void DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Object::Camera* camera);
 
 		private:
 
-			std::vector<Object::Mesh*> DrawList = {};
+			std::vector<Object::GameObject*> DrawList = {};
 
 
 		};

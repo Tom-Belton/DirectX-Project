@@ -41,18 +41,18 @@ namespace Object
 
 	};
 
-	class Mesh
+	class GameObject
 	{
 	public:
 		int Code = -1;
 
-		Mesh* Parent = nullptr;
-		std::vector<Mesh*> Children = {};
+		GameObject* Parent = nullptr;
+		std::vector<GameObject*> Children = {};
 
 		ConstantBufferData cbData = {};
 
-		Mesh(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
-		Mesh();
+		GameObject(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
+		GameObject();
 
 		void UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix);
 

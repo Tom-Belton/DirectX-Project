@@ -1,4 +1,4 @@
-#include "Mesh.h"
+#include "GameObject.h"
 
 #include "Loaders/DDSTextureLoader.h"
 #include"../Util.h"
@@ -7,7 +7,7 @@
 
 namespace Object
 {
-	Mesh::Mesh(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize)
+	GameObject::GameObject(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize)
 	{
 		// Creates the vertex data
 		D3D11_BUFFER_DESC vertexBufferDesc = {};
@@ -47,7 +47,7 @@ namespace Object
 
 	}
 
-	void Mesh::UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix)
+	void GameObject::UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix)
 	{
 		// Move to gpu
 		// Need to update the forward vectors
@@ -58,28 +58,28 @@ namespace Object
 		DirectX::XMStoreFloat4x4(&m_MatrixTranspose, worldTransform * parentMatrix);
 
 	}
-	DrawData Mesh::GetDrawData() const { return m_DrawData; }
+	DrawData GameObject::GetDrawData() const { return m_DrawData; }
 
-	void Mesh::SetInputLayout(Microsoft::WRL::ComPtr<ID3D11InputLayout> layOut)
+	void GameObject::SetInputLayout(Microsoft::WRL::ComPtr<ID3D11InputLayout> layOut)
 	{
 		m_DrawData.InputLayout = layOut;
 	}
 
-	void Mesh::SetVertexShader(Microsoft::WRL::ComPtr<ID3D11VertexShader> vertShader)
+	void GameObject::SetVertexShader(Microsoft::WRL::ComPtr<ID3D11VertexShader> vertShader)
 	{
 		m_DrawData.VertexShader = vertShader;
 	}
 
-	void Mesh::SetFragmentShader(Microsoft::WRL::ComPtr<ID3D11PixelShader> fragShader)
+	void GameObject::SetFragmentShader(Microsoft::WRL::ComPtr<ID3D11PixelShader> fragShader)
 	{
 		m_DrawData.FragmentShader = fragShader;
 	}
 
 
-	DirectX::XMFLOAT4X4* Mesh::GetTransposePointer() { return &m_MatrixTranspose; }
+	DirectX::XMFLOAT4X4* GameObject::GetTransposePointer() { return &m_MatrixTranspose; }
 
-	Location Mesh::GetWorldLocation() { return Parent ? m_WorldLocation + Parent->GetLocalLocation() + Parent->GetWorldLocation() : m_WorldLocation; }
-	void Mesh::SetWorldLocation(Location newLoc)
+	Location GameObject::GetWorldLocation() { return Parent ? m_WorldLocation + Parent->GetLocalLocation() + Parent->GetWorldLocation() : m_WorldLocation; }
+	void GameObject::SetWorldLocation(Location newLoc)
 	{
 		m_WorldLocation = newLoc;
 
@@ -91,8 +91,8 @@ namespace Object
 
 	}
 
-	Location Mesh::GetLocalLocation() const { return m_LocalLocation; }
-	void Mesh::SetLocalLocation(Location newLoc)
+	Location GameObject::GetLocalLocation() const { return m_LocalLocation; }
+	void GameObject::SetLocalLocation(Location newLoc)
 	{
 		m_LocalLocation = newLoc;
 
@@ -103,8 +103,8 @@ namespace Object
 		UpdateWorldTranspose(DirectX::XMLoadFloat4x4(&parentMatrix));
 	}
 
-	Rotation Mesh::GetRotation() const { return m_MeshRotation; }
-	void Mesh::SetRotation(Rotation newRot)
+	Rotation GameObject::GetRotation() const { return m_MeshRotation; }
+	void GameObject::SetRotation(Rotation newRot)
 	{
 		m_MeshRotation = newRot;
 

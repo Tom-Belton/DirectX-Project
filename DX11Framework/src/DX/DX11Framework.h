@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Objects/MeshHandler.h"
-#include "Objects/Mesh.h"
+#include "Objects/GameObject.h"
 #include "Objects/Camera.h"
 
 #include <windows.h>
@@ -23,8 +23,8 @@ private:
 
 	Handler::Mesh::ObjectHandler* ObjectHandler = nullptr;
 
-	Object::Mesh* Cube1 = nullptr;
-	Object::Mesh* Cube2 = nullptr;
+	Object::GameObject* Cube1 = nullptr;
+	Object::GameObject* Cube2 = nullptr;
 
 	Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext;
 	Microsoft::WRL::ComPtr<ID3D11Device> _device;
