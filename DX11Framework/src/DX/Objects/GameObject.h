@@ -1,6 +1,9 @@
 #pragma once
+
+#include "Mesh.h"
 #include "Transforms.h"
 #include "Lighting.h"
+
 
 #include <DirectXMath.h>
 #include <d3d11_4.h>
@@ -28,11 +31,10 @@ namespace Object
 		DirectX::XMFLOAT2 TexCoord;
 	};
 
-	struct DrawData
+	struct DrawData 
 	{
+		MeshData meshData{};
 		Microsoft::WRL::ComPtr<ID3D11InputLayout> InputLayout;
-		Microsoft::WRL::ComPtr<ID3D11Buffer> VertexBuffer;
-		Microsoft::WRL::ComPtr<ID3D11Buffer> IndexBuffer;
 
 		Microsoft::WRL::ComPtr<ID3D11VertexShader> VertexShader = nullptr;
 		Microsoft::WRL::ComPtr<ID3D11PixelShader> FragmentShader = nullptr;
@@ -51,8 +53,7 @@ namespace Object
 
 		ConstantBufferData cbData = {};
 
-		GameObject(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize);
-		GameObject();
+		GameObject(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, char* assetFile);
 
 		void UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix);
 

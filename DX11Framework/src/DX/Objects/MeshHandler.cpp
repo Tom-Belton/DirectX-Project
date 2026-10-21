@@ -74,8 +74,8 @@ namespace Handler
 				deviceContext->VSSetConstantBuffers(0, 1, ConstantBuffer.GetAddressOf());
 
 				// Sets the buffers
-				deviceContext->IASetVertexBuffers(0, 1, data.VertexBuffer.GetAddressOf(), &SIMPLE_VERTEX_STRIDE, &SIMPLE_VERTEX_OFFSET);
-				deviceContext->IASetIndexBuffer(data.IndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+				deviceContext->IASetVertexBuffers(0, 1, data.meshData.VertexBuffer.GetAddressOf(), &SIMPLE_VERTEX_STRIDE, &SIMPLE_VERTEX_OFFSET);
+				deviceContext->IASetIndexBuffer(data.meshData.IndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
 
 

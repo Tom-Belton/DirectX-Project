@@ -7,44 +7,15 @@
 
 namespace Object
 {
-	GameObject::GameObject(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, SimpleVertex vertexData[], WORD indexData[], int vertexSize, int indexSize)
+
+	GameObject::GameObject(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, char* assetFile)
 	{
-		// Creates the vertex data
-		D3D11_BUFFER_DESC vertexBufferDesc = {};
-		vertexBufferDesc.ByteWidth = sizeof(SimpleVertex) * vertexSize;
-		vertexBufferDesc.Usage = D3D11_USAGE_IMMUTABLE;
-		vertexBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+		m_DrawData.meshData = OBJLoader::Load(assetFile, device, true);
+	
 
-		D3D11_SUBRESOURCE_DATA formattedVertexData = { vertexData };
-		// Creates the vertex buffer and gives it to the OutData
-		ThrowOnFail(device->CreateBuffer(&vertexBufferDesc, &formattedVertexData, m_DrawData.VertexBuffer.GetAddressOf()));
-
-		// Creates the index data
-		D3D11_BUFFER_DESC indexBufferDesc = {};
-		indexBufferDesc.ByteWidth = sizeof(WORD) * indexSize;
-		indexBufferDesc.Usage = D3D11_USAGE_IMMUTABLE;
-		indexBufferDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
-
-		D3D11_SUBRESOURCE_DATA formattedIndexData = { indexData };
-		// Creates the index buffer and gives it to the OutData
-		ThrowOnFail(device->CreateBuffer(&indexBufferDesc, &formattedIndexData, m_DrawData.IndexBuffer.GetAddressOf()));
-		m_DrawData.IndexSize = indexSize;
-
-		// Sets up default material details
-		
 		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/Crate_COLOR.dds", nullptr, DefaultMaterial.DiffuseTexture.GetAddressOf());
 		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/Crate_SPEC.dds", nullptr, DefaultMaterial.SpecularTexture.GetAddressOf());
 		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/asphalt_NORMAL.dds", nullptr, DefaultMaterial.NormalTexture.GetAddressOf());
-
-		
-
-
-		//DefaultMaterial.Ambient = DirectX::XMFLOAT4(0.6f, 0.6f, 0.6f, 1.0f);
-		//DefaultMaterial.Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
-		//DefaultMaterial.Specular = 1.0f;
- 
-		DirectionalLight.Diffuse = DirectX::XMFLOAT4(0.6f, 0.6f, 0.6f, 1.0f);
-
 	}
 
 	void GameObject::UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix)

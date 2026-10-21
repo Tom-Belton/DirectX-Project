@@ -142,6 +142,7 @@
     <ClInclude Include="src\Loaders\DDSTextureLoader.h" />
     <ClInclude Include="src\HandlerCore.h" />
     <ClInclude Include="src\Loaders\OBJLoader.h" />
+    <ClInclude Include="src\Mesh.h" />
     <ClInclude Include="src\Transforms.h" />
   </ItemGroup>
   <ItemGroup>
