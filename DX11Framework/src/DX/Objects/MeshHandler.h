@@ -21,11 +21,6 @@ namespace Handler
 			DirectX::XMFLOAT4X4 Projection;
 		};
 		
-
-		
-		constexpr UINT SIMPLE_VERTEX_STRIDE = { sizeof(Object::SimpleVertex) };
-		constexpr UINT SIMPLE_VERTEX_OFFSET = 0;
-
 		class ObjectHandler : public HandlerCore
 		{
 			

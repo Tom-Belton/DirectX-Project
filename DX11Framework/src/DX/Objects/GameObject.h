@@ -24,13 +24,6 @@ namespace Object
 		Light _Light;
 	};
 
-	struct SimpleVertex
-	{
-		DirectX::XMFLOAT3 Position;
-		DirectX::XMFLOAT3 Normal;
-		DirectX::XMFLOAT2 TexCoord;
-	};
-
 	struct DrawData 
 	{
 		MeshData meshData{};
@@ -38,8 +31,6 @@ namespace Object
 
 		Microsoft::WRL::ComPtr<ID3D11VertexShader> VertexShader = nullptr;
 		Microsoft::WRL::ComPtr<ID3D11PixelShader> FragmentShader = nullptr;
-
-		unsigned int IndexSize = 0;
 
 	};
 
@@ -64,6 +55,11 @@ namespace Object
 		// Getters and setters
 		DrawData GetDrawData() const;
 
+		
+		void SetTextureDiffuse(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const wchar_t* assetFile);
+		void SetTextureSpecular(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const wchar_t* assetFile);
+		void SetTextureNormal(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const wchar_t* assetFile);
+		
 		void SetInputLayout(Microsoft::WRL::ComPtr<ID3D11InputLayout> layOut);
 		void SetVertexShader(Microsoft::WRL::ComPtr<ID3D11VertexShader> vertShader);
 		void SetFragmentShader(Microsoft::WRL::ComPtr<ID3D11PixelShader> fragShader);

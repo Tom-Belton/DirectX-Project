@@ -89,11 +89,11 @@ float4 main(InVals input) : SV_TARGET
     float4 diffuse = diffuseAmount * (input.light.diffuse * textColor);
     
     // Specular
-    float3 reflectDir = reflect(input.light.direction, bumpNormal);
+    float3 reflectDir = reflect(input.light.direction, input.normal);
     
     float RdotV = saturate(dot(reflectDir, input.viewDir));
     float specularPower = pow(RdotV, 32.0f);
-    float4 specularOut = input.light.diffuse * (specularPower * 10.0f) * textColor;
+    float4 specularOut = input.light.diffuse * (specularPower * specular) * textColor;
     
     
     float4 color = diffuse + specularOut;

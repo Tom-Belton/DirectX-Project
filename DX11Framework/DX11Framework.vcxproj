@@ -243,10 +243,15 @@ xcopy /e /y /i "$(ProjectDir)Assets" "$(TargetDir)Assets"</Command>
     <Image Include="Assets\Textures\Crate_SPEC.dds" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assets\Objects\K-Basic.mtl" />
+    <None Include="Assets\Objects\Hot_Single_Male.objBinary" />
   </ItemGroup>
   <ItemGroup>
-    <CopyFileToFolders Include="Assets\Objects\K-Basic.obj">
+    <CopyFileToFolders Include="Assets\Objects\Hot_Single_Male.obj">
+      <FileType>Document</FileType>
+    </CopyFileToFolders>
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="Assets\Objects\Hercules.obj">
       <FileType>Document</FileType>
     </CopyFileToFolders>
   </ItemGroup>

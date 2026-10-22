@@ -11,9 +11,12 @@ namespace Object
 	{
 		m_DrawData.meshData = OBJLoader::Load(assetFile, device, true);
 	
-		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/Crate_COLOR.dds", nullptr, DefaultMaterial.DiffuseTexture.GetAddressOf());
-		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/Crate_SPEC.dds", nullptr, DefaultMaterial.SpecularTexture.GetAddressOf());
-		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), L"./Assets/Textures/asphalt_NORMAL.dds", nullptr, DefaultMaterial.NormalTexture.GetAddressOf());
+		// Sets basic texture
+		SetTextureDiffuse(device, deviceContext, L"./Assets/Textures/Crate_COLOR.dds");
+		SetTextureSpecular(device, deviceContext, L"./Assets/Textures/Crate_SPEC.dds");
+		SetTextureNormal(device, deviceContext, L"./Assets/Textures/Crate_NRM.dds");
+
+		DirectionalLight.Diffuse = { 0.6f, 0.6f, 0.6f, 1.0f };
 	}
 
 	void GameObject::UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix)
@@ -28,6 +31,22 @@ namespace Object
 
 	}
 	DrawData GameObject::GetDrawData() const { return m_DrawData; }
+
+	void GameObject::SetTextureDiffuse(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const wchar_t* assetFile)
+	{
+		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), assetFile, nullptr, DefaultMaterial.DiffuseTexture.GetAddressOf());
+	}
+
+	void GameObject::SetTextureSpecular(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const wchar_t* assetFile)
+	{
+		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), assetFile, nullptr, DefaultMaterial.SpecularTexture.GetAddressOf());
+
+	}
+
+	void GameObject::SetTextureNormal(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const wchar_t* assetFile)
+	{
+		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), assetFile, nullptr, DefaultMaterial.NormalTexture.GetAddressOf());
+	}
 
 	void GameObject::SetInputLayout(Microsoft::WRL::ComPtr<ID3D11InputLayout> layOut)
 	{

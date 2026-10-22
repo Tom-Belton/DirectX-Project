@@ -242,67 +242,17 @@ void DX11Framework::InitShadersAndInputLayout()
 
 void DX11Framework::InitVertexIndexBuffers()
 {
-    Object::SimpleVertex VertexData[] = 
-    {
-        // Face One
 
-        // Position                            // Normal (Perpendicular direction)      // UVs (Texcords)
-       // --- Front Face (Normal pointing -Z) ---
-        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f), DirectX::XMFLOAT2(0.0f, 1.0f) }, // Bottom-Left
-        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f), DirectX::XMFLOAT2(0.0f, 0.0f) }, // Top-Left
-        { DirectX::XMFLOAT3(1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f), DirectX::XMFLOAT2(1.0f, 0.0f) }, // Top-Right
-        { DirectX::XMFLOAT3(1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 0.0f, -1.0f), DirectX::XMFLOAT2(1.0f, 1.0f) }, // Bottom-Right
-
-        // --- Back Face (Normal pointing +Z) ---
-        { DirectX::XMFLOAT3(1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f), DirectX::XMFLOAT2(0.0f, 1.0f) }, // Bottom-Right (relative to face)
-        { DirectX::XMFLOAT3(1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f), DirectX::XMFLOAT2(0.0f, 0.0f) }, // Top-Right
-        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f), DirectX::XMFLOAT2(1.0f, 0.0f) }, // Top-Left
-        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 0.0f,  1.0f), DirectX::XMFLOAT2(1.0f, 1.0f) }, // Bottom-Left
-
-        // --- Top Face (Normal pointing +Y) ---
-        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 1.0f,  0.0f), DirectX::XMFLOAT2(0.0f, 1.0f) },
-        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 1.0f,  0.0f), DirectX::XMFLOAT2(0.0f, 0.0f) },
-        { DirectX::XMFLOAT3(1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, 1.0f,  0.0f), DirectX::XMFLOAT2(1.0f, 0.0f) },
-        { DirectX::XMFLOAT3(1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, 1.0f,  0.0f), DirectX::XMFLOAT2(1.0f, 1.0f) },
-
-        // --- Bottom Face (Normal pointing -Y) ---
-        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 1.0f) },
-        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 0.0f) },
-        { DirectX::XMFLOAT3(1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 0.0f) },
-        { DirectX::XMFLOAT3(1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(0.0f, -1.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 1.0f) },
-
-        // --- Left Face (Normal pointing -X) ---
-        { DirectX::XMFLOAT3(-1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 1.0f) },
-        { DirectX::XMFLOAT3(-1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 0.0f) },
-        { DirectX::XMFLOAT3(-1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 0.0f) },
-        { DirectX::XMFLOAT3(-1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(-1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 1.0f) },
-
-        // --- Right Face (Normal pointing +X) ---
-        { DirectX::XMFLOAT3(1.0f, -1.0f, -1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 1.0f) },
-        { DirectX::XMFLOAT3(1.0f,  1.0f, -1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(0.0f, 0.0f) },
-        { DirectX::XMFLOAT3(1.0f,  1.0f,  1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 0.0f) },
-        { DirectX::XMFLOAT3(1.0f, -1.0f,  1.0f), DirectX::XMFLOAT3(1.0f, 0.0f, 0.0f), DirectX::XMFLOAT2(1.0f, 1.0f) }
-    };
-
-    ///////////////////////////////////////////////////////////////////////////////////////////////
-
-    WORD IndexData[] =
-    {
-        0,  1,  2,    0,  2,  3,  // Front
-        4,  5,  6,    4,  6,  7,  // Back
-        8,  9,  10,   8,  10, 11, // Top
-        12, 13, 14,   12, 14, 15, // Bottom
-        16, 17, 18,   16, 18, 19, // Left
-        20, 21, 22,   20, 22, 23  // Right
-    };
     // Cube 1
-    Cube1 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/K-Basic.obj");
-    Cube1->SetInputLayout(_inputLayoutSimple);
-    Cube1->SetVertexShader(_vertexShaderSimple);
-    Cube1->SetFragmentShader(_pixelShaderSimple);
+    Cube1 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/Hot_Single_Male.obj");
+    Cube1->SetInputLayout(_inputLayoutCustom);
+    Cube1->SetVertexShader(_vertexShaderCustom);
+    Cube1->SetFragmentShader(_pixelShaderCustom);
 
     // Cube 2
-    Cube2 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/K-Basic.obj");
+    Cube2 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/Hercules.obj");
+    Cube2->SetTextureDiffuse(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Hercules_COLOR.dds");
+
     Cube2->SetInputLayout(_inputLayoutCustom);
     Cube2->SetVertexShader(_vertexShaderCustom);
     Cube2->SetFragmentShader(_pixelShaderCustom);
@@ -430,10 +380,10 @@ void DX11Framework::Update()
 
    
     Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
-    Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, -7.0f });
+    Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, 10.0f });
 
-    Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
-    Cube2->SetRotation(Rotation{ simpleCount,  0.0f, 0.0f });
+    //Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
+    Cube2->SetRotation(Rotation{ 0.0f,  simpleCount, 0.0f });
 
     if (IsKeyActive(SCANCODE_Q))
     {
