@@ -2,7 +2,7 @@
 
 namespace Object
 {
-	Camera::Camera(Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext, int windowWidth, int windowHeight)
+	Camera::Camera(DirectX::XMVECTOR eye, DirectX::XMVECTOR at, DirectX::XMVECTOR up, Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext, int windowWidth, int windowHeight)
 	{
 		D3D11_VIEWPORT _viewport;
 
@@ -13,12 +13,17 @@ namespace Object
 
 		float aspect = _viewport.Width / _viewport.Height;
 
-		DirectX::XMFLOAT3 Eye = DirectX::XMFLOAT3(0, 0, -3.0f);
-		DirectX::XMFLOAT3 At = DirectX::XMFLOAT3(0, 0, 0);
-		DirectX::XMFLOAT3 Up = DirectX::XMFLOAT3(0, 1, 0);
+		Eye = eye;
+		At = at;
+		Up = up;
+
+		// Converts the at to the location
+		DirectX::XMFLOAT3 fLoc;
+		DirectX::XMStoreFloat3(&fLoc, at);
+		m_Location = Location{ Get_xyz(fLoc) };
 
 		// Camera
-		DirectX::XMStoreFloat4x4(&m_View, DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&Eye), DirectX::XMLoadFloat3(&At), DirectX::XMLoadFloat3(&Up)));
+		DirectX::XMStoreFloat4x4(&m_View, DirectX::XMMatrixLookToLH(eye, at, up));
 
 		// Projection
 		DirectX::XMMATRIX perspective = DirectX::XMMatrixPerspectiveFovLH(DirectX::XMConvertToRadians(90), aspect, 0.01f, 100.0f);
@@ -27,6 +32,10 @@ namespace Object
 	}
 	void Camera::Move(Location force)
 	{
+		DirectX::XMFLOAT3 fLoc;
+		DirectX::XMStoreFloat3(&fLoc, At);
+
+		force *= Location{ Get_xyz(fLoc) };// Rotate for the look at rotation
 		m_Location += force;
 
 		SetLocation(m_Location);
@@ -42,16 +51,28 @@ namespace Object
 	void Camera::SetLocation(Location newLoc)
 	{
 		m_Location = newLoc;
-		DirectX::XMStoreFloat4x4(&m_Transform, DirectX::XMMatrixRotationRollPitchYaw(GetXYZ(m_Rotation)) * DirectX::XMMatrixTranslation(GetXYZ(m_Location)));
-
-	
+		Eye = DirectX::XMVectorSet(Get_XYZ(m_Location), 1.0f);
+		DirectX::XMStoreFloat4x4(&m_View, DirectX::XMMatrixLookToLH(Eye, At, Up));
 	}
 
 	Rotation Camera::GetRotation() const { return m_Rotation;}
 	void Camera::SetRotation(Rotation newRot)
 	{
 		m_Rotation = newRot;
-		DirectX::XMStoreFloat4x4(&m_Transform, DirectX::XMMatrixRotationRollPitchYaw(GetXYZ(m_Rotation)) * DirectX::XMMatrixTranslation(GetXYZ(m_Location)));
+
+		// Need clean values for rotation
+		static DirectX::XMVECTOR defaultAt = DirectX::XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
+		static DirectX::XMVECTOR defaultUp = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
+
+		// Gets the rotation matrix
+		DirectX::XMMATRIX rotMatrix = DirectX::XMMatrixRotationRollPitchYaw(Get_XYZ(m_Rotation));
+
+		// Does the transform
+		At = DirectX::XMVector3TransformNormal(defaultAt, rotMatrix);
+		Up = DirectX::XMVector3TransformNormal(defaultUp, rotMatrix);
+
+		DirectX::XMStoreFloat4x4(&m_View, DirectX::XMMatrixLookToLH(Eye, At, Up));
+
 	}
 
 	DirectX::XMFLOAT4X4* Camera::GetView() { return &m_View; }

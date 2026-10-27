@@ -245,16 +245,7 @@ xcopy /e /y /i "$(ProjectDir)Assets" "$(TargetDir)Assets"</Command>
   <ItemGroup>
     <None Include="Assets\Objects\Hot_Single_Male.objBinary" />
   </ItemGroup>
-  <ItemGroup>
-    <CopyFileToFolders Include="Assets\Objects\Hot_Single_Male.obj">
-      <FileType>Document</FileType>
-    </CopyFileToFolders>
-  </ItemGroup>
-  <ItemGroup>
-    <CopyFileToFolders Include="Assets\Objects\Hercules.obj">
-      <FileType>Document</FileType>
-    </CopyFileToFolders>
-  </ItemGroup>
+  
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

@@ -1,6 +1,7 @@
 #pragma once
 
-#define GetXYZ(R) R.X, R.Y, R.Z
+#define Get_XYZ(R) R.X, R.Y, R.Z
+#define Get_xyz(R) R.x, R.y, R.z
 
 typedef struct Vector
 {

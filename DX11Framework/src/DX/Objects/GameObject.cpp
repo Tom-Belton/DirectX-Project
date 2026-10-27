@@ -23,8 +23,8 @@ namespace Object
 	{
 		// Move to gpu
 		// Need to update the forward vectors
-		DirectX::XMMATRIX localTransform = DirectX::XMMatrixRotationRollPitchYaw(GetXYZ(m_MeshRotation)) * DirectX::XMMatrixTranslation(GetXYZ(m_LocalLocation));
-		DirectX::XMMATRIX worldTransform = localTransform * DirectX::XMMatrixTranslation(GetXYZ(m_WorldLocation));
+		DirectX::XMMATRIX localTransform = DirectX::XMMatrixRotationRollPitchYaw(Get_XYZ(m_MeshRotation)) * DirectX::XMMatrixTranslation(Get_XYZ(m_LocalLocation));
+		DirectX::XMMATRIX worldTransform = localTransform * DirectX::XMMatrixTranslation(Get_XYZ(m_WorldLocation));
 
 		// DirectX::XMMATRIX location = DirectX::XMMatrixTranslation(GetXYZ(WorldLocation)) * DirectX::XMMatrixTranslation(GetXYZ(LocalLocation));
 		DirectX::XMStoreFloat4x4(&m_MatrixTranspose, worldTransform * parentMatrix);

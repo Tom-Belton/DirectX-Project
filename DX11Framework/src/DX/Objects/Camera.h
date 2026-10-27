@@ -10,7 +10,7 @@ namespace Object
 	class Camera
 	{
 	public:
-		Camera(Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext, int windowWidth, int windowHeight);
+		Camera(DirectX::XMVECTOR eye, DirectX::XMVECTOR at, DirectX::XMVECTOR up, Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext, int windowWidth, int windowHeight);
 		void Move(Location force);
 
 		Location GetLocation() const;
@@ -29,6 +29,10 @@ namespace Object
 
 		Location m_Location = Location{0, 0, -3.0f};
 		Rotation m_Rotation = {};
+
+		DirectX::XMVECTOR Eye;
+		DirectX::XMVECTOR At;
+		DirectX::XMVECTOR Up;
 
 		DirectX::XMFLOAT4X4 m_View;
 		DirectX::XMFLOAT4X4 m_Projection;

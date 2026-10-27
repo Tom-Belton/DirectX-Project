@@ -46,7 +46,6 @@ void DX11Framework::Initialise(HINSTANCE hInstance, int nShowCmd)
     InitPipelineVariables();
     InitRunTimeData();
 
-    Camera = new Object::Camera(_immediateContext, _WindowWidth, _WindowHeight);
 
 }
 
@@ -355,8 +354,13 @@ void DX11Framework::InitRunTimeData()
     //DirectX::XMStoreFloat4x4(&Camera.Projection, perspective);
 
     
+    DirectX::XMVECTOR eye = DirectX::XMVectorSet(0, 0, -3.0f, 1.0f);
+    // Look forward
+    DirectX::XMVECTOR at = DirectX::XMVectorSet(0, 0, 1, 0.0f);
+    DirectX::XMVECTOR up = DirectX::XMVectorSet(0, 1, 0, 0.0f);
 
-   
+    Camera = new Object::Camera(eye, at, up, _immediateContext, _WindowWidth, _WindowHeight);
+
 }
 
 DX11Framework::~DX11Framework()
@@ -398,23 +402,23 @@ void DX11Framework::Update()
 
     if (IsKeyActive(SCANCODE_W))
     {
-        Camera->Move(Location{ 0, 0, -0.001f });
+        Camera->Move(Location{ 0, 0, 0.001f });
     }
 
     if (IsKeyActive(SCANCODE_S))
     {
-        Camera->Move(Location{ 0, 0, 0.001f });
+        Camera->Move(Location{ 0, 0, -0.001f });
     }
 
     if (IsKeyActive(SCANCODE_D))
     {
-        Camera->Move(Location{ -0.001f, 0, 0 });
+        Camera->Move(Location{ 0.001f, 0, 0 });
     }
 
 
     if (IsKeyActive(SCANCODE_A))
     {
-        Camera->Move(Location{ 0.001f, 0, 0 });
+        Camera->Move(Location{ -0.001f, 0, 0 });
         _immediateContext->RSSetState(_wireframeState.Get());
     }
     else
