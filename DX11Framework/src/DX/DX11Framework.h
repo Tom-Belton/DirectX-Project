@@ -10,7 +10,7 @@
 #include <wrl.h>
 #include <string>
 
-
+constexpr int LADDER_COUNT = 100;
 class DX11Framework
 {
 
@@ -25,6 +25,8 @@ private:
 
 	Object::GameObject* Cube1 = nullptr;
 	Object::GameObject* Cube2 = nullptr;
+
+	Object::GameObject* Ladder[LADDER_COUNT];
 
 	Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext;
 	Microsoft::WRL::ComPtr<ID3D11Device> _device;
@@ -59,6 +61,8 @@ private:
 
 
 	Object::Camera* Camera;
+
+	
 	
 	float simpleCount = 0;
 	float deltaTime = 0;

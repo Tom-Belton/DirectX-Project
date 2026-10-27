@@ -257,9 +257,36 @@ void DX11Framework::InitVertexIndexBuffers()
     Cube2->SetFragmentShader(_pixelShaderCustom);
     
     Cube2->Parent = Cube1;
+    
+
+
+    // Stress Test
+    float locX = 0.0f;
+    for (int i = 0; i < LADDER_COUNT; i++)
+    {
+        Ladder[i] = new Object::GameObject(_device, _immediateContext, (const char*)"Assets/Objects/LadderTester_LowPolly.obj");
+
+        Ladder[i]->SetInputLayout(_inputLayoutCustom);
+        Ladder[i]->SetVertexShader(_vertexShaderCustom);
+        Ladder[i]->SetFragmentShader(_pixelShaderCustom);
+
+        Ladder[i]->SetLocalLocation(Location{ locX, -4.0f, 5.0f });
+        locX += 1.0f;
+        ObjectHandler->AddObject(Ladder[i]);
+    }
+    
+
+
+
+
+    // Add objects to draw
+
     ObjectHandler->AddObject(Cube1);
     ObjectHandler->AddObject(Cube2);
 
+
+    Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
+    Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, 10.0f });
 }
 
 //ImGui is a simple UI framework for development, it is not designed for release quality UI
@@ -383,8 +410,7 @@ void DX11Framework::Update()
     frameStart = frameNow;
 
    
-    Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
-    Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, 10.0f });
+
 
     //Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
     Cube2->SetRotation(Rotation{ 0.0f,  simpleCount, 0.0f });
