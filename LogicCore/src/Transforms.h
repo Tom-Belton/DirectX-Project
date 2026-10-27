@@ -3,6 +3,9 @@
 #define Get_XYZ(R) R.X, R.Y, R.Z
 #define Get_xyz(R) R.x, R.y, R.z
 
+
+
+
 typedef struct Vector
 {
 public:
@@ -33,6 +36,7 @@ public:
 	float X = 0.0f;
 	float Y = 0.0f;
 	float Z = 0.0f;
+
 
 	Location operator+=(Location other);
 	Location operator-=(Location other);
@@ -77,3 +81,4 @@ public:
 	Rotation operator*(float other);
 	Rotation operator/(float other);
 };
+

@@ -35,14 +35,14 @@ namespace Object
 		DirectX::XMFLOAT3 fLoc;
 		DirectX::XMStoreFloat3(&fLoc, At);
 
-		force *= Location{ Get_xyz(fLoc) };// Rotate for the look at rotation
+
+		DirectX::XMVECTOR rotatedForce = DirectX::XMVector3TransformNormal(DirectX::XMVectorSet(Get_XYZ(force), 1.0f), DirectX::XMMatrixLookToLH(Eye, At, Up));
+
+
 		m_Location += force;
 
 		SetLocation(m_Location);
 	}
-
-
-
 
 
 	// Setters and Getters

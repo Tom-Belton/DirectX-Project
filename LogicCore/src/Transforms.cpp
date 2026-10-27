@@ -1,5 +1,8 @@
 #include "Transforms.h"
 
+
+
+
 // Vectors
 Vector Vector::operator+=(Vector other)
 {
@@ -251,3 +254,6 @@ Rotation Rotation::operator/(float other)
 {
 	Rotation result = *this; return result /= other;
 }
+
+
+
