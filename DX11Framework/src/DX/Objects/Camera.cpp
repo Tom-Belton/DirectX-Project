@@ -32,12 +32,18 @@ namespace Object
 	}
 	void Camera::Move(Location force)
 	{
+		DirectX::XMVECTOR right = DirectX::XMVector3Cross(At, Up);
+		DirectX::XMMATRIX dirMatrix = DirectX::XMMatrixIdentity();
+		dirMatrix.r[0] = right;
+		dirMatrix.r[1] = Up;
+		dirMatrix.r[2] = At;
+
+		DirectX::XMVECTOR rotatedForce = DirectX::XMVector3TransformNormal(DirectX::XMVectorSet(Get_XYZ(force), 1.0f), dirMatrix);
+		
+		// Update force
 		DirectX::XMFLOAT3 fLoc;
-		DirectX::XMStoreFloat3(&fLoc, At);
-
-
-		DirectX::XMVECTOR rotatedForce = DirectX::XMVector3TransformNormal(DirectX::XMVectorSet(Get_XYZ(force), 1.0f), DirectX::XMMatrixLookToLH(Eye, At, Up));
-
+		DirectX::XMStoreFloat3(&fLoc, rotatedForce);
+		force = Location{ Get_xyz(fLoc) };
 
 		m_Location += force;
 

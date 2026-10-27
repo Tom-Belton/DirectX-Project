@@ -412,13 +412,13 @@ void DX11Framework::Update()
 
     if (IsKeyActive(SCANCODE_D))
     {
-        Camera->Move(Location{ 0.001f, 0, 0 });
+        Camera->Move(Location{ -0.001f, 0, 0 });
     }
 
 
     if (IsKeyActive(SCANCODE_A))
     {
-        Camera->Move(Location{ -0.001f, 0, 0 });
+        Camera->Move(Location{ 0.001f, 0, 0 });
         _immediateContext->RSSetState(_wireframeState.Get());
     }
     else
