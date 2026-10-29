@@ -10,7 +10,7 @@
 #include <wrl.h>
 #include <string>
 
-constexpr int LADDER_COUNT = 500;
+constexpr int LADDER_COUNT = 10000;
 class DX11Framework
 {
 

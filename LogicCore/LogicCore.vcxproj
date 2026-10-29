@@ -142,12 +142,14 @@
     <ClInclude Include="src\Loaders\DDSTextureLoader.h" />
     <ClInclude Include="src\HandlerCore.h" />
     <ClInclude Include="src\Loaders\OBJLoader.h" />
+    <ClInclude Include="src\Loaders\TextureLoader.h" />
     <ClInclude Include="src\Mesh.h" />
     <ClInclude Include="src\Transforms.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Loaders\DDSTextureLoader.cpp" />
     <ClCompile Include="src\Loaders\OBJLoader.cpp" />
+    <ClCompile Include="src\Loaders\TextureLoader.cpp" />
     <ClCompile Include="src\Transforms.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

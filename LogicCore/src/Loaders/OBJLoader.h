@@ -12,6 +12,8 @@
 namespace OBJLoader
 {
 
+	void Unload(const char* filepath);
+
 	//The only method you'll need to call
 	MeshData* Load(const char* filename, Microsoft::WRL::ComPtr<ID3D11Device>& _pd3dDevice, bool invertTexCoords = true);
 

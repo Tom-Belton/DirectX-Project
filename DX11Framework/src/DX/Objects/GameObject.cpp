@@ -1,6 +1,6 @@
 #include "GameObject.h"
 
-#include "Loaders/DDSTextureLoader.h"
+#include "Loaders/TextureLoader.h"
 #include"../Util.h"
 
 #include "Loaders/OBJLoader.h"
@@ -34,18 +34,17 @@ namespace Object
 
 	void GameObject::SetTextureDiffuse(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const wchar_t* assetFile)
 	{
-		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), assetFile, nullptr, DefaultMaterial.DiffuseTexture.GetAddressOf());
+		DefaultMaterial.DiffuseTexture = TextureLoader::LoadTexture(device, deviceContext, assetFile);
 	}
 
 	void GameObject::SetTextureSpecular(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const wchar_t* assetFile)
 	{
-		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), assetFile, nullptr, DefaultMaterial.SpecularTexture.GetAddressOf());
-
+		DefaultMaterial.SpecularTexture = TextureLoader::LoadTexture(device, deviceContext, assetFile);
 	}
 
 	void GameObject::SetTextureNormal(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const wchar_t* assetFile)
 	{
-		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), assetFile, nullptr, DefaultMaterial.NormalTexture.GetAddressOf());
+		DefaultMaterial.NormalTexture = TextureLoader::LoadTexture(device, deviceContext, assetFile);
 	}
 
 	void GameObject::SetInputLayout(Microsoft::WRL::ComPtr<ID3D11InputLayout> layOut)

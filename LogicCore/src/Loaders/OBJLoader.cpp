@@ -28,7 +28,17 @@ namespace OBJLoader
 		return &LoadedMesh[key].meshData;
 
 	}
+	void Unload(const char* filepath)
+	{
+		std::map<const char*, StoredMeshInfo>::iterator mesh = LoadedMesh.find(filepath);
+		if (mesh == LoadedMesh.end()) { return; }
+		LoadedMesh[filepath].numInstances--;
+		
+		// If now instance uses it
+		if (LoadedMesh[filepath].numInstances > 0) { return; }
+		LoadedMesh.erase(filepath);
 
+	}
 
 	bool FindSimilarVertex(const SimpleVertex& vertex, std::map<SimpleVertex, unsigned short>& vertToIndexMap, unsigned short& index)
 	{
@@ -90,6 +100,8 @@ namespace OBJLoader
 			}
 		}
 	}
+
+	
 
 	//WARNING: This code makes a big assumption -- that your models have texture coordinates AND normals which they should have anyway (else you can't do texturing and lighting!)
 	//If your .obj file has no lines beginning with "vt" or "vn", then you'll need to change the Export settings in your modelling software so that it exports the texture coordinates 
