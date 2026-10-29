@@ -62,7 +62,7 @@ namespace Handler
 				
 				// Checks if the index is less than or equal to zero
 				// If it is there is no reason to attempt rendering
-				if (mesh.meshData.IndexCount <= 0) { return; }
+				if (mesh.meshData->IndexCount <= 0) { return; }
 				SetMatrixLocation(GameObject, camera);
 
 				//Write constant buffer mesh onto GPU
@@ -74,8 +74,8 @@ namespace Handler
 				deviceContext->VSSetConstantBuffers(0, 1, ConstantBuffer.GetAddressOf());
 
 				// Sets the buffers
-				deviceContext->IASetVertexBuffers(0, 1, mesh.meshData.VertexBuffer.GetAddressOf(), &mesh.meshData.VBStride, &mesh.meshData.VBOffset);
-				deviceContext->IASetIndexBuffer(mesh.meshData.IndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+				deviceContext->IASetVertexBuffers(0, 1, mesh.meshData->VertexBuffer.GetAddressOf(), &mesh.meshData->VBStride, &mesh.meshData->VBOffset);
+				deviceContext->IASetIndexBuffer(mesh.meshData->IndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
 
 
@@ -89,7 +89,7 @@ namespace Handler
 				deviceContext->PSSetSamplers(0, 1, sampler.GetAddressOf());
 
 				// Draws to screen
-				deviceContext->DrawIndexed(mesh.meshData.IndexCount, 0, 0);
+				deviceContext->DrawIndexed(mesh.meshData->IndexCount, 0, 0);
 			}
 
 		}

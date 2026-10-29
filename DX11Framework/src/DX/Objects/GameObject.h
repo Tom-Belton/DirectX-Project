@@ -26,7 +26,7 @@ namespace Object
 
 	struct DrawData 
 	{
-		MeshData meshData{};
+		MeshData* meshData{};
 		Microsoft::WRL::ComPtr<ID3D11InputLayout> InputLayout;
 
 		Microsoft::WRL::ComPtr<ID3D11VertexShader> VertexShader = nullptr;
