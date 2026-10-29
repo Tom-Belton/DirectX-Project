@@ -262,6 +262,8 @@ void DX11Framework::InitVertexIndexBuffers()
 
     // Stress Test
     float locX = 0.0f;
+    float locY = 0.0f;
+    float locZ = 2.0f;
     for (int i = 0; i < LADDER_COUNT; i++)
     {
         Ladder[i] = new Object::GameObject(_device, _immediateContext, (const char*)"Assets/Objects/LadderTester_LowPolly.obj");
@@ -270,9 +272,20 @@ void DX11Framework::InitVertexIndexBuffers()
         Ladder[i]->SetVertexShader(_vertexShaderCustom);
         Ladder[i]->SetFragmentShader(_pixelShaderCustom);
 
-        Ladder[i]->SetLocalLocation(Location{ locX, -4.0f, 5.0f });
-        locX += 1.0f;
+        Ladder[i]->SetLocalLocation(Location{ locX, locY, locZ });
         ObjectHandler->AddObject(Ladder[i]);
+
+        locX += 1.0f;
+        if(locX > 10.0f) 
+        { 
+            locX = 0.0f;
+            locY += 7.0f;
+            if (locY > 35.0f)
+            {
+                locY = 0.0f;
+                locZ += 2.0f;
+            }
+        }
     }
     
 
@@ -417,34 +430,46 @@ void DX11Framework::Update()
 
     if (IsKeyActive(SCANCODE_Q))
     {
-        Rotation rot = Camera->GetRotation() + Rotation{ 0.0f, -0.001f, 0.0f };
+        Rotation rot = Camera->GetRotation() + Rotation{ 0.0f, -0.01f, 0.0f };
         Camera->SetRotation(rot);
     }
     if (IsKeyActive(SCANCODE_E))
     {
-        Rotation rot = Camera->GetRotation() + Rotation{ 0.0f, 0.001f, 0.0f };
+        Rotation rot = Camera->GetRotation() + Rotation{ 0.0f, 0.01f, 0.0f };
         Camera->SetRotation(rot);
+    }
+
+    if (IsKeyActive(SCANCODE_SPACE))
+    {
+        Camera->Move(Location{ 0, 0.01f, 0.0f });
+
+    }
+
+    if (IsKeyActive(SCANCODE_LCTRL))
+    {
+        Camera->Move(Location{ 0, -0.01f, 0.0f });
+
     }
 
     if (IsKeyActive(SCANCODE_W))
     {
-        Camera->Move(Location{ 0, 0, 0.001f });
+        Camera->Move(Location{ 0, 0, 0.01f });
     }
 
     if (IsKeyActive(SCANCODE_S))
     {
-        Camera->Move(Location{ 0, 0, -0.001f });
+        Camera->Move(Location{ 0, 0, -0.01f });
     }
 
     if (IsKeyActive(SCANCODE_D))
     {
-        Camera->Move(Location{ -0.001f, 0, 0 });
+        Camera->Move(Location{ -0.01f, 0, 0 });
     }
 
 
     if (IsKeyActive(SCANCODE_A))
     {
-        Camera->Move(Location{ 0.001f, 0, 0 });
+        Camera->Move(Location{ 0.01f, 0, 0 });
         _immediateContext->RSSetState(_wireframeState.Get());
     }
     else
