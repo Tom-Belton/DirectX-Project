@@ -276,7 +276,7 @@ void DX11Framework::InitVertexIndexBuffers()
         ObjectHandler->AddObject(Ladder[i]);
 
         locX += 1.0f;
-        if(locX > 10.0f) 
+        if(locX > 100.0f) 
         { 
             locX = 0.0f;
             locY += 7.0f;
@@ -419,8 +419,7 @@ void DX11Framework::Update()
     static ULONGLONG frameStart = GetTickCount64();
 
     ULONGLONG frameNow = GetTickCount64();
-    deltaTime = (frameNow - frameStart) / 1000.0f;
-    frameStart = frameNow;
+   
 
    
 
@@ -430,46 +429,46 @@ void DX11Framework::Update()
 
     if (IsKeyActive(SCANCODE_Q))
     {
-        Rotation rot = Camera->GetRotation() + Rotation{ 0.0f, -0.01f, 0.0f };
+        Rotation rot = Camera->GetRotation() + Rotation{ 0.0f, -CameraMovementSpeed * deltaTime, 0.0f };
         Camera->SetRotation(rot);
     }
     if (IsKeyActive(SCANCODE_E))
     {
-        Rotation rot = Camera->GetRotation() + Rotation{ 0.0f, 0.01f, 0.0f };
+        Rotation rot = Camera->GetRotation() + Rotation{ 0.0f, CameraMovementSpeed * deltaTime, 0.0f };
         Camera->SetRotation(rot);
     }
 
     if (IsKeyActive(SCANCODE_SPACE))
     {
-        Camera->Move(Location{ 0, 0.01f, 0.0f });
+        Camera->Move(Location{ 0, CameraMovementSpeed * deltaTime, 0.0f });
 
     }
 
     if (IsKeyActive(SCANCODE_LCTRL))
     {
-        Camera->Move(Location{ 0, -0.01f, 0.0f });
+        Camera->Move(Location{ 0, -CameraMovementSpeed * deltaTime, 0.0f });
 
     }
 
     if (IsKeyActive(SCANCODE_W))
     {
-        Camera->Move(Location{ 0, 0, 0.01f });
+        Camera->Move(Location{ 0, 0, CameraMovementSpeed * deltaTime });
     }
 
     if (IsKeyActive(SCANCODE_S))
     {
-        Camera->Move(Location{ 0, 0, -0.01f });
+        Camera->Move(Location{ 0, 0, -CameraMovementSpeed * deltaTime });
     }
 
     if (IsKeyActive(SCANCODE_D))
     {
-        Camera->Move(Location{ -0.01f, 0, 0 });
+        Camera->Move(Location{ -CameraMovementSpeed * deltaTime, 0, 0 });
     }
 
 
     if (IsKeyActive(SCANCODE_A))
     {
-        Camera->Move(Location{ 0.01f, 0, 0 });
+        Camera->Move(Location{ CameraMovementSpeed * deltaTime, 0, 0 });
         _immediateContext->RSSetState(_wireframeState.Get());
     }
     else
@@ -479,6 +478,10 @@ void DX11Framework::Update()
 
     simpleCount += deltaTime;
 
+    deltaTime = (frameNow - frameStart) / 1000.0f;
+    FPS = 1 / deltaTime;
+
+    frameStart = frameNow;
 }
 
 void DX11Framework::Draw()
@@ -512,7 +515,7 @@ void DX11Framework::SetUpUI() const
     //ImGui::ShowDemoWindow();
 
     ImGui::Begin("Simple Metrics");
-    ImGui::Text("Time since start: %.3f", simpleCount);
+    ImGui::Text("FPS: %.3f", FPS);
     float angle = DirectX::XMConvertToDegrees(simpleCount);
     ImGui::Text("Square Z rotation: %.0f°", std::fmod(angle, 360.f));
     ImGui::End();

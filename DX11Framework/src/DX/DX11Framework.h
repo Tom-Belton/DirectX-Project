@@ -10,7 +10,7 @@
 #include <wrl.h>
 #include <string>
 
-constexpr int LADDER_COUNT = 10000;
+constexpr int LADDER_COUNT = 1;
 class DX11Framework
 {
 
@@ -20,6 +20,9 @@ private:
 	int _WindowHeight = 768;
 
 	int _bufferCount = 2;
+
+	Object::Camera* Camera;
+
 
 	Handler::Mesh::ObjectHandler* ObjectHandler = nullptr;
 
@@ -60,12 +63,12 @@ private:
 	HWND _windowHandle;
 
 
-	Object::Camera* Camera;
-
-	
 	
 	float simpleCount = 0;
 	float deltaTime = 0;
+	float FPS = 0;
+
+	float CameraMovementSpeed = 10.0f;
 
 public:
 	

@@ -8,6 +8,7 @@ struct MeshData
 {
 	Microsoft::WRL::ComPtr<ID3D11Buffer> VertexBuffer;
 	Microsoft::WRL::ComPtr<ID3D11Buffer> IndexBuffer;
+
 	UINT VBStride;
 	UINT VBOffset;
 	UINT IndexCount;
@@ -16,8 +17,15 @@ struct MeshData
 struct SimpleVertex
 {
 	DirectX::XMFLOAT3 Position;
-	DirectX::XMFLOAT3 Normal;
 	DirectX::XMFLOAT2 TexCoord;
+
+	DirectX::XMFLOAT3 Normal;
+	DirectX::XMFLOAT3 Tangent;
+
+	void CalculatateTBN()
+	{
+
+	}
 
 	bool operator<(const SimpleVertex other) const
 	{

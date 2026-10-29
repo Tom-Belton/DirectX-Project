@@ -15,6 +15,8 @@ namespace OBJLoader
 
 	static void NewMeshUniqueObject(const char* filePath, MeshData data)
 	{
+
+
 		// 1 because there is one object using it
 		StoredMeshInfo newInfo{ data, 1 };
 		LoadedMesh.insert({ filePath, newInfo });
@@ -72,7 +74,7 @@ namespace OBJLoader
 
 		for (int i = 0; i < numVertices; ++i) //For each vertex
 		{
-			SimpleVertex vertex = { inVertices[i], inNormals[i],  inTexCoords[i] };
+			SimpleVertex vertex = { inVertices[i],  inTexCoords[i], inNormals[i] };
 
 			unsigned short index;
 			// See if a vertex already exists in the buffer that has the same attributes as this one
@@ -249,6 +251,7 @@ namespace OBJLoader
 					finalVerts[i].Position = meshVertices[i];
 					finalVerts[i].Normal = meshNormals[i];
 					finalVerts[i].TexCoord = meshTexCoords[i];
+					finalVerts[i].CalculatateTBN();
 				}
 
 				//Put data into vertex and index buffers, then pass the relevant data to the MeshData object.
