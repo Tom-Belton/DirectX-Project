@@ -251,7 +251,6 @@ namespace OBJLoader
 					finalVerts[i].Position = meshVertices[i];
 					finalVerts[i].Normal = meshNormals[i];
 					finalVerts[i].TexCoord = meshTexCoords[i];
-					finalVerts[i].CalculatateTBN();
 				}
 
 				//Put data into vertex and index buffers, then pass the relevant data to the MeshData object.

@@ -18,7 +18,14 @@ cbuffer ConstantBuffer : register(b0)
     Light light;
     
 }
-
+struct IN
+{
+    float3 Position : POSITION;
+    float2 TexCoord : TEXCOORD;
+    float3 Normal : NORMAL;
+    float3 Tangent : TANGENT;
+    float3 Binormal : BINORMAL;
+};
 struct Out
 {
     float4 position : SV_POSITION;
@@ -30,18 +37,17 @@ struct Out
     // Material material : MATERIAL;
     Light light : LIGHT;
     
-    
 };
 
 
 
 
 // Vertex
-Out main(float3 Position : POSITION, float3 Normal : NORMAL, float2 TextCoord : TEXCOORD)
+Out main(IN input)
 {
     Out output = (Out) 0;
     
-    float4 Pos4 = float4(Position, 1.0f);
+    float4 Pos4 = float4(input.Position, 1.0f);
     output.position = mul(Pos4, World);
     output.posW = output.position;
    
@@ -53,8 +59,8 @@ Out main(float3 Position : POSITION, float3 Normal : NORMAL, float2 TextCoord : 
   
     
     output.light.direction = normalize(light.direction - output.posW);
-    output.normal = normalize(mul(Normal, (float3x3) World));
-    output.UV = TextCoord;
+    output.normal = normalize(mul(input.Normal, (float3x3) World));
+    output.UV = input.TexCoord;
     output.light.diffuse = light.diffuse;
     
     

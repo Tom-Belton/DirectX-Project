@@ -21,7 +21,7 @@ namespace Handler
 			data->cbData.World = DirectX::XMMatrixTranspose(XMLoadFloat4x4(data->GetTransposePointer()));
 
 
-			// Assignes color info
+			// Assigns color info
 			// data->cbData._Material = data->DefaultMaterial;
 			data->cbData._Light = data->DirectionalLight;
 		}
