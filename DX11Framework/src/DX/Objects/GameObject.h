@@ -30,6 +30,7 @@ namespace Object
 		Microsoft::WRL::ComPtr<ID3D11InputLayout> InputLayout;
 
 		Microsoft::WRL::ComPtr<ID3D11VertexShader> VertexShader = nullptr;
+		Microsoft::WRL::ComPtr<ID3D11GeometryShader> GeometryShader = nullptr;
 		Microsoft::WRL::ComPtr<ID3D11PixelShader> FragmentShader = nullptr;
 
 	};
@@ -62,6 +63,7 @@ namespace Object
 		
 		void SetInputLayout(Microsoft::WRL::ComPtr<ID3D11InputLayout> layOut);
 		void SetVertexShader(Microsoft::WRL::ComPtr<ID3D11VertexShader> vertShader);
+		void SetGeometryShader(Microsoft::WRL::ComPtr<ID3D11GeometryShader> geoShader);
 		void SetFragmentShader(Microsoft::WRL::ComPtr<ID3D11PixelShader> fragShader);
 		
 

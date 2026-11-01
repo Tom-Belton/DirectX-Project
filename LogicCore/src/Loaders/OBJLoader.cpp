@@ -9,6 +9,8 @@ namespace OBJLoader
 	{
 		MeshData meshData;
 		int numInstances = 0;
+
+
 	};
 
 	static std::map<const char*, StoredMeshInfo> LoadedMesh = {};
@@ -42,7 +44,7 @@ namespace OBJLoader
 
 	}
 
-	bool FindSimilarVertex(const SimpleVertex& vertex, std::map<SimpleVertex, unsigned short>& vertToIndexMap, unsigned short& index)
+	bool FindSimilarVertex(const SimpleVertex& vertex, std::map<SimpleVertex, unsigned int>& vertToIndexMap, unsigned int& index)
 	{
 		auto it = vertToIndexMap.find(vertex);
 
@@ -60,15 +62,15 @@ namespace OBJLoader
 	void CreateIndices(const std::vector<DirectX::XMFLOAT3>& inVertices,
 		const std::vector<DirectX::XMFLOAT2>& inTexCoords,
 		const std::vector<DirectX::XMFLOAT3>& inNormals,
-		std::vector<unsigned short>& outIndices,
+		std::vector<unsigned int>& outIndices,
 		std::vector<DirectX::XMFLOAT3>& outVertices,
 		std::vector<DirectX::XMFLOAT2>& outTexCoords,
 		std::vector<DirectX::XMFLOAT3>& outNormals)
 	{
 		// Mapping from an already-existing SimpleVertex to its corresponding index
-		std::map<SimpleVertex, unsigned short> vertToIndexMap;
+		std::map<SimpleVertex, unsigned int> vertToIndexMap;
 
-		std::pair<SimpleVertex, unsigned short> pair;
+		std::pair<SimpleVertex, unsigned int> pair;
 
 		int numVertices = inVertices.size();
 
@@ -76,7 +78,7 @@ namespace OBJLoader
 		{
 			SimpleVertex vertex = { inVertices[i],  inTexCoords[i], inNormals[i] };
 
-			unsigned short index;
+			unsigned int index;
 			// See if a vertex already exists in the buffer that has the same attributes as this one
 			bool found = FindSimilarVertex(vertex, vertToIndexMap, index);
 
@@ -90,7 +92,7 @@ namespace OBJLoader
 				outTexCoords.push_back(vertex.TexCoord);
 				outNormals.push_back(vertex.Normal);
 
-				unsigned short newIndex = (unsigned short)outVertices.size() - 1;
+				unsigned int newIndex = (unsigned int)outVertices.size() - 1;
 
 				outIndices.push_back(newIndex);
 
@@ -113,11 +115,9 @@ namespace OBJLoader
 		// If already loaded
 		MeshData* existingData = GiveMeshToObject(filename);
 		if (existingData) { return existingData; }
-
+		
+		
 		// Else
-
-
-
 		std::string binaryFilename = filename;
 		binaryFilename.append("Binary");
 		std::ifstream binaryInFile;
@@ -141,22 +141,23 @@ namespace OBJLoader
 
 				//DirectX uses 1 index buffer, OBJ is optimized for storage and not rendering and so uses 3 smaller index buffers.....great...
 				//We'll have to merge this into 1 index buffer which we'll do after loading in all of the required data.
-				std::vector<unsigned short> vertIndices;
-				std::vector<unsigned short> normalIndices;
-				std::vector<unsigned short> textureIndices;
+				std::vector<unsigned int> vertIndices;
+				std::vector<unsigned int> normalIndices;
+				std::vector<unsigned int> textureIndices;
 
 				std::string input;
 
 				DirectX::XMFLOAT3 vert;
 				DirectX::XMFLOAT2 texCoord;
 				DirectX::XMFLOAT3 normal;
-				unsigned short vInd[3]; //indices for the vertex position
-				unsigned short tInd[3]; //indices for the texture coordinate
-				unsigned short nInd[3]; //indices for the normal
+				unsigned int vInd[3]; //indices for the vertex position
+				unsigned int tInd[3]; //indices for the texture coordinate
+				unsigned int nInd[3]; //indices for the normal
 				std::string beforeFirstSlash;
 				std::string afterFirstSlash;
 				std::string afterSecondSlash;
 
+				int count = 0;
 				while (!inFile.eof()) //While we have yet to reach the end of the file...
 				{
 					inFile >> input; //Get the next input from the file
@@ -201,9 +202,9 @@ namespace OBJLoader
 							afterSecondSlash = input.substr(secondSlash + 1); //The normal index
 
 							//Parse into int
-							vInd[i] = (unsigned short)atoi(beforeFirstSlash.c_str()); //atoi = "ASCII to int"
-							tInd[i] = (unsigned short)atoi(afterFirstSlash.c_str());
-							nInd[i] = (unsigned short)atoi(afterSecondSlash.c_str());
+							vInd[i] = (unsigned int)atoi(beforeFirstSlash.c_str()); //atoi = "ASCII to int"
+							tInd[i] = (unsigned int)atoi(afterFirstSlash.c_str());
+							nInd[i] = (unsigned int)atoi(afterSecondSlash.c_str());
 						}
 
 						//Place into vectors
@@ -214,7 +215,9 @@ namespace OBJLoader
 							normalIndices.push_back(nInd[i] - 1);	//starting at 1. So many more languages index from 0, the .OBJ people screwed up there.
 						}
 					}
+
 				}
+				
 				inFile.close(); //Finished with input file now, all the data we need has now been loaded in
 
 				//Get vectors to be of same size, ready for singular indexing
@@ -230,7 +233,7 @@ namespace OBJLoader
 				}
 
 				//Now to (finally) form the final vertex, texture coord, normal list and single index buffer using the above expanded vectors
-				std::vector<unsigned short> meshIndices;
+				std::vector<unsigned int> meshIndices;
 				meshIndices.reserve(numIndices);
 				std::vector<DirectX::XMFLOAT3> meshVertices;
 				meshVertices.reserve(expandedVertices.size());
@@ -253,6 +256,18 @@ namespace OBJLoader
 					finalVerts[i].TexCoord = meshTexCoords[i];
 				}
 
+				ComplexVertex* finalComplexVertex = new ComplexVertex[numMeshVertices];
+				for (int i = 0; i < numMeshVertices; i++)
+				{
+					//ComplexVertex newVertex = ComplexVertex(finalVerts, i);
+					finalComplexVertex[i].Position = meshVertices[i];
+					finalComplexVertex[i].Normal = meshNormals[i];
+					finalComplexVertex[i].TexCoord = meshTexCoords[i];
+
+				}
+
+
+
 				//Put data into vertex and index buffers, then pass the relevant data to the MeshData object.
 				//The rest of the code will hopefully look familiar to you, as it's similar to whats in your InitVertexBuffer and InitIndexBuffer methods
 				Microsoft::WRL::ComPtr<ID3D11Buffer> vertexBuffer;
@@ -260,21 +275,21 @@ namespace OBJLoader
 				D3D11_BUFFER_DESC bd;
 				ZeroMemory(&bd, sizeof(bd));
 				bd.Usage = D3D11_USAGE_DEFAULT;
-				bd.ByteWidth = sizeof(SimpleVertex) * meshVertices.size();
+				bd.ByteWidth = sizeof(ComplexVertex) * meshVertices.size();
 				bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 				bd.CPUAccessFlags = 0;
 
 				D3D11_SUBRESOURCE_DATA InitData;
 				ZeroMemory(&InitData, sizeof(InitData));
-				InitData.pSysMem = finalVerts;
+				InitData.pSysMem = finalComplexVertex;
 
 				_pd3dDevice->CreateBuffer(&bd, &InitData, vertexBuffer.GetAddressOf());
 
 				meshData.VertexBuffer = vertexBuffer;
 				meshData.VBOffset = 0;
-				meshData.VBStride = sizeof(SimpleVertex);
+				meshData.VBStride = sizeof(ComplexVertex);
 
-				unsigned short* indicesArray = new unsigned short[meshIndices.size()];
+				unsigned int* indicesArray = new unsigned int[meshIndices.size()];
 				unsigned int numMeshIndices = meshIndices.size();
 				for (unsigned int i = 0; i < numMeshIndices; ++i)
 				{
@@ -283,17 +298,19 @@ namespace OBJLoader
 
 				//Output data into binary file, the next time you run this function, the binary file will exist and will load that instead which is much quicker than parsing into vectors
 				std::ofstream outbin(binaryFilename.c_str(), std::ios::out | std::ios::binary);
+
 				outbin.write((char*)&numMeshVertices, sizeof(unsigned int));
 				outbin.write((char*)&numMeshIndices, sizeof(unsigned int));
 				outbin.write((char*)finalVerts, sizeof(SimpleVertex) * numMeshVertices);
-				outbin.write((char*)indicesArray, sizeof(unsigned short) * numMeshIndices);
+				outbin.write((char*)indicesArray, sizeof(unsigned int) * numMeshIndices);
 				outbin.close();
 
+				
 				Microsoft::WRL::ComPtr<ID3D11Buffer> indexBuffer;
 
 				ZeroMemory(&bd, sizeof(bd));
 				bd.Usage = D3D11_USAGE_DEFAULT;
-				bd.ByteWidth = sizeof(WORD) * meshIndices.size();
+				bd.ByteWidth = sizeof(unsigned int) * meshIndices.size();
 				bd.BindFlags = D3D11_BIND_INDEX_BUFFER;
 				bd.CPUAccessFlags = 0;
 
@@ -306,6 +323,7 @@ namespace OBJLoader
 
 				//This data has now been sent over to the GPU so we can delete this CPU-side stuff
 				delete[] indicesArray;
+				delete[] finalComplexVertex;
 				delete[] finalVerts;
 
 				NewMeshUniqueObject(filename, meshData);
@@ -324,9 +342,19 @@ namespace OBJLoader
 
 			//Read in data from binary file
 			SimpleVertex* finalVerts = new SimpleVertex[numVertices];
-			unsigned short* indices = new unsigned short[numIndices];
+			unsigned int* indices = new unsigned int[numIndices];
 			binaryInFile.read((char*)finalVerts, sizeof(SimpleVertex) * numVertices);
-			binaryInFile.read((char*)indices, sizeof(unsigned short) * numIndices);
+			binaryInFile.read((char*)indices, sizeof(unsigned int) * numIndices);
+
+
+			ComplexVertex* finalComplexVertex = new ComplexVertex[numVertices];
+			for (int i = 0; i < numVertices; i++)
+			{
+				ComplexVertex newVertex = ComplexVertex(finalVerts, i);
+				finalComplexVertex[i] = newVertex;
+			}
+
+
 
 			//Put data into vertex and index buffers, then pass the relevant data to the MeshData object.
 			//The rest of the code will hopefully look familiar to you, as it's similar to whats in your InitVertexBuffer and InitIndexBuffer methods
@@ -335,25 +363,25 @@ namespace OBJLoader
 			D3D11_BUFFER_DESC bd;
 			ZeroMemory(&bd, sizeof(bd));
 			bd.Usage = D3D11_USAGE_DEFAULT;
-			bd.ByteWidth = sizeof(SimpleVertex) * numVertices;
+			bd.ByteWidth = sizeof(ComplexVertex) * numVertices;
 			bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 			bd.CPUAccessFlags = 0;
 
 			D3D11_SUBRESOURCE_DATA InitData;
 			ZeroMemory(&InitData, sizeof(InitData));
-			InitData.pSysMem = finalVerts;
+			InitData.pSysMem = finalComplexVertex;
 
 			_pd3dDevice->CreateBuffer(&bd, &InitData, vertexBuffer.GetAddressOf());
 
 			meshData.VertexBuffer = vertexBuffer;
 			meshData.VBOffset = 0;
-			meshData.VBStride = sizeof(SimpleVertex);
+			meshData.VBStride = sizeof(ComplexVertex);
 
 			Microsoft::WRL::ComPtr<ID3D11Buffer> indexBuffer;
 
 			ZeroMemory(&bd, sizeof(bd));
 			bd.Usage = D3D11_USAGE_DEFAULT;
-			bd.ByteWidth = sizeof(WORD) * numIndices;
+			bd.ByteWidth = sizeof(unsigned int) * numIndices;
 			bd.BindFlags = D3D11_BIND_INDEX_BUFFER;
 			bd.CPUAccessFlags = 0;
 
@@ -367,6 +395,7 @@ namespace OBJLoader
 			//This data has now been sent over to the GPU so we can delete this CPU-side stuff
 			delete[] indices;
 			delete[] finalVerts;
+			delete[] finalComplexVertex;
 
 			NewMeshUniqueObject(filename, meshData);
 			return &LoadedMesh[filename].meshData;

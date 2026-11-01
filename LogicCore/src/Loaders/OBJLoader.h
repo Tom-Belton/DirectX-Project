@@ -19,7 +19,7 @@ namespace OBJLoader
 
 	//Helper methods for the above method
 	//Searches to see if a similar vertex already exists in the buffer -- if true, we re-use that index
-	bool FindSimilarVertex(const SimpleVertex& vertex, std::map<SimpleVertex, unsigned short>& vertToIndexMap, unsigned short& index);
+	bool FindSimilarVertex(const SimpleVertex& vertex, std::map<SimpleVertex, unsigned int>& vertToIndexMap, unsigned int& index);
 
 	//Re-creates a single index buffer from the 3 given in the OBJ file
 	void CreateIndices(const std::vector<DirectX::XMFLOAT3>& inVertices, const std::vector<DirectX::XMFLOAT2>& inTexCoords, const std::vector<DirectX::XMFLOAT3>& inNormals, std::vector<unsigned short>& outIndices, std::vector<DirectX::XMFLOAT3>& outVertices, std::vector<DirectX::XMFLOAT2>& outTexCoords, std::vector<DirectX::XMFLOAT3>& outNormals);

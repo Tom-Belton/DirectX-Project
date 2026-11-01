@@ -30,8 +30,8 @@ namespace Object
 		DirectX::XMStoreFloat4x4(&m_MatrixTranspose, worldTransform * parentMatrix);
 
 	}
+	// Setters and getters
 	DrawData GameObject::GetDrawData() const { return m_DrawData; }
-
 	void GameObject::SetTextureDiffuse(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const wchar_t* assetFile)
 	{
 		DefaultMaterial.DiffuseTexture = TextureLoader::LoadTexture(device, deviceContext, assetFile);
@@ -57,10 +57,19 @@ namespace Object
 		m_DrawData.VertexShader = vertShader;
 	}
 
+	void GameObject::SetGeometryShader(Microsoft::WRL::ComPtr<ID3D11GeometryShader> geoShader)
+	{
+		m_DrawData.GeometryShader = geoShader;
+	}
+
 	void GameObject::SetFragmentShader(Microsoft::WRL::ComPtr<ID3D11PixelShader> fragShader)
 	{
 		m_DrawData.FragmentShader = fragShader;
 	}
+
+
+
+
 
 
 	DirectX::XMFLOAT4X4* GameObject::GetTransposePointer() { return &m_MatrixTranspose; }

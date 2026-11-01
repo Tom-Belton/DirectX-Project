@@ -60,19 +60,22 @@ private:
 	Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> _createTex;
 	Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> _defaultTex;
 
-	HWND _windowHandle;
 
 
-	
+	float LoadTime = 0;
+
 	float simpleCount = 0;
 	float deltaTime = 0;
 	float FPS = 0;
 
 	float CameraMovementSpeed = 10.0f;
 
+
+
 public:
-	
-	
+
+	HWND _windowHandle;
+
 	~DX11Framework();
 	void Initialise(HINSTANCE hInstance, int nCmdShow);
 	void CreateWindowHandle(HINSTANCE hInstance, int nCmdShow);

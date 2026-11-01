@@ -75,13 +75,14 @@ namespace Handler
 
 				// Sets the buffers
 				deviceContext->IASetVertexBuffers(0, 1, mesh.meshData->VertexBuffer.GetAddressOf(), &mesh.meshData->VBStride, &mesh.meshData->VBOffset);
-				deviceContext->IASetIndexBuffer(mesh.meshData->IndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+				deviceContext->IASetIndexBuffer(mesh.meshData->IndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
 
 
 
 				// Sets the shaders
 				deviceContext->IASetInputLayout(mesh.InputLayout.Get());
 				deviceContext->VSSetShader(mesh.VertexShader.Get(), nullptr, 0);
+				deviceContext->GSSetShader(mesh.GeometryShader.Get(), nullptr, 0);
 				deviceContext->PSSetShader(mesh.FragmentShader.Get(), nullptr, 0);
 
 				deviceContext->PSSetShaderResources(0, 3, GameObject->DefaultMaterial.GetMaterials());

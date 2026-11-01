@@ -7,7 +7,13 @@ struct Light
     float3 direction;
     float pad;
 };
-
+struct TBN_Data
+{
+    float3 normalW;
+    float3 tangentW;
+    float3 binormalW;
+    
+};
 
 cbuffer ConstantBuffer : register(b0)
 {
@@ -18,23 +24,15 @@ cbuffer ConstantBuffer : register(b0)
     Light light;
     
 }
-struct IN
-{
-    float3 Position : POSITION;
-    float2 TexCoord : TEXCOORD;
-    float3 Normal : NORMAL;
-    float3 Tangent : TANGENT;
-    float3 Binormal : BINORMAL;
-};
 struct Out
 {
     float4 position : SV_POSITION;
     float3 posW : WORLD_POSITION;
-    float3 viewDir : CAMERA_POSITION;
-    float3 normal : NORMAL;
-    float2 UV : TEXCOORD;
-       
-    // Material material : MATERIAL;
+    float u : U;
+    float v : V;
+    float3 cameraLoc : CAMERA_POSITION;
+    
+    TBN_Data tbn : TBN;
     Light light : LIGHT;
     
 };
@@ -43,24 +41,38 @@ struct Out
 
 
 // Vertex
-Out main(IN input)
+Out main(float3 Position : POSITION, float3 Normal : NORMAL, float2 TexCoord : TEXCOORD, float4 Tangent : TANGENT)
 {
     Out output = (Out) 0;
     
-    float4 Pos4 = float4(input.Position, 1.0f);
+    float4 Pos4 = float4(Position, 1.0f);
     output.position = mul(Pos4, World);
     output.posW = output.position;
-   
+    
+    // Updates TBN data
+    
+    // output.tbn.normal = float4(normalize(mul(Normal, (float3x3) World)), 0);
+    output.tbn.normalW = normalize(mul(Normal, (float3x3) World));
+    output.tbn.tangentW = normalize(mul(Tangent.xyz, (float3x3) World));
+    output.tbn.binormalW = normalize(cross(output.tbn.normalW.xyz, output.tbn.tangentW.xyz));
+    
     // Give camera loc
-    output.viewDir = normalize(output.position.xyz - output.posW);
+    float3 r1 = float3(View._11, View._21, View._31);
+    float3 r2 = float3(View._12, View._22, View._32);
+    float3 r3 = float3(View._13, View._23, View._33);
+    float3 t = float3(View._41, View._42, View._43);
+    output.cameraLoc = float3(-dot(t, r1), -dot(t, r2), -dot(t, r3));
 
     output.position = mul(output.position, View);
     output.position = mul(output.position, Projection);
   
     
     output.light.direction = normalize(light.direction - output.posW);
-    output.normal = normalize(mul(input.Normal, (float3x3) World));
-    output.UV = input.TexCoord;
+    
+    
+    
+    output.u = TexCoord.x;
+    output.v = TexCoord.y;
     output.light.diffuse = light.diffuse;
     
     

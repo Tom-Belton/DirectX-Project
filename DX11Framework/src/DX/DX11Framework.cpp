@@ -45,8 +45,6 @@ void DX11Framework::Initialise(HINSTANCE hInstance, int nShowCmd)
     InitImGui();
     InitPipelineVariables();
     InitRunTimeData();
-
-
 }
 
 void DX11Framework::CreateWindowHandle(HINSTANCE hInstance, int nCmdShow)
@@ -227,10 +225,9 @@ void DX11Framework::InitShadersAndInputLayout()
     D3D11_INPUT_ELEMENT_DESC inputElementDescCustom[] =
     {
         { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
-        { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
         { "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
+        { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
         { "TANGENT", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
-        { "BINORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
     };
 
     ThrowOnFail(_device->CreateInputLayout(inputElementDescCustom, ARRAYSIZE(inputElementDescCustom), vertexShaderCustom->GetBufferPointer(), vertexShaderCustom->GetBufferSize(), _inputLayoutCustom.GetAddressOf()));
@@ -239,25 +236,37 @@ void DX11Framework::InitShadersAndInputLayout()
     CompileShader(L"Shaders/Fragment/CustomShaders.hlsl", "main", "ps_5_0", pixelShaderBlob2);
 
     ThrowOnFail(_device->CreatePixelShader(pixelShaderBlob2->GetBufferPointer(), pixelShaderBlob2->GetBufferSize(), nullptr, _pixelShaderCustom.GetAddressOf()));
+
 }
 
 void DX11Framework::InitVertexIndexBuffers()
 {
 
-    // Cube 1
-    Cube1 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/Hot_Single_Male.obj");
-    Cube1->SetInputLayout(_inputLayoutCustom);
-    Cube1->SetVertexShader(_vertexShaderCustom);
-    Cube1->SetFragmentShader(_pixelShaderCustom);
+    
 
     // Cube 2
-    Cube2 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/Hercules.obj");
-    Cube2->SetTextureDiffuse(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Hercules_COLOR.dds");
+    Cube2 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/Cube.obj");
+    Cube2->SetTextureDiffuse(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Crate_COLOR.dds");
+    Cube2->SetTextureNormal(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Crate_NRM.dds");
+    Cube2->SetTextureSpecular(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Crate_SPEC.dds");
 
     Cube2->SetInputLayout(_inputLayoutCustom);
     Cube2->SetVertexShader(_vertexShaderCustom);
     Cube2->SetFragmentShader(_pixelShaderCustom);
     
+
+
+    // Cube 1
+    Cube1 = new Object::GameObject(_device, _immediateContext, (const char*)"Assets/Objects/K-Basic.obj");
+
+    Cube1->SetTextureDiffuse(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Crate_COLOR.dds");
+    Cube1->SetTextureNormal(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Face_Norm.dds");
+
+
+    Cube1->SetInputLayout(_inputLayoutCustom);
+    Cube1->SetVertexShader(_vertexShaderCustom);
+    Cube1->SetFragmentShader(_pixelShaderCustom);
+
     Cube2->Parent = Cube1;
     
 
@@ -268,7 +277,7 @@ void DX11Framework::InitVertexIndexBuffers()
     float locZ = 2.0f;
     for (int i = 0; i < LADDER_COUNT; i++)
     {
-        Ladder[i] = new Object::GameObject(_device, _immediateContext, (const char*)"Assets/Objects/LadderTester_LowPolly.obj");
+        Ladder[i] = new Object::GameObject(_device, _immediateContext, (const char*)"Assets/Objects/LadderTester.obj");
 
         Ladder[i]->SetInputLayout(_inputLayoutCustom);
         Ladder[i]->SetVertexShader(_vertexShaderCustom);
@@ -295,7 +304,6 @@ void DX11Framework::InitVertexIndexBuffers()
 
 
     // Add objects to draw
-
     ObjectHandler->AddObject(Cube1);
     ObjectHandler->AddObject(Cube2);
 
@@ -420,14 +428,12 @@ void DX11Framework::Update()
     //Static initializes this value only once    
     static ULONGLONG frameStart = GetTickCount64();
 
-    ULONGLONG frameNow = GetTickCount64();
+   
    
 
-   
 
-
-    //Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
-    Cube2->SetRotation(Rotation{ 0.0f,  simpleCount, 0.0f });
+     // Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
+     // Cube2->SetRotation(Rotation{ 0.0f,  simpleCount, 0.0f });
 
     if (IsKeyActive(SCANCODE_Q))
     {
@@ -477,9 +483,11 @@ void DX11Framework::Update()
     {
         _immediateContext->RSSetState(_rasterizerState.Get());
     }
-
+        
     simpleCount += deltaTime;
 
+
+    ULONGLONG frameNow = GetTickCount64();
     deltaTime = (frameNow - frameStart) / 1000.0f;
     FPS = 1 / deltaTime;
 
@@ -517,6 +525,7 @@ void DX11Framework::SetUpUI() const
     //ImGui::ShowDemoWindow();
 
     ImGui::Begin("Simple Metrics");
+    ImGui::Text("LoadTime: %.3f", LoadTime);
     ImGui::Text("FPS: %.3f", FPS);
     float angle = DirectX::XMConvertToDegrees(simpleCount);
     ImGui::Text("Square Z rotation: %.0f°", std::fmod(angle, 360.f));
