@@ -150,6 +150,7 @@
     <ClCompile Include="src\Loaders\DDSTextureLoader.cpp" />
     <ClCompile Include="src\Loaders\OBJLoader.cpp" />
     <ClCompile Include="src\Loaders\TextureLoader.cpp" />
+    <ClCompile Include="src\Mesh.cpp" />
     <ClCompile Include="src\Transforms.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

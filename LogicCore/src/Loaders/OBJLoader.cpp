@@ -256,15 +256,15 @@ namespace OBJLoader
 					finalVerts[i].TexCoord = meshTexCoords[i];
 				}
 
-				ComplexVertex* finalComplexVertex = new ComplexVertex[numMeshVertices];
-				for (int i = 0; i < numMeshVertices; i++)
+				unsigned int* indicesArray = new unsigned int[meshIndices.size()];
+				unsigned int numMeshIndices = meshIndices.size();
+				for (unsigned int i = 0; i < numMeshIndices; ++i)
 				{
-					//ComplexVertex newVertex = ComplexVertex(finalVerts, i);
-					finalComplexVertex[i].Position = meshVertices[i];
-					finalComplexVertex[i].Normal = meshNormals[i];
-					finalComplexVertex[i].TexCoord = meshTexCoords[i];
-
+					indicesArray[i] = meshIndices[i];
 				}
+
+				ComplexVertex* finalComplexVertex = new ComplexVertex[numMeshVertices];
+				CalculateTangents(finalComplexVertex, finalVerts, indicesArray, numMeshVertices, numMeshIndices);
 
 
 
@@ -289,12 +289,8 @@ namespace OBJLoader
 				meshData.VBOffset = 0;
 				meshData.VBStride = sizeof(ComplexVertex);
 
-				unsigned int* indicesArray = new unsigned int[meshIndices.size()];
-				unsigned int numMeshIndices = meshIndices.size();
-				for (unsigned int i = 0; i < numMeshIndices; ++i)
-				{
-					indicesArray[i] = meshIndices[i];
-				}
+				
+
 
 				//Output data into binary file, the next time you run this function, the binary file will exist and will load that instead which is much quicker than parsing into vectors
 				std::ofstream outbin(binaryFilename.c_str(), std::ios::out | std::ios::binary);
@@ -348,12 +344,7 @@ namespace OBJLoader
 
 
 			ComplexVertex* finalComplexVertex = new ComplexVertex[numVertices];
-			for (int i = 0; i < numVertices; i++)
-			{
-				ComplexVertex newVertex = ComplexVertex(finalVerts, i);
-				finalComplexVertex[i] = newVertex;
-			}
-
+			CalculateTangents(finalComplexVertex, finalVerts, indices, numVertices, numIndices);
 
 
 			//Put data into vertex and index buffers, then pass the relevant data to the MeshData object.

@@ -278,7 +278,11 @@ void DX11Framework::InitVertexIndexBuffers()
     float locZ = 2.0f;
     for (int i = 0; i < LADDER_COUNT; i++)
     {
-        Ladder[i] = new Object::GameObject(_device, _immediateContext, (const char*)"Assets/Objects/LadderTester.obj");
+        Ladder[i] = new Object::GameObject(_device, _immediateContext, (const char*)"Assets/Objects/K-Basic.obj");
+
+        Ladder[i]->SetTextureDiffuse(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/K-Basic_Colors.dds");
+        Ladder[i]->SetTextureNormal(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/K-Basic_Norms.dds");
+        Ladder[i]->SetTextureSpecular(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/K-Basic_Spec.dds");
 
         Ladder[i]->SetInputLayout(_inputLayoutCustom);
         Ladder[i]->SetVertexShader(_vertexShaderCustom);
@@ -288,14 +292,14 @@ void DX11Framework::InitVertexIndexBuffers()
         ObjectHandler->AddObject(Ladder[i]);
 
         locX += 1.0f;
-        if(locX > 100.0f) 
+        if(locX > 10.0f) 
         { 
             locX = 0.0f;
-            locY += 7.0f;
-            if (locY > 35.0f)
+            locY += 2.0f;
+            if (locY > 10.0f)
             {
                 locY = 0.0f;
-                locZ += 2.0f;
+                locZ += 1.0f;
             }
         }
     }
@@ -392,17 +396,6 @@ void DX11Framework::InitPipelineVariables()
 
 void DX11Framework::InitRunTimeData()
 {    
-    //Camera
-    //DirectX::XMFLOAT3 Eye = DirectX::XMFLOAT3(0, 0, -3.0f);
-    //DirectX::XMFLOAT3 At = DirectX::XMFLOAT3(0, 0, 0);
-    //DirectX::XMFLOAT3 Up = DirectX::XMFLOAT3(0, 1, 0);
-
-    //DirectX::XMStoreFloat4x4(&Camera->View, DirectX::XMMatrixLookAtLH(DirectX::XMLoadFloat3(&Eye), DirectX::XMLoadFloat3(&At), DirectX::XMLoadFloat3(&Up)));
-
-    ////Projection
-    //float aspect = _viewport.Width / _viewport.Height;
-    //DirectX::XMMATRIX perspective = DirectX::XMMatrixPerspectiveFovLH(DirectX::XMConvertToRadians(90), aspect, 0.01f, 100.0f);
-    //DirectX::XMStoreFloat4x4(&Camera.Projection, perspective);
 
     
     DirectX::XMVECTOR eye = DirectX::XMVectorSet(0, 0, -3.0f, 1.0f);
@@ -478,12 +471,12 @@ void DX11Framework::Update()
     if (IsKeyActive(SCANCODE_A))
     {
         Camera->Move(Location{ CameraMovementSpeed * deltaTime, 0, 0 });
-        _immediateContext->RSSetState(_wireframeState.Get());
+        //_immediateContext->RSSetState(_wireframeState.Get());
     }
-    else
-    {
-        _immediateContext->RSSetState(_rasterizerState.Get());
-    }
+    //else
+    //{
+    //    _immediateContext->RSSetState(_rasterizerState.Get());
+    //}
         
     simpleCount += deltaTime;
 
