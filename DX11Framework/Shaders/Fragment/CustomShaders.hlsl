@@ -51,11 +51,11 @@ float4 main(InVals input) : SV_TARGET
     bumpNormal = normalize(bumpNormal);
     
     // Diffuse
-    float diffuseAmount = saturate(dot(bumpNormal, input.light.direction));
-    float4 diffuse = diffuseAmount * textColor * input.light.diffuse;
+    float NdotL = saturate(dot(input.tbn.normalW, input.light.direction));
+    float4 diffuse = NdotL * textColor * input.light.diffuse;
     
     // Specular 
-    float3 reflection = reflect(-input.light.direction, input.tbn.normalW);
+    float3 reflection = reflect(-input.light.direction, bumpNormal);
     float RdotV = max(dot(reflection, CameraDir), 0.0f);
     float specularIntensity = pow(RdotV, 32.0f);
     
@@ -64,7 +64,7 @@ float4 main(InVals input) : SV_TARGET
     
     float4 color = diffuse + specularOut;
     
-    return textColor;
+    return color;
 
 }
 

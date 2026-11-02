@@ -225,9 +225,9 @@ void DX11Framework::InitShadersAndInputLayout()
     D3D11_INPUT_ELEMENT_DESC inputElementDescCustom[] =
     {
         { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0 },
-        { "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
         { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
-        { "TANGENT", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
+        { "NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
+        { "TANGENT", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 },
     };
 
     ThrowOnFail(_device->CreateInputLayout(inputElementDescCustom, ARRAYSIZE(inputElementDescCustom), vertexShaderCustom->GetBufferPointer(), vertexShaderCustom->GetBufferSize(), _inputLayoutCustom.GetAddressOf()));
@@ -259,8 +259,9 @@ void DX11Framework::InitVertexIndexBuffers()
     // Cube 1
     Cube1 = new Object::GameObject(_device, _immediateContext, (const char*)"Assets/Objects/K-Basic.obj");
 
-    Cube1->SetTextureDiffuse(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Crate_COLOR.dds");
-    Cube1->SetTextureNormal(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Face_Norm.dds");
+    Cube1->SetTextureDiffuse(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/K-Basic_Colors.dds");
+    Cube1->SetTextureNormal(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/K-Basic_Norms.dds");
+    Cube1->SetTextureSpecular(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/K-Basic_Spec.dds");
 
 
     Cube1->SetInputLayout(_inputLayoutCustom);
@@ -432,7 +433,7 @@ void DX11Framework::Update()
    
 
 
-     // Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
+     Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
      // Cube2->SetRotation(Rotation{ 0.0f,  simpleCount, 0.0f });
 
     if (IsKeyActive(SCANCODE_Q))

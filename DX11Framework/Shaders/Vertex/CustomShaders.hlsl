@@ -41,7 +41,7 @@ struct Out
 
 
 // Vertex
-Out main(float3 Position : POSITION, float3 Normal : NORMAL, float2 TexCoord : TEXCOORD, float4 Tangent : TANGENT)
+Out main(float3 Position : POSITION, float2 TexCoord : TEXCOORD, float3 Normal : NORMAL, float4 Tangent : TANGENT)
 {
     Out output = (Out) 0;
     
