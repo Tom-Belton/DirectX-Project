@@ -31,6 +31,7 @@ private:
 
 	Object::GameObject* Ladder[LADDER_COUNT];
 
+
 	Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext;
 	Microsoft::WRL::ComPtr<ID3D11Device> _device;
 	Microsoft::WRL::ComPtr<IDXGIDevice> _dxgiDevice;
@@ -40,6 +41,8 @@ private:
 	D3D11_VIEWPORT _viewport;
 
 	Microsoft::WRL::ComPtr<ID3D11DepthStencilView> _depthStencilView;
+	Microsoft::WRL::ComPtr<ID3D11DepthStencilState> _skyboxStencil;
+
 
 	Microsoft::WRL::ComPtr<ID3D11RasterizerState> _rasterizerState;
 	Microsoft::WRL::ComPtr<ID3D11RasterizerState> _wireframeState;

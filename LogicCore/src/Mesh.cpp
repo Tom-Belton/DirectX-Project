@@ -6,13 +6,16 @@
 // https://github.com/Chwen/books-1/blob/master/Mathematics.for.3D.Game.Programming.and.Computer.Graphics.Third.Edition.pdf part 7.8 page 182
 void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsigned int* indices, unsigned int vertexCount, unsigned int indexCount)
 {
+	// Creates the complexVertesies
 	for (int i = 0; i < vertexCount; i++)
 	{
 		outVertex[i] = ComplexVertex(objContents[i]);
 	}
 
-	DirectX::XMVECTOR tan1[3];
-	DirectX::XMVECTOR tan2[3];
+	// Tangents
+	DirectX::XMVECTOR tan1[3]{};
+	DirectX::XMVECTOR tan2[3]{};
+
 	for (int i = 0; i < indexCount; i++)
 	{
 
@@ -69,7 +72,7 @@ void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsi
 
 		for (int j = 0; j < 3; j++)
 		{
-			// Gets TBN
+			// Gets Normal
 			DirectX::XMVECTOR vN = DirectX::XMVectorSet(outVertex[i].Normal.x, outVertex[i].Normal.y, outVertex[i].Normal.z, 0);
 
 			// Calculates the Tangent

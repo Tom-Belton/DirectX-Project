@@ -1,7 +1,7 @@
 #include "DX11Framework.h"
 
 #include <cmath>
-#include "Util.h"
+#include "../Util.h"
 #include "IMGUI/imgui.h"
 #include "IMGUI/imgui_impl_dx11.h"
 #include "InputManager.h"
@@ -9,6 +9,7 @@
 #include "Loaders/DDSTextureLoader.h"
 
 #define ArraySize(A) sizeof(A) / sizeof(A[0])
+
 
 
 LRESULT DX11Framework::HandleMessage(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam) 
@@ -162,6 +163,14 @@ void DX11Framework::CreateZBuffer()
 
     ThrowOnFail(_device->CreateDepthStencilView(pDepthStencil.Get(), &descDSV, _depthStencilView.GetAddressOf()));
 
+    D3D11_DEPTH_STENCIL_DESC depthSkyboxdesc = {};
+    depthSkyboxdesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+    depthSkyboxdesc.DepthEnable = true;
+    depthSkyboxdesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
+
+    _device->CreateDepthStencilState(&depthSkyboxdesc, _skyboxStencil.GetAddressOf());
+
+    _immediateContext->OMSetDepthStencilState(_skyboxStencil.Get(), 0);
 
 
 }

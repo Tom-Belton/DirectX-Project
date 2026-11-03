@@ -63,6 +63,9 @@
     <ClCompile Include="src\DX\Objects\Lighting.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\DX\Objects\Skybox.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\DX\DX11Framework.h">
@@ -92,9 +95,6 @@
     <ClInclude Include="include\ImGui\imstb_truetype.h">
       <Filter>ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="src\DX\Util.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="src\DX\ScanCode.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -113,12 +113,19 @@
     <ClInclude Include="src\DX\Objects\Lighting.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\DX\Objects\Skybox.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Util.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shaders\Vertex\CustomShaders.hlsl" />
     <FxCompile Include="Shaders\Vertex\SimpleShaders.hlsl" />
     <FxCompile Include="Shaders\Fragment\SimpleShaders.hlsl" />
     <FxCompile Include="Shaders\Fragment\CustomShaders.hlsl" />
+    <FxCompile Include="Shaders\Vertex\SkyboxShader.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Assets\Textures\asphalt_COLOR.dds" />
