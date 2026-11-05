@@ -163,14 +163,7 @@ void DX11Framework::CreateZBuffer()
 
     ThrowOnFail(_device->CreateDepthStencilView(pDepthStencil.Get(), &descDSV, _depthStencilView.GetAddressOf()));
 
-    D3D11_DEPTH_STENCIL_DESC depthSkyboxdesc = {};
-    depthSkyboxdesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
-    depthSkyboxdesc.DepthEnable = true;
-    depthSkyboxdesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
-
-    _device->CreateDepthStencilState(&depthSkyboxdesc, _skyboxStencil.GetAddressOf());
-
-    _immediateContext->OMSetDepthStencilState(_skyboxStencil.Get(), 0);
+    
 
 
 }
@@ -246,6 +239,32 @@ void DX11Framework::InitShadersAndInputLayout()
 
     ThrowOnFail(_device->CreatePixelShader(pixelShaderBlob2->GetBufferPointer(), pixelShaderBlob2->GetBufferSize(), nullptr, _pixelShaderCustom.GetAddressOf()));
 
+
+
+
+
+
+
+    //////////////////////////////////////////////////////////////////////////////////////////////
+    Microsoft::WRL::ComPtr<ID3DBlob> skyboxVertexShader;
+    Microsoft::WRL::ComPtr<ID3DBlob> skyboxPixelShader;
+
+    CompileShader(L"Shaders/Vertex/SkyboxShader.hlsl", "main", "vs_5_0", skyboxVertexShader);
+    ThrowOnFail(_device->CreateVertexShader(skyboxVertexShader->GetBufferPointer(), skyboxVertexShader->GetBufferSize(), nullptr, _vertexShaderSkybox.GetAddressOf()));
+
+    D3D11_INPUT_ELEMENT_DESC inputElementDescSkyBox[] =
+    {
+        { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA,   0 },
+        { "TEXCOORD", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D11_APPEND_ALIGNED_ELEMENT, D3D11_INPUT_PER_VERTEX_DATA,   0 }
+
+    };
+
+    ThrowOnFail(_device->CreateInputLayout(inputElementDescSkyBox, ARRAYSIZE(inputElementDescSkyBox), skyboxVertexShader->GetBufferPointer(), skyboxVertexShader->GetBufferSize(), _inputLayoutSkybox.GetAddressOf()));
+    ///////////////////////////////////////////////////////////////////////////////////////////////
+
+    CompileShader(L"Shaders/Fragment/SkyboxShader.hlsl", "main", "ps_5_0", skyboxPixelShader);
+    ThrowOnFail(_device->CreatePixelShader(skyboxPixelShader->GetBufferPointer(), skyboxPixelShader->GetBufferSize(), nullptr, _pixelShaderSkybox.GetAddressOf()));
+
 }
 
 void DX11Framework::InitVertexIndexBuffers()
@@ -254,7 +273,7 @@ void DX11Framework::InitVertexIndexBuffers()
     
 
     // Cube 2
-    Cube2 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/Cube.obj");
+    Cube2 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/cube.obj");
     Cube2->SetTextureDiffuse(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Crate_COLOR.dds");
     Cube2->SetTextureNormal(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Crate_NRM.dds");
     Cube2->SetTextureSpecular(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Crate_SPEC.dds");
@@ -314,7 +333,7 @@ void DX11Framework::InitVertexIndexBuffers()
     }
     
 
-
+    Skybox = new Object::Skybox(_device, _immediateContext, (const wchar_t*) L"Assets/Textures/Skyboxs/skybox.dds", _vertexShaderSkybox, _inputLayoutSkybox, _pixelShaderSkybox);
 
 
     // Add objects to draw
@@ -324,6 +343,9 @@ void DX11Framework::InitVertexIndexBuffers()
 
     Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
     Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, 10.0f });
+
+    ObjectHandler->SetSkybox(Skybox);
+
 }
 
 //ImGui is a simple UI framework for development, it is not designed for release quality UI
@@ -503,6 +525,7 @@ void DX11Framework::Draw()
     //Present unbinds render target, so rebind and clear at start of each frame
     float backgroundColor[4] = { 0.125f, 0.125f, 0.125f, 1.0f };  
     _immediateContext->OMSetRenderTargets(1, _frameBufferView.GetAddressOf(), _depthStencilView.Get());
+    _immediateContext->OMSetDepthStencilState(nullptr, 0);
     _immediateContext->ClearRenderTargetView(_frameBufferView.Get(), backgroundColor);
     _immediateContext->ClearDepthStencilView(_depthStencilView.Get(), D3D11_CLEAR_DEPTH, 1.0f, 0);
    

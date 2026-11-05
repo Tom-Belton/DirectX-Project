@@ -126,6 +126,7 @@
     <FxCompile Include="Shaders\Fragment\SimpleShaders.hlsl" />
     <FxCompile Include="Shaders\Fragment\CustomShaders.hlsl" />
     <FxCompile Include="Shaders\Vertex\SkyboxShader.hlsl" />
+    <FxCompile Include="Shaders\Fragment\SkyboxShader.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="Assets\Textures\asphalt_COLOR.dds" />

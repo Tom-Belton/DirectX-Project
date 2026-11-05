@@ -9,6 +9,7 @@
 #include <d3dcompiler.h>
 #include <wrl.h>
 #include <string>
+#include "Objects/Skybox.h"
 
 constexpr int LADDER_COUNT = 500;
 class DX11Framework
@@ -31,6 +32,7 @@ private:
 
 	Object::GameObject* Ladder[LADDER_COUNT];
 
+	Object::Skybox* Skybox = nullptr;
 
 	Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext;
 	Microsoft::WRL::ComPtr<ID3D11Device> _device;
@@ -41,7 +43,6 @@ private:
 	D3D11_VIEWPORT _viewport;
 
 	Microsoft::WRL::ComPtr<ID3D11DepthStencilView> _depthStencilView;
-	Microsoft::WRL::ComPtr<ID3D11DepthStencilState> _skyboxStencil;
 
 
 	Microsoft::WRL::ComPtr<ID3D11RasterizerState> _rasterizerState;
@@ -57,6 +58,10 @@ private:
 	Microsoft::WRL::ComPtr<ID3D11InputLayout> _inputLayoutCustom;
 	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShaderCustom;
 	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShaderCustom;
+
+	Microsoft::WRL::ComPtr<ID3D11InputLayout> _inputLayoutSkybox;
+	Microsoft::WRL::ComPtr<ID3D11PixelShader> _pixelShaderSkybox;
+	Microsoft::WRL::ComPtr<ID3D11VertexShader> _vertexShaderSkybox;
 
 
 	Microsoft::WRL::ComPtr<ID3D11SamplerState> _anisotropicSampler;

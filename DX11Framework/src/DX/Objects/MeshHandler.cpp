@@ -34,6 +34,10 @@ namespace Handler
 
 		void ObjectHandler::RemoveObject(Object::GameObject* toRemove) { RemoveFromHandlerList<Object::GameObject>(DrawList, toRemove); }
 
+		void ObjectHandler::SetSkybox(Object::Skybox* newSkybox) { m_Skybox = newSkybox; }
+
+		void ObjectHandler::RemoveSkybox() { m_Skybox = nullptr; }
+
 		void ObjectHandler::InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device)
 		{
 
@@ -92,6 +96,39 @@ namespace Handler
 				// Draws to screen
 				deviceContext->DrawIndexed(mesh.meshData->IndexCount, 0, 0);
 			}
+
+			
+
+			if (!m_Skybox) { return; }
+			Object::ConstantBufferData skyBoxBufferdata{};
+			skyBoxBufferdata.View = XMMatrixTranspose(XMLoadFloat4x4(camera->GetView()));
+			skyBoxBufferdata.Projection = XMMatrixTranspose(XMLoadFloat4x4(camera->GetProjection()));
+			skyBoxBufferdata.World = DirectX::XMMatrixTranspose(DirectX::XMMatrixIdentity());
+
+			deviceContext->OMSetDepthStencilState(m_Skybox->SkyboxStencil.Get(), 0);
+
+
+			D3D11_MAPPED_SUBRESOURCE mappedSubresource;
+			deviceContext->Map(ConstantBuffer.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedSubresource);
+			memcpy(mappedSubresource.pData, &skyBoxBufferdata, sizeof(skyBoxBufferdata));
+			deviceContext->Unmap(ConstantBuffer.Get(), 0);
+
+			deviceContext->VSSetConstantBuffers(0, 1, ConstantBuffer.GetAddressOf());
+
+			// Sets the buffers
+			deviceContext->IASetVertexBuffers(0, 1, m_Skybox->m_Mesh->VertexBuffer.GetAddressOf(), &m_Skybox->m_Mesh->VBStride, &m_Skybox->m_Mesh->VBOffset);
+			deviceContext->IASetIndexBuffer(m_Skybox->m_Mesh->IndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
+
+
+			// Sets the shaders
+			deviceContext->IASetInputLayout(m_Skybox->InputLayout.Get());
+			deviceContext->VSSetShader(m_Skybox->VertexShader.Get(), nullptr, 0);
+			deviceContext->PSSetShader(m_Skybox->FragmentShader.Get(), nullptr, 0);
+
+			deviceContext->PSSetShaderResources(0, 1, m_Skybox->BoxTexture.GetAddressOf());
+
+			deviceContext->PSSetSamplers(0, 1, sampler.GetAddressOf());
+			deviceContext->DrawIndexed(m_Skybox->m_Mesh->IndexCount, 0, 0);
 
 		}
 		

@@ -3,6 +3,7 @@
 #include "GameObject.h"
 #include "HandlerCore.h"
 #include "Camera.h"
+#include "Skybox.h"
 
 #include <DirectXMath.h>
 #include <d3d11_4.h>
@@ -30,6 +31,9 @@ namespace Handler
 			void AddObject(Object::GameObject* toAdd);
 			void RemoveObject(Object::GameObject* toRemove);
 
+			void SetSkybox(Object::Skybox* newSkybox);
+			void RemoveSkybox();
+
 			void InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device);
 
 			void AddToDraw(Object::GameObject* data);
@@ -38,7 +42,7 @@ namespace Handler
 		private:
 
 			std::vector<Object::GameObject*> DrawList = {};
-
+			Object::Skybox* m_Skybox = nullptr;
 
 		};
 		
