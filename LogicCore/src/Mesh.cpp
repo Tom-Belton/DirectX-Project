@@ -55,10 +55,10 @@ void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsi
 			float t2 = triangle[2].TexCoord.y - triangle[0].TexCoord.y;
 
 			// UV Matrix Inverse
-			float UV_Inverse = (s1 * s2 - t1 * t2);
+			float UV_Inverse = (s1 * t2 - s2 * t1);
 			if (UV_Inverse != 0.0f) { UV_Inverse = 1 / UV_Inverse; }
-			DirectX::XMVECTOR tDir = DirectX::XMVectorSet((t2 * x1 - t2 * x2) * UV_Inverse, (t2 * y1 - t2 * y2) * UV_Inverse, (t2 * z1 - t2 * z2), 0);
-			DirectX::XMVECTOR sDir = DirectX::XMVectorSet((s2 * x1 - s2 * x2) * UV_Inverse, (s2 * y1 - s2 * y2) * UV_Inverse, (s2 * z1 - s2 * z2), 0);
+			DirectX::XMVECTOR tDir = DirectX::XMVectorSet((t2 * x1 - t1 * x2) * UV_Inverse, (t2 * y1 - t1 * y2) * UV_Inverse, (t2 * z1 - t1 * z2), 0);
+			DirectX::XMVECTOR sDir = DirectX::XMVectorSet((s2 * x1 - s1 * x2) * UV_Inverse, (s2 * y1 - s1 * y2) * UV_Inverse, (s2 * z1 - s1 * z2), 0);
 
 			tan1[0] = DirectX::XMVectorAdd(tan1[0], tDir);
 			tan1[1] = DirectX::XMVectorAdd(tan1[1], tDir);
