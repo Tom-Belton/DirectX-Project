@@ -47,7 +47,7 @@ float4 main(InVals input) : SV_TARGET
     
     
     NormalMap = (NormalMap * 2.0f) - 1.0f;
-    float3 bumpNormal = (NormalMap.x * input.tbn.tangentW) + (NormalMap.y * input.tbn.binormalW) + (NormalMap.z * input.tbn.normalW);
+    float3 bumpNormal = (NormalMap.r * input.tbn.tangentW) + (NormalMap.g * input.tbn.binormalW) + (NormalMap.b * input.tbn.normalW);
     bumpNormal = normalize(bumpNormal);
     
     // Diffuse
