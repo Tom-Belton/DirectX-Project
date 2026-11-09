@@ -57,9 +57,11 @@ namespace Handler
 
 		void ObjectHandler::AddToDraw(Object::GameObject* data) { DrawList.push_back(data); }
 
-		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Object::Camera* camera)
+		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Microsoft::WRL::ComPtr<ID3D11RasterizerState> objectRasterizer, Object::Camera* camera)
 		{
 			if (!ConstantBuffer) { return; }
+			deviceContext->RSSetState(objectRasterizer.Get());
+
 			for (Object::GameObject* GameObject : DrawList)
 			{
 				Object::DrawData mesh = GameObject->GetDrawData();
@@ -106,7 +108,7 @@ namespace Handler
 			skyBoxBufferdata.World = DirectX::XMMatrixTranspose(DirectX::XMMatrixIdentity());
 
 			deviceContext->OMSetDepthStencilState(m_Skybox->SkyboxStencil.Get(), 0);
-
+			deviceContext->RSSetState(m_Skybox->SkyboxRasterizerState.Get());
 
 			D3D11_MAPPED_SUBRESOURCE mappedSubresource;
 			deviceContext->Map(ConstantBuffer.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedSubresource);

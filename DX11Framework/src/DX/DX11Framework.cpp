@@ -341,8 +341,8 @@ void DX11Framework::InitVertexIndexBuffers()
     ObjectHandler->AddObject(Cube2);
 
 
-    Cube1->SetWorldLocation(Location{ 0.0f, 0.0f, 10.0f });
-    Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, 10.0f });
+    Cube1->SetWorldLocation(Location{ -5.0f, 0.0f, 10.0f });
+    Cube2->SetLocalLocation(Location{ 0.0f, 0.0f, 2.5f });
 
     ObjectHandler->SetSkybox(Skybox);
 
@@ -457,8 +457,8 @@ void DX11Framework::Update()
    
 
 
-     Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
-     // Cube2->SetRotation(Rotation{ 0.0f,  simpleCount, 0.0f });
+    Cube1->SetRotation(Rotation{ 0.0f, simpleCount , 0.0f });
+    Cube2->SetRotation(Rotation{ 0.0f,  simpleCount, 0.0f });
 
     if (IsKeyActive(SCANCODE_Q))
     {
@@ -532,7 +532,7 @@ void DX11Framework::Draw()
 
 
     //Set object variables and draw
-    ObjectHandler->DrawAll(_immediateContext, _anisotropicSampler, Camera);
+    ObjectHandler->DrawAll(_immediateContext, _anisotropicSampler,_rasterizerState, Camera);
 
     //UI renders last, as this is painted over whatver is on screen
     RenderUI();
