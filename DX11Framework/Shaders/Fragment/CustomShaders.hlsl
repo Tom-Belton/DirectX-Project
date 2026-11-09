@@ -51,7 +51,7 @@ float4 main(InVals input) : SV_TARGET
     bumpNormal = normalize(bumpNormal);
     
     // Diffuse
-    float NdotL = saturate(dot(input.tbn.normalW, input.light.direction));
+    float NdotL = saturate(dot(bumpNormal, input.light.direction));
     float4 diffuse = NdotL * textColor * input.light.diffuse;
     
     // Specular 
