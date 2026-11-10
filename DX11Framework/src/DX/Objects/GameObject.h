@@ -46,6 +46,7 @@ namespace Object
 		ConstantBufferData cbData = {};
 
 		GameObject(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const char* assetFile);
+		GameObject(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, MeshData* mesh);
 
 		void UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix);
 

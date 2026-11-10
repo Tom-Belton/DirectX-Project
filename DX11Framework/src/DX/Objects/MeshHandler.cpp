@@ -40,7 +40,7 @@ namespace Handler
 
 		void ObjectHandler::InitConstantBuffer(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11Device>& device)
 		{
-
+			// Constant buffer values
 			D3D11_BUFFER_DESC constantBufferDesc = {};
 			constantBufferDesc.ByteWidth = sizeof(Object::ConstantBufferData);
 			constantBufferDesc.Usage = D3D11_USAGE_DYNAMIC;

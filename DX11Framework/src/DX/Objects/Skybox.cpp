@@ -2,7 +2,7 @@
 
 #include "Loaders/TextureLoader.h"
 #include "Loaders/OBJLoader.h"
-#include <d3d11.h>
+#include <d3d11_4.h>
 #include "../../Util.h"
 
 namespace Object
@@ -34,6 +34,7 @@ namespace Object
         }
         if (!SkyboxRasterizerState)
         {
+            // Sky box rasterizer needs a different state because it needs backface culling
             D3D11_RASTERIZER_DESC rasterizerState = {};
             rasterizerState.CullMode = D3D11_CULL_BACK;
             rasterizerState.FillMode = D3D11_FILL_SOLID;

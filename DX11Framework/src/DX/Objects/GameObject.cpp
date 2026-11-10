@@ -19,6 +19,15 @@ namespace Object
 		DirectionalLight.Diffuse = { 0.6f, 0.6f, 0.6f, 1.0f };
 	}
 
+	GameObject::GameObject(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, MeshData* mesh)
+	{
+		m_DrawData.meshData = mesh;
+
+		SetTextureDiffuse(device, deviceContext, L"./Assets/Textures/Crate_COLOR.dds");
+		SetTextureSpecular(device, deviceContext, L"./Assets/Textures/Crate_SPEC.dds");
+		SetTextureNormal(device, deviceContext, L"./Assets/Textures/Crate_NRM.dds");
+	}
+
 	void GameObject::UpdateWorldTranspose(DirectX::XMMATRIX parentMatrix)
 	{
 		// Move to gpu

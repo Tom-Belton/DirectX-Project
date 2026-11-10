@@ -169,6 +169,7 @@ xcopy /e /y /i "$(ProjectDir)Assets" "$(TargetDir)Assets"</Command>
     <ClCompile Include="src\DX\Objects\GameObject.cpp" />
     <ClCompile Include="src\DX\Objects\MeshHandler.cpp" />
     <ClCompile Include="src\DX\Objects\Skybox.cpp" />
+    <ClCompile Include="src\DX\Objects\TerrainGen.cpp" />
     <ClCompile Include="src\Main.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -187,6 +188,7 @@ xcopy /e /y /i "$(ProjectDir)Assets" "$(TargetDir)Assets"</Command>
     <ClInclude Include="include\ImGui\imstb_truetype.h" />
     <ClInclude Include="src\DX\InputManager.h" />
     <ClInclude Include="src\DX\Objects\Skybox.h" />
+    <ClInclude Include="src\DX\Objects\TerrainGen.h" />
     <ClInclude Include="src\DX\ScanCode.h" />
     <ClInclude Include="src\Util.h" />
   </ItemGroup>

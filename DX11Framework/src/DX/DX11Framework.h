@@ -3,6 +3,7 @@
 #include "Objects/MeshHandler.h"
 #include "Objects/GameObject.h"
 #include "Objects/Camera.h"
+#include "Objects/TerrainGen.h"
 
 #include <windows.h>
 #include <d3d11_4.h>
@@ -21,18 +22,20 @@ private:
 	int _WindowHeight = 768;
 
 	int _bufferCount = 2;
+	MeshData TerrainGrid = {};
 
 	Object::Camera* Camera;
 
-
 	Handler::Mesh::ObjectHandler* ObjectHandler = nullptr;
 
+	Object::GameObject* Terrain = nullptr;
 	Object::GameObject* Cube1 = nullptr;
 	Object::GameObject* Cube2 = nullptr;
 
 	Object::GameObject* Ladder[LADDER_COUNT];
 
 	Object::Skybox* Skybox = nullptr;
+#
 
 	Microsoft::WRL::ComPtr<ID3D11DeviceContext> _immediateContext;
 	Microsoft::WRL::ComPtr<ID3D11Device> _device;
