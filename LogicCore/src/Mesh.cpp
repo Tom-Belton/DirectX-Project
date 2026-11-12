@@ -25,15 +25,7 @@ void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsi
 		triangle[1] = objContents[indices[i + 1]];
 		triangle[2] = objContents[indices[i + 2]];
 
-		// Loads the vertex points to the triangle data
-		for (SimpleVertex& vertex : triangle)
-		{
-			int point = i + arrPoint;
-			vertex = objContents[point];
-			arrPoint++;
-			arrPoint %= 3; // Resets to 0 if greater than 3
-
-		}
+	
 
 		for (int j = 0; j < 3; j++)
 		{
