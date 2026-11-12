@@ -270,7 +270,7 @@ void DX11Framework::InitShadersAndInputLayout()
 void DX11Framework::InitVertexIndexBuffers()
 {
     // terrian
-    TerrainGrid = TerrainGen::CreateGrid(_device, 10, 10 , 50, 50);
+    // TerrainGrid = TerrainGen::CreateGrid(_device, 10, 10 , 50, 50);
     // Terrain = new Object::GameObject(_device, _immediateContext, &TerrainGrid);
     
 
