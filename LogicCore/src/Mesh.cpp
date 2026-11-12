@@ -16,11 +16,14 @@ void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsi
 	DirectX::XMVECTOR tan1[3]{};
 	DirectX::XMVECTOR tan2[3]{};
 
-	for (int i = 0; i < indexCount; i++)
+	for (int i = 0; i < indexCount; i+=3)
 	{
 
 		int arrPoint = i % 3;
 		SimpleVertex triangle[3];
+		triangle[0] = objContents[indices[i]];
+		triangle[1] = objContents[indices[i + 1]];
+		triangle[2] = objContents[indices[i + 2]];
 
 		// Loads the vertex points to the triangle data
 		for (SimpleVertex& vertex : triangle)
@@ -73,7 +76,7 @@ void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsi
 		for (int j = 0; j < 3; j++)
 		{
 			// Gets Normal
-			DirectX::XMVECTOR vN = DirectX::XMVectorSet(outVertex[i].Normal.x, outVertex[i].Normal.y, outVertex[i].Normal.z, 0);
+			DirectX::XMVECTOR vN = DirectX::XMVectorSet(outVertex[i + j].Normal.x, outVertex[i + j].Normal.y, outVertex[i+ j].Normal.z, 0);
 
 			// Calculates the Tangent
 			DirectX::XMVECTOR vTangent = DirectX::XMVectorMultiply(DirectX::XMVectorSubtract(tan1[j], vN), DirectX::XMVector3Dot(vN, tan1[j]));
@@ -83,7 +86,7 @@ void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsi
 			vTangent = DirectX::XMVectorSetW(vTangent, handedness);
 
 			vTangent = DirectX::XMVector4Normalize(vTangent);
-			DirectX::XMStoreFloat4(&outVertex[i].Tangent, vTangent);
+			DirectX::XMStoreFloat4(&outVertex[i + j].Tangent, vTangent);
 		}
 
 		
