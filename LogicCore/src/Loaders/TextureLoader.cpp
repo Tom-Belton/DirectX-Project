@@ -21,6 +21,7 @@ namespace TextureLoader
 
 	static Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> GiveMeshToObject(const wchar_t* key)
 	{
+		// Checks if the texture exists
 		std::map<const wchar_t*, StoredMeshInfo>::iterator mesh = LoadedTextures.find(key);
 		if (mesh == LoadedTextures.end()) { return nullptr; }
 		LoadedTextures[key].numInstances++;
@@ -29,11 +30,12 @@ namespace TextureLoader
 	}
 	void Unload(const wchar_t* filepath)
 	{
+		// Removes the from the count as it is deleted
 		std::map<const wchar_t*, StoredMeshInfo>::iterator mesh = LoadedTextures.find(filepath);
 		if (mesh == LoadedTextures.end()) { return; }
 		LoadedTextures[filepath].numInstances--;
 
-		// If now instance uses it
+		// If now instance uses it, delete it
 		if (LoadedTextures[filepath].numInstances > 0) { return; }
 		LoadedTextures.erase(filepath);
 
@@ -41,9 +43,10 @@ namespace TextureLoader
 
 	Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> LoadTexture(Microsoft::WRL::ComPtr<ID3D11Device>& device, Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, const wchar_t* assetFile)
 	{
+		// Checks if texture exists
 		if (Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> existingTexture = GiveMeshToObject(assetFile)) { return existingTexture; }
 
-
+		// Creats the texture then add it to the mesh referance
 		Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> texture;
 		DirectX::CreateDDSTextureFromFile(device.Get(), deviceContext.Get(), assetFile, nullptr, texture.GetAddressOf());
 		NewMeshUniqueObject(assetFile, texture);

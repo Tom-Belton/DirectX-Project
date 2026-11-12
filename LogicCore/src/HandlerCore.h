@@ -2,6 +2,8 @@
 
 #include <vector>
 
+// Gives the functions for the cache handling
+// Not the cache list still needs to be created
 class HandlerCore
 {
 protected:
@@ -10,17 +12,19 @@ protected:
 	template<typename T1>
 	void AddToHandlerList(std::vector<T1*>& list, T1* toAdd)
 	{
+		// A code of 0 or greater already exist so ignore
 		if (toAdd->Code > -1) { return; }
 
-		// Gets a code 
+		// Gets a code (initialy size of the list)
 		int code = list.size();
+		// Checks if there is a free code to use
 		if (m_UnusedCodes.size() > 0)
 		{
 			// O(1)
 			code = m_UnusedCodes[m_UnusedCodes.size() - 1];
 			m_UnusedCodes.pop_back();
 		}
-
+		// Adds to the list
 		toAdd->Code = code;
 		list.push_back(toAdd);
 
@@ -29,7 +33,7 @@ protected:
 	template<typename T1>
 	void RemoveFromHandlerList(std::vector<T1*>& list, T1* toRemove)
 	{
-		// O(1)
+		// O(n)
 		for (int i = 0; i < list.size(); i++)
 		{
 			if (list[i]->Code != toRemove->Code) { continue; }

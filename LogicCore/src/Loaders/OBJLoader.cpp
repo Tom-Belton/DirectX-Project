@@ -26,6 +26,7 @@ namespace OBJLoader
 
 	static MeshData* GiveMeshToObject(const char* key)
 	{
+		// Returns the mesh if it is already loaded
 		std::map<const char*, StoredMeshInfo>::iterator mesh = LoadedMesh.find(key);
 		if (mesh == LoadedMesh.end()) { return nullptr; }
 		LoadedMesh[key].numInstances++;
@@ -34,11 +35,12 @@ namespace OBJLoader
 	}
 	void Unload(const char* filepath)
 	{
+		// Gets the stored mesh info and removes one from its referance
 		std::map<const char*, StoredMeshInfo>::iterator mesh = LoadedMesh.find(filepath);
 		if (mesh == LoadedMesh.end()) { return; }
 		LoadedMesh[filepath].numInstances--;
 		
-		// If now instance uses it
+		// If now instance uses it, remove it
 		if (LoadedMesh[filepath].numInstances > 0) { return; }
 		LoadedMesh.erase(filepath);
 
@@ -263,6 +265,7 @@ namespace OBJLoader
 					indicesArray[i] = meshIndices[i];
 				}
 
+				// Adds tangent to the vertex data
 				ComplexVertex* finalComplexVertex = new ComplexVertex[numMeshVertices];
 				CalculateTangents(finalComplexVertex, finalVerts, indicesArray, numMeshVertices, numMeshIndices);
 
@@ -342,7 +345,7 @@ namespace OBJLoader
 			binaryInFile.read((char*)finalVerts, sizeof(SimpleVertex) * numVertices);
 			binaryInFile.read((char*)indices, sizeof(unsigned int) * numIndices);
 
-
+			// Adds tangent to the vertex data
 			ComplexVertex* finalComplexVertex = new ComplexVertex[numVertices];
 			CalculateTangents(finalComplexVertex, finalVerts, indices, numVertices, numIndices);
 

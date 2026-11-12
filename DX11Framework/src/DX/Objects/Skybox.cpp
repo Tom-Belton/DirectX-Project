@@ -16,7 +16,7 @@ namespace Object
         m_Mesh = OBJLoader::Load("Assets/Objects/cube.obj", device, true);
         BoxTexture = TextureLoader::LoadTexture(device, deviceContext, assetFile);
 
-
+        // Sets shaders
 		VertexShader = vertexShader;
 		InputLayout = inputLayout;
         FragmentShader = pixelShader;

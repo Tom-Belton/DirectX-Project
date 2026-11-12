@@ -271,7 +271,7 @@ void DX11Framework::InitVertexIndexBuffers()
 {
     // terrian
     TerrainGrid = TerrainGen::CreateGrid(_device, 10, 10 , 50, 50);
-    Terrain = new Object::GameObject(_device, _immediateContext, &TerrainGrid);
+    // Terrain = new Object::GameObject(_device, _immediateContext, &TerrainGrid);
     
 
 
@@ -340,7 +340,7 @@ void DX11Framework::InitVertexIndexBuffers()
 
 
     // Add objects to draw
-    ObjectHandler->AddObject(Terrain);
+    // ObjectHandler->AddObject(Terrain);
     ObjectHandler->AddObject(Cube1);
     ObjectHandler->AddObject(Cube2);
 

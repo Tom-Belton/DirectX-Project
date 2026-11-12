@@ -11,7 +11,7 @@ namespace Object
 	{
 		m_DrawData.meshData = OBJLoader::Load(assetFile, device, true);
 	
-		// Sets basic texture
+		// Sets default texture
 		SetTextureDiffuse(device, deviceContext, L"./Assets/Textures/Crate_COLOR.dds");
 		SetTextureSpecular(device, deviceContext, L"./Assets/Textures/Crate_SPEC.dds");
 		SetTextureNormal(device, deviceContext, L"./Assets/Textures/Crate_NRM.dds");

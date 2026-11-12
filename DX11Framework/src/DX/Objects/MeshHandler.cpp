@@ -60,6 +60,7 @@ namespace Handler
 		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Microsoft::WRL::ComPtr<ID3D11RasterizerState> objectRasterizer, Object::Camera* camera)
 		{
 			if (!ConstantBuffer) { return; }
+			// Sets it to the object rasterizer, for back face culling
 			deviceContext->RSSetState(objectRasterizer.Get());
 
 			for (Object::GameObject* GameObject : DrawList)
@@ -107,9 +108,12 @@ namespace Handler
 			skyBoxBufferdata.Projection = XMMatrixTranspose(XMLoadFloat4x4(camera->GetProjection()));
 			skyBoxBufferdata.World = DirectX::XMMatrixTranspose(DirectX::XMMatrixIdentity());
 
+			// Applys the stencel
 			deviceContext->OMSetDepthStencilState(m_Skybox->SkyboxStencil.Get(), 0);
+			// Applies the skybox rasterizer, for front face culling
 			deviceContext->RSSetState(m_Skybox->SkyboxRasterizerState.Get());
 
+			// Set const buffer
 			D3D11_MAPPED_SUBRESOURCE mappedSubresource;
 			deviceContext->Map(ConstantBuffer.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedSubresource);
 			memcpy(mappedSubresource.pData, &skyBoxBufferdata, sizeof(skyBoxBufferdata));

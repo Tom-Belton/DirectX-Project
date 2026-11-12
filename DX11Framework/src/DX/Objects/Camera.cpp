@@ -33,6 +33,7 @@ namespace Object
 	void Camera::Move(Location force)
 	{
 		DirectX::XMVECTOR right = DirectX::XMVector3Cross(At, Up);
+		// Allows movement relative to the cameras direction
 		DirectX::XMMATRIX dirMatrix = DirectX::XMMatrixIdentity();
 		dirMatrix.r[0] = right;
 		dirMatrix.r[1] = Up;
