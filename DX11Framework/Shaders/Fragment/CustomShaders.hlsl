@@ -57,7 +57,7 @@ float4 main(InVals input) : SV_TARGET
     // Specular 
     float3 reflection = reflect(-input.light.direction, bumpNormal);
     float RdotV = max(dot(reflection, CameraDir), 0.0f);
-    float specularIntensity = pow(RdotV, 32.0f);
+    float specularIntensity = pow(RdotV, 256.0f);
     
     float4 specularOut = input.light.diffuse * specularIntensity * specular;
     
@@ -65,6 +65,7 @@ float4 main(InVals input) : SV_TARGET
     float4 color = diffuse + specularOut;
     
     return color;
+    // return float4(input.tbn.tangentW, 1);
 
 }
 
