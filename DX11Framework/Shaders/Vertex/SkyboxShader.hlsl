@@ -24,7 +24,7 @@ Out main(float3 Position : POSITION, float3 TexCoords : TEXCOORD)
     output.Position = mul(output.Position, Projection);
     output.Position = output.Position.xyww;
     
-    output.TexCoords = output.Position;
+    output.TexCoords = TexCoords;
    
     
     return output;
