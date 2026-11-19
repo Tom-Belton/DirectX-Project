@@ -29,6 +29,7 @@ void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsi
 
 		for (int j = 0; j < 3; j++)
 		{
+
 			// Calculates the Tangent and Binormal
 			// [Q1x Q1y Q1z]
 			// [Q2x Q2y Q2z]  Q Matrix
