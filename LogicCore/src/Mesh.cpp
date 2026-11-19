@@ -53,13 +53,13 @@ void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsi
 		DirectX::XMVECTOR tDir = DirectX::XMVectorSet((t2 * x1 - t1 * x2) * UV_Inverse, (t2 * y1 - t1 * y2) * UV_Inverse, (t2 * z1 - t1 * z2) * UV_Inverse, 0);
 		DirectX::XMVECTOR sDir = DirectX::XMVectorSet((s1 * x2 - s2 * x1) * UV_Inverse, (s1 * y2 - s2 * y1) * UV_Inverse, (s1 * z1 - s1 * z1) * UV_Inverse, 0);
 
-		tan1[j] = DirectX::XMVectorAdd(tan1[0], tDir);
-		tan1[j+1] = DirectX::XMVectorAdd(tan1[1], tDir);
-		tan1[j+2] = DirectX::XMVectorAdd(tan1[2], tDir);
+		tan1[j] = DirectX::XMVectorAdd(tan1[j], tDir);
+		tan1[j+1] = DirectX::XMVectorAdd(tan1[j+1], tDir);
+		tan1[j+2] = DirectX::XMVectorAdd(tan1[j+2], tDir);
 
-		tan2[j] = DirectX::XMVectorAdd(tan2[0], sDir);
-		tan2[j+1] = DirectX::XMVectorAdd(tan2[1], sDir);
-		tan2[j+2] = DirectX::XMVectorAdd(tan2[2], sDir);
+		tan2[j] = DirectX::XMVectorAdd(tan2[j], sDir);
+		tan2[j+1] = DirectX::XMVectorAdd(tan2[j+1], sDir);
+		tan2[j+2] = DirectX::XMVectorAdd(tan2[j+2], sDir);
 	}
 
 	for (int j = 0; j < vertexCount; j++)
