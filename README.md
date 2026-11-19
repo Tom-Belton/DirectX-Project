@@ -12,6 +12,9 @@ Right - D
 Up - Spacebar
 Down - L_CTRL
 
+### MISC
+WireFrame - 0
+
 
 ## If fails to build
 ### Linker error

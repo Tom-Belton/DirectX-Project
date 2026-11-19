@@ -13,8 +13,8 @@ void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsi
 	}
 
 	// Tangents
-	DirectX::XMVECTOR tan1[3]{};
-	DirectX::XMVECTOR tan2[3]{};
+	DirectX::XMVECTOR tan1[3]{ DirectX::XMVectorZero() ,DirectX::XMVectorZero() ,DirectX::XMVectorZero() };
+	DirectX::XMVECTOR tan2[3]{ DirectX::XMVectorZero() ,DirectX::XMVectorZero() ,DirectX::XMVectorZero() };
 
 	for (int i = 0; i < indexCount; i+=3)
 	{
@@ -53,8 +53,8 @@ void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsi
 			// UV Matrix Inverse
 			float UV_Inverse = (s1 * t2 - s2 * t1);
 			if (UV_Inverse != 0.0f) { UV_Inverse = 1 / UV_Inverse; }
-			DirectX::XMVECTOR tDir = DirectX::XMVectorSet((t2 * x1 - t1 * x2) * UV_Inverse, (t2 * y1 - t1 * y2) * UV_Inverse, (t2 * z1 - t1 * z2), 0);
-			DirectX::XMVECTOR sDir = DirectX::XMVectorSet((s2 * x1 - s1 * x2) * UV_Inverse, (s2 * y1 - s1 * y2) * UV_Inverse, (s2 * z1 - s1 * z2), 0);
+			DirectX::XMVECTOR tDir = DirectX::XMVectorSet((t2 * x1 - t1 * x2) * UV_Inverse, (t2 * y1 - t1 * y2) * UV_Inverse, (t2 * z1 - t1 * z2) * UV_Inverse, 0);
+			DirectX::XMVECTOR sDir = DirectX::XMVectorSet((s1 * x2 - s2 * x1) * UV_Inverse, (s1 * y2 - s2 * y1) * UV_Inverse, (s1 * z1 - s1 * z1) * UV_Inverse, 0);
 
 			tan1[0] = DirectX::XMVectorAdd(tan1[0], tDir);
 			tan1[1] = DirectX::XMVectorAdd(tan1[1], tDir);

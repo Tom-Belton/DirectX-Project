@@ -57,12 +57,9 @@ namespace Handler
 
 		void ObjectHandler::AddToDraw(Object::GameObject* data) { DrawList.push_back(data); }
 
-		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Microsoft::WRL::ComPtr<ID3D11RasterizerState> objectRasterizer, Object::Camera* camera)
+		void ObjectHandler::DrawAll(Microsoft::WRL::ComPtr<ID3D11DeviceContext>& deviceContext, Microsoft::WRL::ComPtr<ID3D11SamplerState> sampler, Object::Camera* camera)
 		{
 			if (!ConstantBuffer) { return; }
-			// Sets it to the object rasterizer, for back face culling
-			deviceContext->RSSetState(objectRasterizer.Get());
-
 			for (Object::GameObject* GameObject : DrawList)
 			{
 				Object::DrawData mesh = GameObject->GetDrawData();

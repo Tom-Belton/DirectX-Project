@@ -276,7 +276,7 @@ void DX11Framework::InitVertexIndexBuffers()
 
 
     // Cube 2
-    Cube2 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/cube.obj");
+    Cube2 = new Object::GameObject(_device, _immediateContext, (const char*) "Assets/Objects/Cube.obj");
     Cube2->SetTextureDiffuse(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Crate_COLOR.dds");
     Cube2->SetTextureNormal(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Crate_NRM.dds");
     Cube2->SetTextureSpecular(_device, _immediateContext, (const wchar_t*)L"Assets/Textures/Crate_SPEC.dds");
@@ -506,12 +506,16 @@ void DX11Framework::Update()
     if (IsKeyActive(SCANCODE_A))
     {
         Camera->Move(Location{ CameraMovementSpeed * deltaTime, 0, 0 });
-        //_immediateContext->RSSetState(_wireframeState.Get());
     }
-    //else
-    //{
-    //    _immediateContext->RSSetState(_rasterizerState.Get());
-    //}
+    if (IsKeyActive(SCANCODE_0))
+    {
+        _immediateContext->RSSetState(_wireframeState.Get());
+
+    }
+    else
+    {
+        _immediateContext->RSSetState(_rasterizerState.Get());
+    }
         
     simpleCount += deltaTime;
 
@@ -536,7 +540,7 @@ void DX11Framework::Draw()
 
 
     //Set object variables and draw
-    ObjectHandler->DrawAll(_immediateContext, _anisotropicSampler,_rasterizerState, Camera);
+    ObjectHandler->DrawAll(_immediateContext, _anisotropicSampler, Camera);
 
     //UI renders last, as this is painted over whatver is on screen
     RenderUI();
