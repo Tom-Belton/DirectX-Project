@@ -13,8 +13,8 @@ void CalculateTangents(ComplexVertex* outVertex, SimpleVertex* objContents, unsi
 	}
 
 	// Tangents
-	DirectX::XMVECTOR* tan1 = new DirectX::XMVECTOR[indexCount];
-	DirectX::XMVECTOR* tan2 = new DirectX::XMVECTOR[indexCount];
+	DirectX::XMVECTOR* tan1 = new DirectX::XMVECTOR[indexCount](DirectX::XMVectorSet(0,0,0,0));
+	DirectX::XMVECTOR* tan2 = new DirectX::XMVECTOR[indexCount](DirectX::XMVectorSet(0, 0, 0, 0));
 
 	
 
